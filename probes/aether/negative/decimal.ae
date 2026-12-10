@@ -1,0 +1,5 @@
+world decimal_control
+
+weave main [] -> Whole:
+  bind fractional <- 1.5
+  yield fractional

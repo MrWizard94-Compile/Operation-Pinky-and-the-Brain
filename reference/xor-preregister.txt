@@ -1,0 +1,1 @@
+XOR 2-3-1; seeds 11,23,47; MSE/2; full batch gradient descent lr 2; 20000 epochs maximum; each negative <=0.1 and positive >=0.9; no retuning after result.

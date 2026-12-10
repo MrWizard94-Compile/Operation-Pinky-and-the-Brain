@@ -1,0 +1,25 @@
+world storage_probe
+
+record pair [a: Whole, b: Whole]
+
+weave main [] -> Whole:
+  bind pair_value <- make pair 17 25
+  bind first <- field borrow pair_value a
+  bind second <- field borrow pair_value b
+  bind expected <- sum first second
+  bind memory <- arena 64
+  bind mutable values <- buffer Whole
+  bind mutable observed <- 0
+  choose allocate access memory move values 2 into values:
+    choose append move values expected into values:
+      choose at borrow values 0 into observed:
+        choose same observed 42:
+          yield 0
+        otherwise:
+          yield 4
+      otherwise:
+        yield 3
+    otherwise:
+      yield 2
+  otherwise:
+    yield 1

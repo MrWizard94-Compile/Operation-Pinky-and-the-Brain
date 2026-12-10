@@ -1,0 +1,8 @@
+world overflow_control
+
+weave add_one [value: Whole] -> Whole:
+  yield sum value 1
+
+weave main [] -> Whole:
+  bind maximum <- 9223372036854775807
+  yield call add_one maximum

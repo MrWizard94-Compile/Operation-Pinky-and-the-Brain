@@ -1,0 +1,63 @@
+name: Reference and Aether capability probes
+
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'reference/**'
+      - 'probes/aether/**'
+      - '.github/workflows/capability-probes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reference regression and XOR acceptance
+        working-directory: reference
+        run: python3 -B -W error -m unittest -v
+  aether:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout exact Aether source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8ce09e46d1bcfec0347fb5538ee69edb408bc80
+          path: upstream-aether
+          persist-credentials: false
+      - name: Build pinned CLI
+        working-directory: upstream-aether
+        run: |
+          test "$(git rev-parse HEAD)" = "a8ce09e46d1bcfec0347fb5538ee69edb408bc80"
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 build --locked -p aether-cli
+      - name: Execute grant-free product-path probes
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          "$cli" version
+          "$cli" test probes/aether/whole_test.ae probes/aether/storage_test.ae --report "$RUNNER_TEMP/pinky-aether-positive.json"
+          cat "$RUNNER_TEMP/pinky-aether-positive.json"
+          "$cli" compile probes/aether/negative/nonzero.ae --output "$RUNNER_TEMP/pinky-nonzero.aeth"
+          if "$cli" test probes/aether/negative/nonzero.ae; then
+            echo "ERROR: nonzero guest accepted as a passing test"; exit 1
+          fi
+          "$cli" compile probes/aether/negative/overflow.ae --output "$RUNNER_TEMP/pinky-overflow.aeth"
+          if "$cli" run "$RUNNER_TEMP/pinky-overflow.aeth"; then
+            echo "ERROR: overflow did not fail execution"; exit 1
+          fi
+          if "$cli" check probes/aether/negative/decimal.ae; then
+            echo "ERROR: decimal source accepted; reassess numeric support"; exit 1
+          fi

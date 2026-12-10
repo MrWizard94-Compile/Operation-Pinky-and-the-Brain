@@ -1,0 +1,38 @@
+world whole_probe
+
+weave scaled_product [a: Whole, b: Whole] -> Whole:
+  bind raw <- product a b
+  yield quotient raw 1000
+
+weave main [] -> Whole:
+  bind mutable failed <- 0
+  bind positive <- call scaled_product 1500 2000
+  choose same positive 3000:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind negative <- call scaled_product -1500 2000
+  choose same negative -3000:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind fractional <- call scaled_product 1250 500
+  choose same fractional 625:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind divided <- quotient -7 3
+  choose same divided -2:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind mutable i <- 0
+  bind mutable total <- 0
+  while less i 4:
+    revise total <- sum total i
+    revise i <- sum i 1
+  choose same total 6:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  yield failed

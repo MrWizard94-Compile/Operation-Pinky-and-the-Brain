@@ -1,0 +1,4 @@
+world nonzero_control
+
+weave main [] -> Whole:
+  yield 1
