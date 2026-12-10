@@ -4,32 +4,35 @@ weave scaled_mul [a: Whole, b: Whole] -> Whole:
   bind raw <- product a b
   yield quotient raw 100000000
 
+weave sigmoid_inner [z: Whole] -> Whole:
+  bind mutable magnitude <- z
+  choose less z 0:
+    revise magnitude <- difference 0 z
+  bind r <- quotient magnitude 32
+  bind negative_r <- difference 0 r
+  bind mutable term <- 100000000
+  bind mutable e <- 100000000
+  bind mutable k <- 1
+  while less k 9:
+    revise term <- call scaled_mul term negative_r
+    revise term <- quotient term k
+    revise e <- sum e term
+    revise k <- sum k 1
+  revise k <- 0
+  while less k 5:
+    revise e <- call scaled_mul e e
+    revise k <- sum k 1
+  bind denom <- sum 100000000 e
+  bind mutable numerator <- 10000000000000000
+  choose less z 0:
+    revise numerator <- product e 100000000
+  yield quotient numerator denom
+
 weave sigmoid [z: Whole] -> Whole:
   bind mutable answer <- 0
   choose less z 1600000000:
     choose less -1600000000 z:
-      bind mutable magnitude <- z
-      choose less z 0:
-        revise magnitude <- difference 0 z
-      bind r <- quotient magnitude 32
-      bind negative_r <- difference 0 r
-      bind mutable term <- 100000000
-      bind mutable e <- 100000000
-      bind mutable k <- 1
-      while less k 9:
-        revise term <- call scaled_mul term negative_r
-        revise term <- quotient term k
-        revise e <- sum e term
-        revise k <- sum k 1
-      revise k <- 0
-      while less k 5:
-        revise e <- call scaled_mul e e
-        revise k <- sum k 1
-      bind denom <- sum 100000000 e
-      bind mutable numerator <- 10000000000000000
-      choose less z 0:
-        revise numerator <- product e 100000000
-      revise answer <- quotient numerator denom
+      revise answer <- call sigmoid_inner z
   otherwise:
     revise answer <- 100000000
   yield answer

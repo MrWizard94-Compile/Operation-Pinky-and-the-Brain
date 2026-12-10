@@ -1,0 +1,83 @@
+world shared_edge_training_probe
+
+record observation [prediction: Whole, gradient: Whole, updated: Whole]
+
+weave scaled_mul [a: Whole, b: Whole] -> Whole:
+  bind raw <- product a b
+  yield quotient raw 100000000
+
+weave sigmoid_inner [z: Whole] -> Whole:
+  bind mutable magnitude <- z
+  choose less z 0:
+    revise magnitude <- difference 0 z
+  bind r <- quotient magnitude 32
+  bind negative_r <- difference 0 r
+  bind mutable term <- 100000000
+  bind mutable e <- 100000000
+  bind mutable k <- 1
+  while less k 9:
+    revise term <- call scaled_mul term negative_r
+    revise term <- quotient term k
+    revise e <- sum e term
+    revise k <- sum k 1
+  revise k <- 0
+  while less k 5:
+    revise e <- call scaled_mul e e
+    revise k <- sum k 1
+  bind denom <- sum 100000000 e
+  bind mutable numerator <- 10000000000000000
+  choose less z 0:
+    revise numerator <- product e 100000000
+  yield quotient numerator denom
+
+weave sigmoid [z: Whole] -> Whole:
+  bind mutable answer <- 0
+  choose less z 1600000000:
+    choose less -1600000000 z:
+      revise answer <- call sigmoid_inner z
+  otherwise:
+    revise answer <- 100000000
+  yield answer
+
+weave step [x: Whole, w: Whole, target: Whole] -> observation:
+  bind p <- call scaled_mul x w
+  bind z <- sum p p
+  bind y <- call sigmoid z
+  bind residual <- difference y target
+  bind complement <- difference 100000000 y
+  bind slope <- call scaled_mul y complement
+  bind delta <- call scaled_mul residual slope
+  bind shared_gradient <- sum delta delta
+  bind gradient <- call scaled_mul shared_gradient x
+  bind adjustment <- product gradient 2
+  bind updated <- difference w adjustment
+  yield make observation y gradient updated
+
+weave compare [x: Whole, w: Whole, target: Whole, prediction: Whole, gradient: Whole, updated: Whole] -> Whole:
+  bind result <- call step x w target
+  bind actual_y <- field borrow result prediction
+  bind actual_g <- field borrow result gradient
+  bind actual_w <- field borrow result updated
+  bind mutable failures <- 0
+  choose same actual_y prediction:
+    revise failures <- sum failures 0
+  otherwise:
+    revise failures <- sum failures 1
+  choose same actual_g gradient:
+    revise failures <- sum failures 0
+  otherwise:
+    revise failures <- sum failures 1
+  choose same actual_w updated:
+    revise failures <- sum failures 0
+  otherwise:
+    revise failures <- sum failures 1
+  yield failures
+
+weave main [] -> Whole:
+  bind a <- call compare 50000000 70000000 0 66818788 14814582 40370836
+  bind b <- call compare -200000000 30000000 100000000 23147520 54686512 -79373024
+  bind c <- call compare 100000000 0 0 50000000 25000000 -50000000
+  bind d <- call compare 100000000 -100000000 100000000 11920288 -18495602 -63008796
+  bind first <- sum a b
+  bind second <- sum c d
+  yield sum first second
