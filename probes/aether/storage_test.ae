@@ -2,6 +2,12 @@ world storage_probe
 
 record pair [a: Whole, b: Whole]
 
+weave check_observed [observed: Whole] -> Whole:
+  bind mutable code <- 4
+  choose same observed 42:
+    revise code <- 0
+  yield code
+
 weave main [] -> Whole:
   bind pair_value <- make pair 17 25
   bind first <- field borrow pair_value a
@@ -13,10 +19,7 @@ weave main [] -> Whole:
   choose allocate access memory move values 2 into values:
     choose append move values expected into values:
       choose at borrow values 0 into observed:
-        choose same observed 42:
-          yield 0
-        otherwise:
-          yield 4
+        yield call check_observed observed
       otherwise:
         yield 3
     otherwise:

@@ -1,0 +1,39 @@
+{
+  "scale": 100000000,
+  "grid_max_sigmoid_error": 1.3791934977414044e-07,
+  "results": [
+    {
+      "seed": 11,
+      "epochs": 1917,
+      "outputs_whole": [
+        4091007,
+        92545272,
+        93580275,
+        9997449
+      ],
+      "passed": true
+    },
+    {
+      "seed": 23,
+      "epochs": 1709,
+      "outputs_whole": [
+        7582223,
+        91939737,
+        91910168,
+        9995379
+      ],
+      "passed": true
+    },
+    {
+      "seed": 47,
+      "epochs": 1435,
+      "outputs_whole": [
+        4415714,
+        90984301,
+        92480280,
+        9997843
+      ],
+      "passed": true
+    }
+  ]
+}

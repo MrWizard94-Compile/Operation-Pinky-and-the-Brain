@@ -1,0 +1,64 @@
+world fixed_sigmoid_probe
+
+weave scaled_mul [a: Whole, b: Whole] -> Whole:
+  bind raw <- product a b
+  yield quotient raw 100000000
+
+weave sigmoid [z: Whole] -> Whole:
+  bind mutable answer <- 0
+  choose less z 1600000000:
+    choose less -1600000000 z:
+      bind mutable magnitude <- z
+      choose less z 0:
+        revise magnitude <- difference 0 z
+      bind r <- quotient magnitude 32
+      bind negative_r <- difference 0 r
+      bind mutable term <- 100000000
+      bind mutable e <- 100000000
+      bind mutable k <- 1
+      while less k 9:
+        revise term <- call scaled_mul term negative_r
+        revise term <- quotient term k
+        revise e <- sum e term
+        revise k <- sum k 1
+      revise k <- 0
+      while less k 5:
+        revise e <- call scaled_mul e e
+        revise k <- sum k 1
+      bind denom <- sum 100000000 e
+      bind mutable numerator <- 10000000000000000
+      choose less z 0:
+        revise numerator <- product e 100000000
+      revise answer <- quotient numerator denom
+  otherwise:
+    revise answer <- 100000000
+  yield answer
+
+weave compare [z: Whole, expected: Whole] -> Whole:
+  bind actual <- call sigmoid z
+  bind mutable code <- 1
+  choose same actual expected:
+    revise code <- 0
+  yield code
+
+weave main [] -> Whole:
+  bind mutable failed <- 0
+  bind c0 <- call compare -1600000000 0
+  revise failed <- sum failed c0
+  bind c1 <- call compare -800000000 33534
+  revise failed <- sum failed c1
+  bind c2 <- call compare -200000000 11920288
+  revise failed <- sum failed c2
+  bind c3 <- call compare -100000000 26894135
+  revise failed <- sum failed c3
+  bind c4 <- call compare 0 50000000
+  revise failed <- sum failed c4
+  bind c5 <- call compare 100000000 73105864
+  revise failed <- sum failed c5
+  bind c6 <- call compare 200000000 88079711
+  revise failed <- sum failed c6
+  bind c7 <- call compare 800000000 99966465
+  revise failed <- sum failed c7
+  bind c8 <- call compare 1600000000 100000000
+  revise failed <- sum failed c8
+  yield failed

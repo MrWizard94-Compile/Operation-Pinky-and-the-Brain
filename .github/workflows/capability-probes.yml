@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
       - name: Reference regression and XOR acceptance
@@ -27,11 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
       - name: Checkout exact Aether source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           repository: MrWizard94-Compile/Aether
           ref: a8ce09e46d1bcfec0347fb5538ee69edb408bc80
@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           "$cli" version
-          "$cli" test probes/aether/whole_test.ae probes/aether/storage_test.ae --report "$RUNNER_TEMP/pinky-aether-positive.json"
+          "$cli" test probes/aether/whole_test.ae probes/aether/storage_test.ae probes/aether/sigmoid_test.ae --report "$RUNNER_TEMP/pinky-aether-positive.json"
           cat "$RUNNER_TEMP/pinky-aether-positive.json"
           "$cli" compile probes/aether/negative/nonzero.ae --output "$RUNNER_TEMP/pinky-nonzero.aeth"
           if "$cli" test probes/aether/negative/nonzero.ae; then
