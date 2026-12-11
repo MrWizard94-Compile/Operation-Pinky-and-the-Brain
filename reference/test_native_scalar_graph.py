@@ -59,6 +59,8 @@ class NativeScalarGraphTests(unittest.TestCase):
         source = KERNEL.read_text()
         self.assertTrue(all(line.startswith("  yield ") for line in source.splitlines()
                             if line.strip().startswith("yield ")))
+        self.assertTrue(all(line.startswith("  bind ") for line in source.splitlines()
+                            if line.strip().startswith("bind ")))
         self.assertIn("pack64 value", source)
         self.assertIn("unpack32 borrow cells offset", source)
         self.assertIn("difference high 4294967296", source)

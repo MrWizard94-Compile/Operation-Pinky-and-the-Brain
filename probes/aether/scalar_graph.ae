@@ -153,29 +153,29 @@ weave put_whole [borrow cells: Bytes, index: Whole, value: Whole] -> Bytes:
 
 weave execute_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole:
   bind status <- call validate_graph borrow data output target
+  bind size <- extent borrow data
+  bind nodes <- quotient size 8
+  bind mutable values <- bytes ""
+  bind mutable adjoints <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable index <- 0
+  bind mutable left <- 0
+  bind mutable right <- 0
+  bind mutable value <- 0
+  bind mutable delta <- 0
+  bind mutable old <- 0
+  bind mutable contribution <- 0
+  bind mutable offset <- 0
+  bind mutable op <- 0
+  bind mutable apos <- 0
+  bind mutable bpos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  bind mutable spos <- 0
+  bind mutable sign <- 0
+  bind mutable complement <- 0
+  bind mutable slope <- 0
   choose same status 0:
-    bind size <- extent borrow data
-    bind nodes <- quotient size 8
-    bind mutable values <- bytes ""
-    bind mutable adjoints <- bytes ""
-    bind mutable encoded <- bytes ""
-    bind mutable index <- 0
-    bind mutable left <- 0
-    bind mutable right <- 0
-    bind mutable value <- 0
-    bind mutable delta <- 0
-    bind mutable old <- 0
-    bind mutable contribution <- 0
-    bind mutable offset <- 0
-    bind mutable op <- 0
-    bind mutable apos <- 0
-    bind mutable bpos <- 0
-    bind mutable a <- 0
-    bind mutable b <- 0
-    bind mutable spos <- 0
-    bind mutable sign <- 0
-    bind mutable complement <- 0
-    bind mutable slope <- 0
     while less index nodes:
       revise offset <- product index 8
       revise op <- octet borrow data offset
