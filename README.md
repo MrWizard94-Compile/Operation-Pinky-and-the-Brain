@@ -23,6 +23,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [CGP and SEF integration acceptance and M1 technical closeout](docs/M1-INTEGRATION.md)
 - [M2 persistent associative memory contract and implementation](docs/M2-ASSOCIATIVE-MEMORY.md)
 - [M3 symbolic reasoning and constraint adapters](docs/M3-SYMBOLIC-CONSTRAINTS.md)
+- [M4 isolated THCE falsification and matched baselines](docs/M4-THCE-FALSIFICATION.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
 ## Run the first executable reference

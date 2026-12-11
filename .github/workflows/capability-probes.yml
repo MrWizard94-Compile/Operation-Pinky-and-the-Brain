@@ -32,6 +32,44 @@ jobs:
         run: |
           set -euo pipefail
           /usr/bin/time -v timeout 120 python3 -B -W error reference/reasoning_experiment.py
+  thce-falsification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - name: Checkout exact THCE source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Topological-Hydro-Computational-Engine
+          ref: b96b03358873ed711ebdc4a6c90cd7abecc77f66
+          path: upstream-thce
+          persist-credentials: false
+          sparse-checkout: |
+            discrete_cellular_matrix.py
+            coaxial_matrix_latch.py
+            field_evolution_test.py
+            winding_classifier.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned CPU numerical dependency
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-thce rev-parse HEAD)" = "b96b03358873ed711ebdc4a6c90cd7abecc77f66"
+          python3.12 -m venv "$RUNNER_TEMP/m4-venv"
+          "$RUNNER_TEMP/m4-venv/bin/python" -m pip --isolated install --require-hashes --no-deps --only-binary=:all: -r integrations/thce/requirements-linux-cp312.txt
+      - name: Test finite baseline and guarded measurement contracts
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/m4-venv/bin/python" -B -W error -m unittest discover -s integrations/thce -v
+      - name: Execute isolated THCE matched falsification and negative controls
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 120 "$RUNNER_TEMP/m4-venv/bin/python" -B -W error integrations/thce/experiment.py --thce "$PWD/upstream-thce"
   aether:
     runs-on: ubuntu-latest
     timeout-minutes: 40

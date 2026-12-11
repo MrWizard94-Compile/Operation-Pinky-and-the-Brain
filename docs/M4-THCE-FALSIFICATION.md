@@ -13,3 +13,22 @@ Question: do actual THCE discrete/continuous field mechanisms reproduce useful o
 - **F5 verification:** exact upstream source hashes checked before importing, bounded CPU-only experiment <=120s (CI <=120s after dependency installation); all M1–M3 workflow steps preserved and passed on candidate, CI actual pinned THCE experiment with executable positive and negative controls, all per-case raw results and actual wall/RSS preserved. All tests and guards apply the same preregistered inputs. Report falsified claims alongside supported ones; technical acceptance of this isolated experiment does not mean scientific superiority. M5 composition remains separate and will use only admitted capabilities, including refusal or conventional fallback if THCE has no demonstrated benefit.
 
 Rollback: additive scoped experiments/tests and documentation in Pinky only; no upstream edits or new branches. Keep raw negative results and avoid changing criteria after observing outcomes. Timing is runner-specific, materialized array bytes not total RSS, and CPU execution cannot establish VRAM or hardware advantage.
+
+## Reproducibility
+
+On Linux x86-64 and CPython 3.12:
+
+```sh
+python3.12 -m venv /tmp/pinky-m4-venv
+/tmp/pinky-m4-venv/bin/python -m pip --isolated install --require-hashes --no-deps --only-binary=:all: -r integrations/thce/requirements-linux-cp312.txt
+OPENBLAS_NUM_THREADS=1 /tmp/pinky-m4-venv/bin/python -B -W error -m unittest discover -s integrations/thce -v
+OPENBLAS_NUM_THREADS=1 /tmp/pinky-m4-venv/bin/python -B -W error integrations/thce/experiment.py --thce /checked-out/exact-thce
+```
+
+The upstream modules are inspected, raw Git blob-verified and imported without running their main routines. Tests run the independent analytic Q8 multiplication, full matrix representation, vectorized Gram-Schmidt recurrence, complex Euler recurrence, analytic phase ring, replay/order controls and guard admission. The THCE experiment calls actual upstream functions, not reconstructed substitutes. It uses synthetic fields only and preserves every per-run numerical/timing row; comparison includes materialized final matrix/field output. Guarded winding calls the independent contour preflight before upstream classification; negative controls validate that upstream is never called for inadmissible samples. Raw zero-field classification and reverse-orientation pair verdict are separately measured deliberately as unsafe upstream observations. A same-orientation different-digest comparison is necessary, not sufficient, to demonstrate history dependence; no claim of universal sampling safety from a finite contour guard.
+
+The direct input-label baselines explicitly retain a supplied order/chirality label; they do not compete with blinded field-only decoding or reproduce a complete field. Timing includes state construction/output allocation with same single-thread constraints; symbolic compact state bytes refer to array payload, not all transient buffers or RSS. The vectorized winding comparator additionally validates its contour; its time is not directly comparable to the upstream metadata-rich unguarded classification. No upstream source modifications.
+
+## Initial local observation
+
+The predeclared experiment ran successfully with CPython 3.12.16 and NumPy 2.3.5. 6/6 discrete and 6/6 shared-cell matrix, 60/60 analytic winding, 18/18 field observations matched their independent baselines. Discrete order divergence 0 (disjoint-write collision count 0); shared-cell divergence 80.48797241278368. Opposite traversal on the same static field gave -1/+1, raw pair ratio 16806.72268907563 with positive raw history verdict; repeated same orientation gave difference 0. Upstream also reported VACUUM on an all-zero field; the guarded read refuses it as undefined. Fixed down-ring chirality correct 9/18, conventional u-channel imbalance 12/18; input label 18/18 (not blinded). These are scientific findings, not a failure of the test harness. All original criteria remain unchanged; refinement of the admission wrapper and direct-input accounting preserved the same inputs and baseline calculations. Final CI measurement is required.
