@@ -58,8 +58,8 @@
     {
       "stage": 9,
       "status": "open",
-      "reason": "PR publication pending CI green and director merge; not pushed to main yet.",
-      "evidence": ["authorization"]
+      "reason": "Feature-branch PR #1 closed without merge (Constitution VCS-CLEAN-001). Relanded on serial staging; promotion to main and staging retirement pending green gates and closeout.",
+      "evidence": ["authorization", "publication"]
     },
     {
       "stage": 10,

@@ -10,7 +10,7 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **All five bounded M4 technical gates passed** at [implementation `05e7ab7cb274`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c), [run 48812601233](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233). 90 independently matched numerical cases and seven refusal controls; same-field orientation flip exposes a false positive for history dependence. Conventional discrete/shared-cell algorithms outperform the upstream matrix workloads; tested field winding does not reliably decode chirality. M4 is a falsification study, not evidence of generalized topological or quantum computational superiority.
 
-**M5 heterogeneous composition** is in progress on this branch: typed composition of admitted neural, memory, symbolic/constraint, and conventional field operators versus homogeneous baselines under budgets. THCE stays experimental with no privileged status. See [M5 contract](docs/M5-HETEROGENEOUS-COMPOSITION.md). Technical acceptance is not claimed until CI evidence is recorded.
+**M5 heterogeneous composition** is on the serial `staging` review slot: typed composition of admitted neural, memory, symbolic/constraint, and conventional field operators versus homogeneous baselines under budgets. THCE stays experimental with no privileged status. See [M5 contract](docs/M5-HETEROGENEOUS-COMPOSITION.md). Technical acceptance is not claimed until clean CI on the candidate and promotion to `main` under the Constitution branch budget (`main` + optional `staging` only; zero open PRs at closeout).
 
 ## Mission
 

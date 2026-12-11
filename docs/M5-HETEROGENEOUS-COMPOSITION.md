@@ -55,4 +55,8 @@ Evidence artifacts (after clean runs): `docs/M5-EMPIRICAL-RESULTS.json`, `docs/M
 
 ## Local observation (before clean CI)
 
-Reference suite: 69/69 unittest cases including new M5 tests. Composition experiment: **24/24** hetero exact on seeds 11/23/47; baseline mistake counts neural_only 12, memory_only 9, field_only 15, symbolic_only 21; wall ~0.01 s; `thce_in_composition=false`. Native composition against pinned Aether `a8ce09e46d1bcfec0347fb5538ee69edb408bc80`: **8/8** seed-11 cases, wall ~7.7 s, no THCE modules loaded. Criteria unchanged after observation. Clean GitHub Actions evidence on the PR candidate remains required before technical acceptance closeout.
+Reference suite: 69/69 unittest cases including new M5 tests. Composition experiment: **24/24** hetero exact on seeds 11/23/47; baseline mistake counts neural_only 12, memory_only 9, field_only 15, symbolic_only 21; wall ~0.01 s; `thce_in_composition=false`. Native composition against pinned Aether `a8ce09e46d1bcfec0347fb5538ee69edb408bc80`: **8/8** seed-11 cases, wall ~7.7 s, no THCE modules loaded. Criteria unchanged after observation.
+
+## Delivery process correction
+
+An initial feature-branch PR (`cursor/opb-m5-heterogeneous-composition-a208`, PR #1) was opened against Project cloud defaults and was rejected by the Human Director as a Constitution/`VCS-CLEAN-001` violation (only `main` and optional `staging`; never leave a PR open). PR #1 was closed without merge. M5 substance is relanded on the serial `staging` slot from accepted `main` `be15bd42338b3998724d72a9d6beb9e89221603a`. Promote to `main` only after required gates; retire `staging` at successful closeout; leave zero open PRs. Clean GitHub Actions evidence on the staging (then main) candidate remains required before technical acceptance closeout.
