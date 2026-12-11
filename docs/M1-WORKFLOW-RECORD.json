@@ -1,0 +1,420 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M1-remaining-2026-12-10",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Finish bounded technical M1: generic training and checkpoint restoration, real pinned CGP consumer, private pinned SEF hard-control qualification. No purchases, paid inference, upstream repository edits or production deployment.",
+  "candidate": "3646900a56596e38d5f9143ecf5004668632fde7",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Explicit remaining M1 objective, boundaries, acceptance and publication.",
+      "evidence": [
+        "contract",
+        "law",
+        "design"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Exact starting tree and prior native evidence.",
+      "evidence": [
+        "law",
+        "baseline"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Pinned CGP/SEF interfaces and Windows accounting reviewed.",
+      "evidence": [
+        "design",
+        "first-sef-failure",
+        "accounting"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Finite native and integration gates with independent oracles and budgets.",
+      "evidence": [
+        "design"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Native trainer/checkpoint, CGP lab, SEF private pilot, test and workflow changes.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Exact current technical gate results tracked.",
+      "evidence": [
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Claims bounded; failed Windows evidence preserved; no production claims.",
+      "evidence": [
+        "review",
+        "accounting",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Governance adoption and independent steward review remain open.",
+      "evidence": [
+        "review",
+        "law"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Remote main tree and exact publication verified, zero open PRs.",
+      "evidence": [
+        "contract",
+        "remote",
+        "review"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Installed mirrors, branch budget enforcement and Keeper-owned evolution remain open.",
+      "evidence": [
+        "law",
+        "review"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "M1-native",
+      "criterion": "Generalized original XOR/alternative topology training, exact loss, ten checkpoint restorations and all native regressions.",
+      "status": "pass",
+      "required_evidence": [
+        "source",
+        "runtime"
+      ],
+      "evidence": [
+        "source",
+        "native"
+      ]
+    },
+    {
+      "id": "M1-CGP",
+      "criterion": "Actual CGP graph consumer with native data and exercised browser controls.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "cgp"
+      ]
+    },
+    {
+      "id": "M1-SEF",
+      "criterion": "Real private SEF step, receipt, refusal, launch ceiling, cancellation, timeout and verified process-tree cleanup.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "sef"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Technical M1 is a bounded research prototype, not production.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned CPU runtime and exact upstream integrations.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Affected verification results reviewed.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Independent reference plus real integration acceptance.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Preregistered contracts and documentation.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Closed inputs, bounded execution, scoped origins, no guest grants.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Explicit budgets and measured process evidence.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Pinned environment and stack.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Exact remote tree and paths.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No paid inference or purchases.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Reproducible commands and pins.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "open",
+      "reason": "Full licensing/IP audit not performed.",
+      "evidence": []
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "No delegated workers or upstream mutations.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Reviewable exact commit, run and open gates.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Concise self-audit.",
+      "evidence": [
+        "review",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "contract",
+      "kind": "authorization",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "Director explicitly authorized continuation of remaining M1 milestones; charter defines six finite gates."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "26/26 canonical manifest raw Git blob hashes matched v7.18.0. Prescribed frozen-load checkout and consumer mirror/adoption not established."
+    },
+    {
+      "id": "baseline",
+      "kind": "runtime",
+      "subject": "95f2de0a71d6a889171563bea4dd5d90c4716b16",
+      "reference": "Run 48692204848 passed 1,822 original exact field comparisons and 18 native graph negatives."
+    },
+    {
+      "id": "native-prior",
+      "kind": "runtime",
+      "subject": "b5a965f1fab08cafd19de022f05dc9d9e86db11c",
+      "reference": "Exact run 48693805932 passed 1,192 new fields and ten generic disk restorations, original 1,822 fields, three XOR epochs, two alternate topologies."
+    },
+    {
+      "id": "native",
+      "kind": "runtime",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "Run 48695549119 native core: pass; actual group parity and resource evidence in job logs."
+    },
+    {
+      "id": "cgp",
+      "kind": "runtime",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "Run 48695549119 CGP job: pass; real headless browser composition, Aether provider state, controls and invalid edit path."
+    },
+    {
+      "id": "sef",
+      "kind": "runtime",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "Run 48695549119 Windows SEF job: pass; exact native step, launch and hard control qualification only if positive runtime evidence."
+    },
+    {
+      "id": "first-sef-failure",
+      "kind": "runtime",
+      "subject": "88ee1f327942a63db34db06c7926560988935d6c",
+      "reference": "Run 48694878683: direct Aether step and sealed SEF admission but failed managed check."
+    },
+    {
+      "id": "accounting",
+      "kind": "runtime",
+      "subject": "364bc4609a490d16a04492f275210d2686245d85",
+      "reference": "Run 48695184438: native step exit 0, complete Job cleanup active 0, lifetime process associations 2, receipt launch 1. Corrected counter interpretation; Windows active cap and SEF quota unchanged."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "28 local reference tests pass; actual source syntax and pinned CGP Foundations composition smoke verified. No simulated source result used for native acceptance."
+    },
+    {
+      "id": "design",
+      "kind": "analysis",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "docs/M1-NATIVE-GRAPH-TRAINING.md and docs/M1-INTEGRATION.md contain frozen inputs, acceptance, budgets and limits."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "Exact project tree and changed file list verified; changes limited to bounded M1. Upstream repositories unchanged."
+    },
+    {
+      "id": "remote",
+      "kind": "publication",
+      "subject": "3646900a56596e38d5f9143ecf5004668632fde7",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7"
+    }
+  ],
+  "evolution": {
+    "status": "unstarted",
+    "evidence": []
+  },
+  "self_audit": [
+    "Exact initial and final project hashes reviewed; 26/26 Constitution source blobs matched.",
+    "Original acceptance gates retained; new graph and training outputs are native, reference is comparison only.",
+    "CGP browser and SEF Windows evidence distinguished from interface checks and failures.",
+    "No full governance adoption, general intelligence, production runtime or desktop installation claimed."
+  ],
+  "remaining": [
+    "Full constitutional adoption, frozen-load and installed mirror verification, branch settings enforcement, Keeper-owned evolution and independent review.",
+    "M2 persistent memory and associative retrieval is the next finite research milestone; not started by this M1 closeout."
+  ],
+  "publication": {
+    "initial_sha": "95f2de0a71d6a889171563bea4dd5d90c4716b16",
+    "remote_sha": "3646900a56596e38d5f9143ecf5004668632fde7",
+    "commit_sha": "3646900a56596e38d5f9143ecf5004668632fde7",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M1-NATIVE-GRAPH-TRAINING.md",
+      "docs/M1-INTEGRATION.md",
+      "probes/aether/scalar_graph.ae",
+      "probes/aether/graph_trainer.ae",
+      "reference/native_graph_training.py",
+      "reference/test_native_graph_training.py",
+      "reference/native_scalar_graph.py",
+      "integrations/cgp/native_view_bridge.py",
+      "integrations/cgp/host.mjs",
+      "integrations/cgp/index.html",
+      "integrations/cgp/view.mjs",
+      "integrations/cgp/check.mjs",
+      "integrations/sef/pilot.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

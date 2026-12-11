@@ -20,4 +20,4 @@ T3: Two distinct alternate topologies: 11-node OR sigmoid classifier with nonlas
 
 T4: Every compile/run uses the pinned seed product path and explicit bounded process deadlines (compile <=60s, individual run <=480s; each smoke/seed step <=600s; job <=40 minutes for four training steps plus inherited gates). CPU only, record elapsed and RSS for each process tree. CI acceptance depends on all four training groups plus all inherited gates; timeouts are failures, never excuse weaker comparisons. No paid inference, purchases or upstream mutation.
 
-Full M1 remains open until real CGP and SEF consumer/runtime evidence passes. The reference and native results are distinct.
+Full M1 required real CGP and SEF consumer/runtime evidence, which subsequently passed at the accepted implementation documented in [M1 integration and technical closeout](M1-INTEGRATION.md). The reference and native results are distinct.
