@@ -61,3 +61,9 @@ jobs:
           if "$cli" check probes/aether/negative/decimal.ae; then
             echo "ERROR: decimal source accepted; reassess numeric support"; exit 1
           fi
+      - name: Sustained native XOR training (bounded CPU)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 "$cli" test probes/aether/xor_training_test.ae --report "$RUNNER_TEMP/pinky-aether-training.json"
+          cat "$RUNNER_TEMP/pinky-aether-training.json"

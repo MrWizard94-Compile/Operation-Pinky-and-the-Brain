@@ -1,0 +1,481 @@
+world xor_native_training_probe
+
+record weights [b0: Whole, b1: Whole, b2: Whole, bias: Whole, v0: Whole, v1: Whole, v2: Whole, w00: Whole, w01: Whole, w10: Whole, w11: Whole, w20: Whole, w21: Whole]
+record observation [prediction: Whole, b0: Whole, b1: Whole, b2: Whole, bias: Whole, v0: Whole, v1: Whole, v2: Whole, w00: Whole, w01: Whole, w10: Whole, w11: Whole, w20: Whole, w21: Whole]
+record predictions [y00: Whole, y01: Whole, y10: Whole, y11: Whole]
+record training [epoch: Whole, passed: Whole, y00: Whole, y01: Whole, y10: Whole, y11: Whole, b0: Whole, b1: Whole, b2: Whole, bias: Whole, v0: Whole, v1: Whole, v2: Whole, w00: Whole, w01: Whole, w10: Whole, w11: Whole, w20: Whole, w21: Whole]
+
+weave scaled_mul [a: Whole, b: Whole] -> Whole:
+  bind raw <- product a b
+  yield quotient raw 100000000
+
+weave sigmoid_inner [z: Whole] -> Whole:
+  bind mutable magnitude <- z
+  choose less z 0:
+    revise magnitude <- difference 0 z
+  bind r <- quotient magnitude 32
+  bind negative_r <- difference 0 r
+  bind mutable term <- 100000000
+  bind mutable e <- 100000000
+  bind mutable k <- 1
+  while less k 9:
+    revise term <- call scaled_mul term negative_r
+    revise term <- quotient term k
+    revise e <- sum e term
+    revise k <- sum k 1
+  revise k <- 0
+  while less k 5:
+    revise e <- call scaled_mul e e
+    revise k <- sum k 1
+  bind denom <- sum 100000000 e
+  bind mutable numerator <- 10000000000000000
+  choose less z 0:
+    revise numerator <- product e 100000000
+  yield quotient numerator denom
+
+weave sigmoid [z: Whole] -> Whole:
+  bind mutable answer <- 0
+  choose less z 1600000000:
+    choose less -1600000000 z:
+      revise answer <- call sigmoid_inner z
+  otherwise:
+    revise answer <- 100000000
+  yield answer
+
+weave sample [borrow p: weights, x0: Whole, x1: Whole, target: Whole] -> observation:
+  bind b0 <- field borrow p b0
+  bind b1 <- field borrow p b1
+  bind b2 <- field borrow p b2
+  bind bias <- field borrow p bias
+  bind v0 <- field borrow p v0
+  bind v1 <- field borrow p v1
+  bind v2 <- field borrow p v2
+  bind w00 <- field borrow p w00
+  bind w01 <- field borrow p w01
+  bind w10 <- field borrow p w10
+  bind w11 <- field borrow p w11
+  bind w20 <- field borrow p w20
+  bind w21 <- field borrow p w21
+  bind left0 <- call scaled_mul x0 w00
+  bind right0 <- call scaled_mul x1 w01
+  bind pair0 <- sum left0 right0
+  bind z0 <- sum pair0 b0
+  bind h0 <- call sigmoid z0
+  bind out0 <- call scaled_mul h0 v0
+  bind left1 <- call scaled_mul x0 w10
+  bind right1 <- call scaled_mul x1 w11
+  bind pair1 <- sum left1 right1
+  bind z1 <- sum pair1 b1
+  bind h1 <- call sigmoid z1
+  bind out1 <- call scaled_mul h1 v1
+  bind left2 <- call scaled_mul x0 w20
+  bind right2 <- call scaled_mul x1 w21
+  bind pair2 <- sum left2 right2
+  bind z2 <- sum pair2 b2
+  bind h2 <- call sigmoid z2
+  bind out2 <- call scaled_mul h2 v2
+  bind pairout <- sum out0 out1
+  bind totalout <- sum pairout out2
+  bind logit <- sum totalout bias
+  bind y <- call sigmoid logit
+  bind residual <- difference y target
+  bind complement <- difference 100000000 y
+  bind slope <- call scaled_mul y complement
+  bind delta <- call scaled_mul residual slope
+  bind gv0 <- call scaled_mul delta h0
+  bind hidden_signal0 <- call scaled_mul delta v0
+  bind hc0 <- difference 100000000 h0
+  bind hs0 <- call scaled_mul h0 hc0
+  bind gb0 <- call scaled_mul hidden_signal0 hs0
+  bind gw00 <- call scaled_mul gb0 x0
+  bind gw01 <- call scaled_mul gb0 x1
+  bind gv1 <- call scaled_mul delta h1
+  bind hidden_signal1 <- call scaled_mul delta v1
+  bind hc1 <- difference 100000000 h1
+  bind hs1 <- call scaled_mul h1 hc1
+  bind gb1 <- call scaled_mul hidden_signal1 hs1
+  bind gw10 <- call scaled_mul gb1 x0
+  bind gw11 <- call scaled_mul gb1 x1
+  bind gv2 <- call scaled_mul delta h2
+  bind hidden_signal2 <- call scaled_mul delta v2
+  bind hc2 <- difference 100000000 h2
+  bind hs2 <- call scaled_mul h2 hc2
+  bind gb2 <- call scaled_mul hidden_signal2 hs2
+  bind gw20 <- call scaled_mul gb2 x0
+  bind gw21 <- call scaled_mul gb2 x1
+  yield make observation y gb0 gb1 gb2 delta gv0 gv1 gv2 gw00 gw01 gw10 gw11 gw20 gw21
+
+weave adjust [value: Whole, a: Whole, b: Whole, c: Whole, d: Whole] -> Whole:
+  bind ab <- sum a b
+  bind abc <- sum ab c
+  bind total <- sum abc d
+  bind doubled <- product total 2
+  bind change <- quotient doubled 4
+  yield difference value change
+
+weave batch [borrow p: weights] -> weights:
+  bind a <- call sample borrow p 0 0 0
+  bind b <- call sample borrow p 0 100000000 100000000
+  bind c <- call sample borrow p 100000000 0 100000000
+  bind d <- call sample borrow p 100000000 100000000 0
+  bind old_b0 <- field borrow p b0
+  bind a_b0 <- field borrow a b0
+  bind b_b0 <- field borrow b b0
+  bind c_b0 <- field borrow c b0
+  bind d_b0 <- field borrow d b0
+  bind new_b0 <- call adjust old_b0 a_b0 b_b0 c_b0 d_b0
+  bind old_b1 <- field borrow p b1
+  bind a_b1 <- field borrow a b1
+  bind b_b1 <- field borrow b b1
+  bind c_b1 <- field borrow c b1
+  bind d_b1 <- field borrow d b1
+  bind new_b1 <- call adjust old_b1 a_b1 b_b1 c_b1 d_b1
+  bind old_b2 <- field borrow p b2
+  bind a_b2 <- field borrow a b2
+  bind b_b2 <- field borrow b b2
+  bind c_b2 <- field borrow c b2
+  bind d_b2 <- field borrow d b2
+  bind new_b2 <- call adjust old_b2 a_b2 b_b2 c_b2 d_b2
+  bind old_bias <- field borrow p bias
+  bind a_bias <- field borrow a bias
+  bind b_bias <- field borrow b bias
+  bind c_bias <- field borrow c bias
+  bind d_bias <- field borrow d bias
+  bind new_bias <- call adjust old_bias a_bias b_bias c_bias d_bias
+  bind old_v0 <- field borrow p v0
+  bind a_v0 <- field borrow a v0
+  bind b_v0 <- field borrow b v0
+  bind c_v0 <- field borrow c v0
+  bind d_v0 <- field borrow d v0
+  bind new_v0 <- call adjust old_v0 a_v0 b_v0 c_v0 d_v0
+  bind old_v1 <- field borrow p v1
+  bind a_v1 <- field borrow a v1
+  bind b_v1 <- field borrow b v1
+  bind c_v1 <- field borrow c v1
+  bind d_v1 <- field borrow d v1
+  bind new_v1 <- call adjust old_v1 a_v1 b_v1 c_v1 d_v1
+  bind old_v2 <- field borrow p v2
+  bind a_v2 <- field borrow a v2
+  bind b_v2 <- field borrow b v2
+  bind c_v2 <- field borrow c v2
+  bind d_v2 <- field borrow d v2
+  bind new_v2 <- call adjust old_v2 a_v2 b_v2 c_v2 d_v2
+  bind old_w00 <- field borrow p w00
+  bind a_w00 <- field borrow a w00
+  bind b_w00 <- field borrow b w00
+  bind c_w00 <- field borrow c w00
+  bind d_w00 <- field borrow d w00
+  bind new_w00 <- call adjust old_w00 a_w00 b_w00 c_w00 d_w00
+  bind old_w01 <- field borrow p w01
+  bind a_w01 <- field borrow a w01
+  bind b_w01 <- field borrow b w01
+  bind c_w01 <- field borrow c w01
+  bind d_w01 <- field borrow d w01
+  bind new_w01 <- call adjust old_w01 a_w01 b_w01 c_w01 d_w01
+  bind old_w10 <- field borrow p w10
+  bind a_w10 <- field borrow a w10
+  bind b_w10 <- field borrow b w10
+  bind c_w10 <- field borrow c w10
+  bind d_w10 <- field borrow d w10
+  bind new_w10 <- call adjust old_w10 a_w10 b_w10 c_w10 d_w10
+  bind old_w11 <- field borrow p w11
+  bind a_w11 <- field borrow a w11
+  bind b_w11 <- field borrow b w11
+  bind c_w11 <- field borrow c w11
+  bind d_w11 <- field borrow d w11
+  bind new_w11 <- call adjust old_w11 a_w11 b_w11 c_w11 d_w11
+  bind old_w20 <- field borrow p w20
+  bind a_w20 <- field borrow a w20
+  bind b_w20 <- field borrow b w20
+  bind c_w20 <- field borrow c w20
+  bind d_w20 <- field borrow d w20
+  bind new_w20 <- call adjust old_w20 a_w20 b_w20 c_w20 d_w20
+  bind old_w21 <- field borrow p w21
+  bind a_w21 <- field borrow a w21
+  bind b_w21 <- field borrow b w21
+  bind c_w21 <- field borrow c w21
+  bind d_w21 <- field borrow d w21
+  bind new_w21 <- call adjust old_w21 a_w21 b_w21 c_w21 d_w21
+  yield make weights new_b0 new_b1 new_b2 new_bias new_v0 new_v1 new_v2 new_w00 new_w01 new_w10 new_w11 new_w20 new_w21
+
+weave copy_weights [borrow p: weights] -> weights:
+  bind b0 <- field borrow p b0
+  bind b1 <- field borrow p b1
+  bind b2 <- field borrow p b2
+  bind bias <- field borrow p bias
+  bind v0 <- field borrow p v0
+  bind v1 <- field borrow p v1
+  bind v2 <- field borrow p v2
+  bind w00 <- field borrow p w00
+  bind w01 <- field borrow p w01
+  bind w10 <- field borrow p w10
+  bind w11 <- field borrow p w11
+  bind w20 <- field borrow p w20
+  bind w21 <- field borrow p w21
+  yield make weights b0 b1 b2 bias v0 v1 v2 w00 w01 w10 w11 w20 w21
+
+weave predict [borrow p: weights] -> predictions:
+  bind a <- call sample borrow p 0 0 0
+  bind b <- call sample borrow p 0 100000000 100000000
+  bind c <- call sample borrow p 100000000 0 100000000
+  bind d <- call sample borrow p 100000000 100000000 0
+  bind y00 <- field borrow a prediction
+  bind y01 <- field borrow b prediction
+  bind y10 <- field borrow c prediction
+  bind y11 <- field borrow d prediction
+  yield make predictions y00 y01 y10 y11
+
+weave accepted [borrow p: predictions] -> Whole:
+  bind y00 <- field borrow p y00
+  bind y01 <- field borrow p y01
+  bind y10 <- field borrow p y10
+  bind y11 <- field borrow p y11
+  bind mutable passed <- 1
+  choose less 10000000 y00:
+    revise passed <- 0
+  choose less y01 90000000:
+    revise passed <- 0
+  choose less y10 90000000:
+    revise passed <- 0
+  choose less 10000000 y11:
+    revise passed <- 0
+  yield passed
+
+weave train [borrow initial: weights, limit: Whole] -> training:
+  bind mutable p <- call copy_weights borrow initial
+  bind mutable predictions_now <- call predict borrow p
+  bind mutable epoch <- 0
+  bind mutable passed <- call accepted borrow predictions_now
+  bind mutable active <- bright
+  choose less 0 limit:
+    choose same passed 1:
+      revise active <- dim
+  otherwise:
+    revise active <- dim
+  while same active bright:
+    revise p <- call batch borrow p
+    revise epoch <- sum epoch 1
+    revise predictions_now <- call predict borrow p
+    revise passed <- call accepted borrow predictions_now
+    choose same passed 1:
+      revise active <- dim
+    choose same epoch limit:
+      revise active <- dim
+  bind y00 <- field borrow predictions_now y00
+  bind y01 <- field borrow predictions_now y01
+  bind y10 <- field borrow predictions_now y10
+  bind y11 <- field borrow predictions_now y11
+  bind b0 <- field borrow p b0
+  bind b1 <- field borrow p b1
+  bind b2 <- field borrow p b2
+  bind bias <- field borrow p bias
+  bind v0 <- field borrow p v0
+  bind v1 <- field borrow p v1
+  bind v2 <- field borrow p v2
+  bind w00 <- field borrow p w00
+  bind w01 <- field borrow p w01
+  bind w10 <- field borrow p w10
+  bind w11 <- field borrow p w11
+  bind w20 <- field borrow p w20
+  bind w21 <- field borrow p w21
+  yield make training epoch passed y00 y01 y10 y11 b0 b1 b2 bias v0 v1 v2 w00 w01 w10 w11 w20 w21
+
+weave compare [borrow actual: training, borrow expected: training] -> Whole:
+  bind mutable failed <- 0
+  bind actual_epoch <- field borrow actual epoch
+  bind expected_epoch <- field borrow expected epoch
+  choose same actual_epoch expected_epoch:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_passed <- field borrow actual passed
+  bind expected_passed <- field borrow expected passed
+  choose same actual_passed expected_passed:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_y00 <- field borrow actual y00
+  bind expected_y00 <- field borrow expected y00
+  choose same actual_y00 expected_y00:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_y01 <- field borrow actual y01
+  bind expected_y01 <- field borrow expected y01
+  choose same actual_y01 expected_y01:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_y10 <- field borrow actual y10
+  bind expected_y10 <- field borrow expected y10
+  choose same actual_y10 expected_y10:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_y11 <- field borrow actual y11
+  bind expected_y11 <- field borrow expected y11
+  choose same actual_y11 expected_y11:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_b0 <- field borrow actual b0
+  bind expected_b0 <- field borrow expected b0
+  choose same actual_b0 expected_b0:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_b1 <- field borrow actual b1
+  bind expected_b1 <- field borrow expected b1
+  choose same actual_b1 expected_b1:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_b2 <- field borrow actual b2
+  bind expected_b2 <- field borrow expected b2
+  choose same actual_b2 expected_b2:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_bias <- field borrow actual bias
+  bind expected_bias <- field borrow expected bias
+  choose same actual_bias expected_bias:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_v0 <- field borrow actual v0
+  bind expected_v0 <- field borrow expected v0
+  choose same actual_v0 expected_v0:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_v1 <- field borrow actual v1
+  bind expected_v1 <- field borrow expected v1
+  choose same actual_v1 expected_v1:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_v2 <- field borrow actual v2
+  bind expected_v2 <- field borrow expected v2
+  choose same actual_v2 expected_v2:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w00 <- field borrow actual w00
+  bind expected_w00 <- field borrow expected w00
+  choose same actual_w00 expected_w00:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w01 <- field borrow actual w01
+  bind expected_w01 <- field borrow expected w01
+  choose same actual_w01 expected_w01:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w10 <- field borrow actual w10
+  bind expected_w10 <- field borrow expected w10
+  choose same actual_w10 expected_w10:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w11 <- field borrow actual w11
+  bind expected_w11 <- field borrow expected w11
+  choose same actual_w11 expected_w11:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w20 <- field borrow actual w20
+  bind expected_w20 <- field borrow expected w20
+  choose same actual_w20 expected_w20:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  bind actual_w21 <- field borrow actual w21
+  bind expected_w21 <- field borrow expected w21
+  choose same actual_w21 expected_w21:
+    revise failed <- sum failed 0
+  otherwise:
+    revise failed <- sum failed 1
+  yield failed
+
+weave case0 [] -> Whole:
+  bind p <- make weights -9524089 11954477 84842116 -6869985 1568254 17476965 -63067931 2381727 25976544 58595374 -81175308 -39319747 -81865892
+  bind actual <- call train borrow p 0
+  bind expected <- make training 0 0 39885115 42019966 41822908 44126370 -9524089 11954477 84842116 -6869985 1568254 17476965 -63067931 2381727 25976544 58595374 -81175308 -39319747 -81865892
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 11 limit 0"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave case1 [] -> Whole:
+  bind p <- make weights -9524089 11954477 84842116 -6869985 1568254 17476965 -63067931 2381727 25976544 58595374 -81175308 -39319747 -81865892
+  bind actual <- call train borrow p 1
+  bind expected <- make training 1 0 41731677 43733149 43725601 45880717 -9508715 12057431 84131669 -2950741 3549794 19461532 -60732486 2388301 25982909 58632111 -81137919 -39549839 -82149286
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 11 limit 1"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave case2 [] -> Whole:
+  bind p <- make weights -9524089 11954477 84842116 -6869985 1568254 17476965 -63067931 2381727 25976544 58595374 -81175308 -39319747 -81865892
+  bind actual <- call train borrow p 100
+  bind expected <- make training 100 0 48593899 49676086 50493037 51573340 -9313560 3991695 71500432 7651949 7778462 26590272 -45489581 2018583 25722833 53817021 -86743899 -38521497 -84723827
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 11 limit 100"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave case3 [] -> Whole:
+  bind p <- make weights -9524089 11954477 84842116 -6869985 1568254 17476965 -63067931 2381727 25976544 58595374 -81175308 -39319747 -81865892
+  bind actual <- call train borrow p 20000
+  bind expected <- make training 1917 1 4091007 92545272 93580275 9997449 -7460331 -168371286 128924187 -256998590 596725273 609472844 -562673646 -502802385 193161358 382117736 -593944799 -440763651 -558678550
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 11 limit 20000"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave case4 [] -> Whole:
+  bind p <- make weights 84973050 89721155 78486668 -83289864 18405445 -15250518 6017602 -73939411 -61600568 -11085285 -55792165 -8993408 -95046606
+  bind actual <- call train borrow p 20000
+  bind expected <- make training 1709 1 7582223 91939737 91910168 9995379 643509927 21762772 147902693 -280379109 665633349 -242784603 -613548738 -429799778 -433329343 -194836825 -203458373 -427083174 -427236458
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 23 limit 20000"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave case5 [] -> Whole:
+  bind p <- make weights -29630748 -13962750 -9265827 -31306051 2488872 -21516919 -91818255 -16293478 -95268027 -79508830 -47238671 93114618 -3689444
+  bind actual <- call train borrow p 20000
+  bind expected <- make training 1435 1 4415714 90984301 92480280 9997843 -57779432 152183257 -1592988 300448151 614873906 -665747123 -569519632 243200676 -506981019 -530678503 -552652589 520183778 -213221665
+  bind epoch <- field borrow actual epoch
+  bind passed <- field borrow actual passed
+  speak "seed 47 limit 20000"
+  speak render epoch
+  speak render passed
+  yield call compare borrow actual borrow expected
+
+weave main [] -> Whole:
+  bind mutable failures <- 0
+  bind errors0 <- call case0
+  revise failures <- sum failures errors0
+  bind errors1 <- call case1
+  revise failures <- sum failures errors1
+  bind errors2 <- call case2
+  revise failures <- sum failures errors2
+  bind errors3 <- call case3
+  revise failures <- sum failures errors3
+  bind errors4 <- call case4
+  revise failures <- sum failures errors4
+  bind errors5 <- call case5
+  revise failures <- sum failures errors5
+  yield failures
