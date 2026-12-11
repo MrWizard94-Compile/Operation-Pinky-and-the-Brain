@@ -25,7 +25,7 @@ jobs:
         run: python3 -B -W error -m unittest -v
   aether:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
@@ -66,6 +66,26 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 python3 -B -W error reference/native_scalar_graph.py --cli "$cli"
+      - name: Native generic training and restoration (alternate topologies)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_graph_training.py --cli "$cli" --group smoke
+      - name: Native generic XOR training and checkpoint restoration (seed 11)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_graph_training.py --cli "$cli" --group 11
+      - name: Native generic XOR training and checkpoint restoration (seed 23)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_graph_training.py --cli "$cli" --group 23
+      - name: Native generic XOR training and checkpoint restoration (seed 47)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_graph_training.py --cli "$cli" --group 47
       - name: Sustained native XOR training (bounded CPU)
         run: |
           set -euo pipefail

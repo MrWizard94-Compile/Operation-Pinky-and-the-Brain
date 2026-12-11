@@ -1,0 +1,265 @@
+weave validate_training [borrow data: Bytes, borrow samples: Bytes, output: Whole, mode: Whole, start: Whole, cap: Whole] -> Whole:
+  bind mutable status <- call validate_graph borrow data output 0
+  bind size <- extent borrow data
+  bind nodes <- quotient size 8
+  bind stride <- sum nodes 1
+  bind row_bytes <- product stride 8
+  bind sample_bytes <- extent borrow samples
+  bind count <- quotient sample_bytes row_bytes
+  bind extra <- remainder sample_bytes row_bytes
+  bind mutable params <- 0
+  bind mutable index <- 0
+  bind mutable offset <- 0
+  bind mutable op <- 0
+  bind mutable value <- 0
+  bind mutable sample <- 0
+  bind mutable base <- 0
+  bind mutable cell <- 0
+  bind mutable target <- 0
+  choose same status 0:
+    choose less start 0:
+      revise status <- 20
+    choose less cap start:
+      revise status <- 20
+    choose less 20000 cap:
+      revise status <- 20
+    choose less mode 0:
+      revise status <- 20
+    choose less 1 mode:
+      revise status <- 20
+    choose same status 0:
+      choose less count 1:
+        revise status <- 21
+      choose less 8 count:
+        revise status <- 21
+      choose less 0 extra:
+        revise status <- 21
+    choose same status 0:
+      revise offset <- product output 8
+      revise op <- octet borrow data offset
+      choose same mode 1:
+        choose less op 4:
+          revise status <- 22
+      while less index nodes:
+        revise offset <- product index 8
+        revise op <- octet borrow data offset
+        choose same op 1:
+          revise params <- sum params 1
+        choose same op 0:
+          revise value <- call magnitude borrow data offset
+          choose less 0 value:
+            revise status <- 23
+        revise index <- sum index 1
+      choose same params 0:
+        revise status <- 23
+    choose same status 0:
+      while less sample count:
+        revise base <- product sample stride
+        revise index <- 0
+        while less index nodes:
+          revise offset <- product index 8
+          revise op <- octet borrow data offset
+          revise cell <- sum base index
+          revise value <- call get_whole borrow samples cell
+          choose same op 0:
+            choose less value -1000000000:
+              revise status <- 24
+            choose less 1000000000 value:
+              revise status <- 24
+          otherwise:
+            choose same value 0:
+              revise value <- 0
+            otherwise:
+              revise status <- 24
+          revise index <- sum index 1
+        revise cell <- sum base nodes
+        revise target <- call get_whole borrow samples cell
+        choose less target -1000000000:
+          revise status <- 24
+        choose less 1000000000 target:
+          revise status <- 24
+        choose same mode 1:
+          choose same target 0:
+            revise target <- 0
+          otherwise:
+            choose same target 100000000:
+              revise target <- 100000000
+            otherwise:
+              revise status <- 24
+        revise sample <- sum sample 1
+  yield status
+
+weave zero_vector [nodes: Whole] -> Bytes:
+  bind mutable result <- bytes ""
+  bind encoded <- pack64 0
+  bind mutable index <- 0
+  while less index nodes:
+    revise result <- fuse borrow result borrow encoded
+    revise index <- sum index 1
+  yield move result
+
+weave batch_state [borrow data: Bytes, borrow weights: Bytes, borrow samples: Bytes, output: Whole, mode: Whole] -> Bytes:
+  bind size <- extent borrow data
+  bind nodes <- quotient size 8
+  bind stride <- sum nodes 1
+  bind row_bytes <- product stride 8
+  bind sample_bytes <- extent borrow samples
+  bind count <- quotient sample_bytes row_bytes
+  bind mutable totals <- call zero_vector nodes
+  bind mutable predictions <- bytes ""
+  bind mutable observed <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable header <- bytes ""
+  bind mutable passed <- mode
+  bind mutable loss <- 0
+  bind mutable sample <- 0
+  bind mutable base <- 0
+  bind mutable cell <- 0
+  bind mutable target <- 0
+  bind mutable y <- 0
+  bind mutable residual <- 0
+  bind mutable square <- 0
+  bind mutable index <- 0
+  bind mutable offset <- 0
+  bind mutable op <- 0
+  bind mutable grad_index <- 0
+  bind mutable delta <- 0
+  bind mutable previous <- 0
+  while less sample count:
+    revise base <- product sample stride
+    revise cell <- sum base nodes
+    revise target <- call get_whole borrow samples cell
+    revise observed <- call compute_graph borrow data borrow weights borrow samples base output target
+    revise y <- call get_whole borrow observed output
+    revise encoded <- pack64 y
+    revise predictions <- fuse borrow predictions borrow encoded
+    revise residual <- difference y target
+    revise square <- product residual residual
+    revise loss <- sum loss square
+    choose same mode 1:
+      choose same target 0:
+        choose less 10000000 y:
+          revise passed <- 0
+      otherwise:
+        choose less y 90000000:
+          revise passed <- 0
+    revise index <- 0
+    while less index nodes:
+      revise offset <- product index 8
+      revise op <- octet borrow data offset
+      choose same op 1:
+        revise grad_index <- sum nodes index
+        revise delta <- call get_whole borrow observed grad_index
+        revise previous <- call get_whole borrow totals index
+        revise delta <- sum previous delta
+        revise totals <- call put_whole borrow totals index delta
+      revise index <- sum index 1
+    revise sample <- sum sample 1
+  revise header <- pack64 passed
+  revise encoded <- pack64 loss
+  revise header <- fuse borrow header borrow encoded
+  revise header <- fuse borrow header borrow predictions
+  yield fuse move header move totals
+
+weave update_weights [borrow data: Bytes, borrow weights: Bytes, borrow batch: Bytes, count: Whole] -> Bytes:
+  bind size <- extent borrow data
+  bind nodes <- quotient size 8
+  bind shift <- sum count 2
+  bind mutable result <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable index <- 0
+  bind mutable offset <- 0
+  bind mutable op <- 0
+  bind mutable grad_index <- 0
+  bind mutable delta <- 0
+  bind mutable value <- 0
+  while less index nodes:
+    revise offset <- product index 8
+    revise op <- octet borrow data offset
+    revise value <- 0
+    choose same op 1:
+      revise grad_index <- sum shift index
+      revise delta <- call get_whole borrow batch grad_index
+      revise delta <- product delta 2
+      revise delta <- quotient delta count
+      revise value <- call get_whole borrow weights index
+      revise value <- difference value delta
+    revise encoded <- pack64 value
+    revise result <- fuse borrow result borrow encoded
+    revise index <- sum index 1
+  yield move result
+
+weave weight_status [borrow weights: Bytes, nodes: Whole] -> Whole:
+  bind mutable status <- 0
+  bind mutable index <- 0
+  bind mutable value <- 0
+  while less index nodes:
+    revise value <- call get_whole borrow weights index
+    choose less value -1000000000:
+      revise status <- 25
+    choose less 1000000000 value:
+      revise status <- 25
+    revise index <- sum index 1
+  yield status
+
+weave train_graph [borrow data: Bytes, borrow samples: Bytes, output: Whole, mode: Whole, start: Whole, cap: Whole] -> Whole:
+  bind mutable status <- call validate_training borrow data borrow samples output mode start cap
+  bind size <- extent borrow data
+  bind nodes <- quotient size 8
+  bind stride <- sum nodes 1
+  bind row_bytes <- product stride 8
+  bind sample_bytes <- extent borrow samples
+  bind count <- quotient sample_bytes row_bytes
+  bind mutable weights <- bytes ""
+  bind mutable candidate <- bytes ""
+  bind mutable batch <- bytes ""
+  bind mutable epoch <- start
+  bind mutable passed <- 0
+  bind mutable active <- 1
+  bind mutable loss <- 0
+  bind mutable index <- 0
+  bind mutable cell <- 0
+  bind mutable value <- 0
+  choose same status 0:
+    revise weights <- call descriptor_bindings borrow data
+    while same active 1:
+      revise batch <- call batch_state borrow data borrow weights borrow samples output mode
+      revise passed <- call get_whole borrow batch 0
+      revise loss <- call get_whole borrow batch 1
+      choose same passed 1:
+        revise active <- 0
+      choose same epoch cap:
+        revise active <- 0
+      choose same active 1:
+        revise candidate <- call update_weights borrow data borrow weights borrow batch count
+        revise status <- call weight_status borrow candidate nodes
+        choose same status 0:
+          revise weights <- borrow candidate
+          revise epoch <- sum epoch 1
+        otherwise:
+          revise active <- 0
+    choose same status 0:
+      speak "train-v1\n"
+      speak render nodes
+      speak "\n"
+      speak render count
+      speak "\n"
+      speak render epoch
+      speak "\n"
+      speak render passed
+      speak "\n"
+      speak render loss
+      speak "\n"
+      while less index count:
+        revise cell <- sum index 2
+        revise value <- call get_whole borrow batch cell
+        speak render value
+        speak "\n"
+        revise index <- sum index 1
+      revise index <- 0
+      while less index nodes:
+        revise value <- call get_whole borrow weights index
+        speak render value
+        speak "\n"
+        revise index <- sum index 1
+  yield status
