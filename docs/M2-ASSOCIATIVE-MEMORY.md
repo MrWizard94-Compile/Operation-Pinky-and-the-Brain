@@ -13,3 +13,20 @@ Question: can a small CPU research system persist independent associations, reco
 - **P5 regression and reproducibility:** all inherited M1 jobs remain enabled and pass; reference tests and actual Aether guest evidence on exact candidate, preserve failed observations. CPU-only and no purchases, paid inference, upstream changes or speculative infrastructure. Time bound 120s for local benchmark (excluding native), 600s for native. Stop at this finite contract; symbolic reasoning, mutable workspace cache policy, approximate indexing, GUI integration of M2, and multi-hop reasoning are later slices. A local command-line consumer is sufficient for M2; existing CGP M1 consumer is preserved.
 
 Rollback: revert M2's additive files and CI steps without changing M1; database is a separate versioned local artifact. No migration of user data, deletion of existing records, or assertion of production readiness.
+
+## Implementation entry points
+
+```sh
+python -B -W error reference/memory_ledger.py /tmp/pinky-m2.db init
+python -B -W error reference/memory_ledger.py /tmp/pinky-m2.db remember 00110011001100110011001100110011 -42
+python -B -W error reference/memory_ledger.py /tmp/pinky-m2.db recall '????????001100110011001100110011' --k 4 --max-errors 3
+python -B -W error reference/memory_ledger.py /tmp/pinky-m2.db recover
+python -B -W error reference/native_memory.py --cli /absolute/path/to/aether --database /tmp/pinky-m2.db --cue '????????001100110011001100110011' --k 4 --max-errors 3
+python -B -W error reference/memory_experiment.py
+(cd reference && python -B -W error -m unittest -v)
+python -B -W error reference/native_memory.py --cli /absolute/path/to/aether
+```
+
+Use a new, explicit local path: init refuses replacement. Read-only recall verifies the entire versioned snapshot before exposing any results; explicit recover opens the owned database read/write so SQLite can roll back a hot crash journal, then validates the same data. The integrity chain detects inconsistent bytes, metadata and record sequence; it is not a signature, protection against a privileged adversary recomputing the chain, or a general hostile-database parser. No deletion, mutation of existing rows, third-party model, or arbitrary SQL interface is exposed. The implementation materializes the bounded verified snapshot; the ranked working set retains at most four candidates (at most eight transiently during native merge), not an asserted constant total memory footprint. Aether operates on at most 64 rows per batch and emits ranked row ordinals and distances; the host associates those with exact verified IDs and values. Each guest is separately compiled and run with bounded deadlines and an explicit restricted environment. The tests compare each native batch and the merged result against the full-sort oracle; source inspection alone cannot qualify native execution.
+
+M2 is additive to M1. The CI workflow executes the reference empirical corpus and native rank experiment in addition to all original M1 jobs, and failures must remain visible. No LWF runtime parity claim is made; the pin is attribution and algorithmic design comparison only.

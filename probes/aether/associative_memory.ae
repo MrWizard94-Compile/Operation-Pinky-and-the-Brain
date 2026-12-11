@@ -1,0 +1,122 @@
+world associative_memory
+
+weave validate_memory [borrow keys: Bytes, borrow cue: Bytes, k: Whole, limit: Whole] -> Whole:
+  bind size <- extent borrow keys
+  bind cue_size <- extent borrow cue
+  bind rows <- quotient size 32
+  bind extra <- remainder size 32
+  bind mutable status <- 0
+  bind mutable i <- 0
+  bind mutable known <- 0
+  bind mutable digit <- 0
+  choose less 0 extra:
+    revise status <- 30
+  choose less 64 rows:
+    revise status <- 30
+  choose same status 0:
+    choose same cue_size 32:
+      while less i 32:
+        revise digit <- octet borrow cue i
+        choose less 2 digit:
+          revise status <- 31
+        choose less digit 2:
+          revise known <- sum known 1
+        revise i <- sum i 1
+      choose less known 8:
+        revise status <- 31
+      choose same status 0:
+        choose less k 1:
+          revise status <- 32
+        choose less 4 k:
+          revise status <- 32
+        choose less limit 0:
+          revise status <- 32
+        choose less known limit:
+          revise status <- 32
+    otherwise:
+      revise status <- 31
+  choose same status 0:
+    revise i <- 0
+    while less i size:
+      revise digit <- octet borrow keys i
+      choose less 1 digit:
+        revise status <- 33
+      revise i <- sum i 1
+  yield status
+
+weave distance [borrow keys: Bytes, borrow cue: Bytes, row_index: Whole] -> Whole:
+  bind start <- product row_index 32
+  bind mutable i <- 0
+  bind mutable errors <- 0
+  bind mutable pos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  while less i 32:
+    revise pos <- sum start i
+    revise a <- octet borrow keys pos
+    revise b <- octet borrow cue i
+    choose less b 2:
+      choose less a b:
+        revise errors <- sum errors 1
+      otherwise:
+        choose less b a:
+          revise errors <- sum errors 1
+    revise i <- sum i 1
+  yield errors
+
+weave rank_memory [borrow keys: Bytes, borrow cue: Bytes, k: Whole, limit: Whole] -> Whole:
+  bind status <- call validate_memory borrow keys borrow cue k limit
+  choose same status 0:
+    bind size <- extent borrow keys
+    bind rows <- quotient size 32
+    bind mutable scores <- bytes ""
+    bind mutable encoded <- bytes ""
+    bind mutable index <- 0
+    bind mutable score <- 0
+    while less index rows:
+      revise score <- call distance borrow keys borrow cue index
+      revise encoded <- pack64 score
+      revise scores <- fuse borrow scores borrow encoded
+      revise index <- sum index 1
+    speak "memory-v1\n"
+    speak render rows
+    speak "\n"
+    bind mutable rank <- 0
+    bind mutable prior_score <- -1
+    bind mutable prior_index <- -1
+    bind mutable best_score <- 33
+    bind mutable best_index <- -1
+    bind mutable offset <- 0
+    bind mutable eligible <- 0
+    while less rank k:
+      revise index <- 0
+      revise best_score <- 33
+      revise best_index <- -1
+      while less index rows:
+        revise offset <- product index 8
+        revise score <- unpack32 borrow scores offset
+        revise eligible <- 0
+        choose less prior_score score:
+          revise eligible <- 1
+        choose same prior_score score:
+          choose less prior_index index:
+            revise eligible <- 1
+        choose same eligible 1:
+          choose less score best_score:
+            revise best_score <- score
+            revise best_index <- index
+        revise index <- sum index 1
+      choose less -1 best_index:
+        choose less limit best_score:
+          revise rank <- k
+        otherwise:
+          speak render best_index
+          speak "\n"
+          speak render best_score
+          speak "\n"
+          revise prior_index <- best_index
+          revise prior_score <- best_score
+          revise rank <- sum rank 1
+      otherwise:
+        revise rank <- k
+  yield status

@@ -24,6 +24,10 @@ jobs:
       - name: Reference regression and XOR acceptance
         working-directory: reference
         run: python3 -B -W error -m unittest -v
+      - name: Preregistered persistent associative retrieval experiment
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 120 python3 -B -W error reference/memory_experiment.py
   aether:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -62,6 +66,11 @@ jobs:
           if "$cli" check probes/aether/negative/decimal.ae; then
             echo "ERROR: decimal source accepted; reassess numeric support"; exit 1
           fi
+      - name: M2 native ranked retrieval from persisted memory (bounded CPU)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_memory.py --cli "$cli"
       - name: Data-driven native scalar DAG parity (bounded CPU)
         run: |
           set -euo pipefail
