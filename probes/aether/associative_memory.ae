@@ -66,13 +66,20 @@ weave distance [borrow keys: Bytes, borrow cue: Bytes, row_index: Whole] -> Whol
 
 weave rank_memory [borrow keys: Bytes, borrow cue: Bytes, k: Whole, limit: Whole] -> Whole:
   bind status <- call validate_memory borrow keys borrow cue k limit
+  bind size <- extent borrow keys
+  bind rows <- quotient size 32
+  bind mutable scores <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable index <- 0
+  bind mutable score <- 0
+  bind mutable rank <- 0
+  bind mutable prior_score <- -1
+  bind mutable prior_index <- -1
+  bind mutable best_score <- 33
+  bind mutable best_index <- -1
+  bind mutable offset <- 0
+  bind mutable eligible <- 0
   choose same status 0:
-    bind size <- extent borrow keys
-    bind rows <- quotient size 32
-    bind mutable scores <- bytes ""
-    bind mutable encoded <- bytes ""
-    bind mutable index <- 0
-    bind mutable score <- 0
     while less index rows:
       revise score <- call distance borrow keys borrow cue index
       revise encoded <- pack64 score
@@ -81,13 +88,6 @@ weave rank_memory [borrow keys: Bytes, borrow cue: Bytes, k: Whole, limit: Whole
     speak "memory-v1\n"
     speak render rows
     speak "\n"
-    bind mutable rank <- 0
-    bind mutable prior_score <- -1
-    bind mutable prior_index <- -1
-    bind mutable best_score <- 33
-    bind mutable best_index <- -1
-    bind mutable offset <- 0
-    bind mutable eligible <- 0
     while less rank k:
       revise index <- 0
       revise best_score <- 33
