@@ -196,3 +196,5 @@ def reject_thce_kind():
 if __name__ == "__main__":
     reject_thce_kind()
     experiment()
+
+# M5 composition entry (CI path trigger)
