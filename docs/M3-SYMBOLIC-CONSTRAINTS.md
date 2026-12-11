@@ -13,3 +13,30 @@ Research question: can small finite symbolic and Boolean constraints yield verif
 - **R5 empirical and regression:** seeds 11/23/47, 24 generated Horn and 24 generated CNF problems per seed (144 total), n bounded 4..8 for CNF and 4..24 Horn; compare reference results to independent oracles, assert exact 100% parity and replay all proofs. Include complete/limited CNF budgets, SAT/UNSAT/UNKNOWN fixed controls; record per-seed verdict counts, rule evaluations and assignment counts, observed time and RSS; no claim of advantage over the equal-data oracle. CPU only, no paid inference, purchases, new external repository writes or large speculative infrastructure. All M1/M2 workflow steps retained and passed on candidate, plus pinned sibling execution on CI; no silently skipped parity. Local benchmark <=120s, sibling and native integration <=600s. Stop after these finite gates; M4 isolated THCE falsification, full heterogeneous graph orchestration, general software synthesis and GUI remain later work.
 
 Rollback: additive code and workflow gates, revert M3 changes without changing M1/M2 or any owned data. No deployment, release, third-party model, or external mutations.
+
+## Implementation and reproducibility
+
+Public bounded JSON request examples (save to a new local file):
+
+```json
+{"schema":"pinky.horn/v1","n":4,"facts":[0,1],"rules":[[[0,1],2],[[2],3]]}
+```
+
+```json
+{"schema":"pinky.cnf/v1","n":2,"clauses":[[1,-2],[2]],"budget":4}
+```
+
+```sh
+python -B -W error reference/symbolic_reasoning.py problem.json
+python -B -W error reference/native_symbolic.py --cli /absolute/path/to/aether --request problem.json
+python -B -W error reference/reasoning_experiment.py
+(cd reference && python -B -W error -m unittest -v)
+python -B -W error reference/native_symbolic.py --cli /absolute/path/to/aether
+python -B -W error integrations/reasoning/pipeline.py --cli /absolute/path/to/aether --epgrm /verified/epgrm --tsam /verified/tsam
+```
+
+Reference and native requests share closed validation, strict UTF-8 JSON, duplicate-field refusal and bounded input bytes. Atom numbers are zero-based; literal numbers are one-based signed integers. Output proof records identify the rule by its zero-based input ordinal. Search masks enumerate false/true variable assignments in increasing integer order, variable 1 the least significant bit. A returned SAT witness is checked against every clause and the CLI independently verifies the native decision; UNKNOWN is a budget outcome, not inconsistency.
+
+The Aether kernel accepts only bounded byte arrays: Horn initial flags 0/1 and rule triples (first premise, second premise or 255, head); CNF clauses of 3 cells padded with trailing zeros, positives 1..8 and negatives 9..16. Horn reports actual proof pairs, rule evaluation count, passes and closure flags; CNF reports actual verdict, witness mask or -1, and tested assignments. No model or fixture answer is supplied. Native runtime failure is never a logic verdict.
+
+The sibling integration verifies exact raw Git blobs (one EP-GRM file and four TSAM modules) and uses their actual implementations. Only read-only upstream checkouts are used. Local source-only integration is available by omitting --cli and is explicitly labeled local-reference, not native acceptance. TSAM parsing never executes the submitted source. Raw upstream verdicts are retained separately from admitted facts: when parse is false, all structural admissions are false even if a check vacuously passed the empty graph. The memory gate requires one full exact hit with the designated value 0; a partial cue, even at distance zero on known bits, is not a fact, and a match outside the designated scope is not admitted. CNF gates on explicit admission booleans; it does not negate an unproven Horn fact. EP-GRM projects verified proof steps into actual in-memory versioned graph primitives without executing its simulator; focus cardinality is observed per local rewrite, not evidence of total bounded memory or real hardware movement.

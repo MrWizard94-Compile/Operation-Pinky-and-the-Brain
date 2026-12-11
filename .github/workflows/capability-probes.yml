@@ -28,6 +28,10 @@ jobs:
         run: |
           set -euo pipefail
           /usr/bin/time -v timeout 120 python3 -B -W error reference/memory_experiment.py
+      - name: Preregistered symbolic and Boolean reference experiment
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 120 python3 -B -W error reference/reasoning_experiment.py
   aether:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -71,6 +75,35 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 python3 -B -W error reference/native_memory.py --cli "$cli"
+      - name: M3 native Horn and CNF acceptance (bounded CPU)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_symbolic.py --cli "$cli"
+      - name: Checkout exact EP-GRM source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Grok-Playground
+          ref: ecaa9b709d1f6f2b1f2c659343b90e5cd2292324
+          path: upstream-epgrm
+          persist-credentials: false
+          sparse-checkout: impl/tier2_reference_skeleton.py
+          sparse-checkout-cone-mode: false
+      - name: Checkout exact TSAM source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/TSAM
+          ref: ea7c3fcd66accd17f1361e474966ee05b527b2c6
+          path: upstream-tsam
+          persist-credentials: false
+          sparse-checkout: src/tsam
+      - name: M3 actual persisted memory, Aether, TSAM and EP-GRM adapters
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-epgrm rev-parse HEAD)" = "ecaa9b709d1f6f2b1f2c659343b90e5cd2292324"
+          test "$(git -C upstream-tsam rev-parse HEAD)" = "ea7c3fcd66accd17f1361e474966ee05b527b2c6"
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error integrations/reasoning/pipeline.py --cli "$cli" --epgrm "$PWD/upstream-epgrm" --tsam "$PWD/upstream-tsam"
       - name: Data-driven native scalar DAG parity (bounded CPU)
         run: |
           set -euo pipefail

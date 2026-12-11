@@ -1,0 +1,270 @@
+world symbolic_constraints
+
+weave validate_horn [borrow flags: Bytes, borrow rules: Bytes] -> Whole:
+  bind n <- extent borrow flags
+  bind size <- extent borrow rules
+  bind rows <- quotient size 3
+  bind extra <- remainder size 3
+  bind mutable status <- 0
+  bind mutable i <- 0
+  bind mutable off <- 0
+  bind mutable pos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  bind mutable h <- 0
+  choose less n 1:
+    revise status <- 40
+  choose less 32 n:
+    revise status <- 40
+  choose less 64 rows:
+    revise status <- 40
+  choose less 0 extra:
+    revise status <- 40
+  choose same status 0:
+    while less i n:
+      revise a <- octet borrow flags i
+      choose less 1 a:
+        revise status <- 41
+      revise i <- sum i 1
+  choose same status 0:
+    revise i <- 0
+    while less i rows:
+      revise off <- product i 3
+      revise a <- octet borrow rules off
+      revise pos <- sum off 1
+      revise b <- octet borrow rules pos
+      revise pos <- sum off 2
+      revise h <- octet borrow rules pos
+      choose less a n:
+        choose less h n:
+          choose less b 255:
+            choose same a b:
+              revise status <- 42
+            choose less b a:
+              revise status <- 42
+            choose less n b:
+              revise status <- 42
+            choose same n b:
+              revise status <- 42
+        otherwise:
+          revise status <- 42
+      otherwise:
+        revise status <- 42
+      revise i <- sum i 1
+  yield status
+
+weave get_flag [borrow state: Bytes, index: Whole] -> Whole:
+  bind off <- product index 8
+  yield unpack32 borrow state off
+
+weave set_flag [borrow state: Bytes, index: Whole] -> Bytes:
+  bind off <- product index 8
+  bind last <- sum off 8
+  bind size <- extent borrow state
+  bind front <- slice borrow state 0 off
+  bind back <- slice borrow state last size
+  bind encoded <- pack64 1
+  bind left <- fuse move front move encoded
+  yield fuse move left move back
+
+weave horn_run [borrow flags: Bytes, borrow rules: Bytes] -> Whole:
+  bind status <- call validate_horn borrow flags borrow rules
+  bind n <- extent borrow flags
+  bind size <- extent borrow rules
+  bind rows <- quotient size 3
+  bind mutable state <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable i <- 0
+  bind mutable digit <- 0
+  bind mutable off <- 0
+  bind mutable pos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  bind mutable h <- 0
+  bind mutable ready <- 0
+  bind mutable known <- 0
+  bind mutable changed <- 1
+  bind mutable passes <- 0
+  bind mutable evals <- 0
+  choose same status 0:
+    while less i n:
+      revise digit <- octet borrow flags i
+      revise encoded <- pack64 digit
+      revise state <- fuse borrow state borrow encoded
+      revise i <- sum i 1
+    speak "horn-v1\n"
+    speak render n
+    speak "\n"
+    while less 0 changed:
+      revise changed <- 0
+      revise i <- 0
+      revise passes <- sum passes 1
+      while less i rows:
+        revise evals <- sum evals 1
+        revise off <- product i 3
+        revise a <- octet borrow rules off
+        revise pos <- sum off 1
+        revise b <- octet borrow rules pos
+        revise pos <- sum off 2
+        revise h <- octet borrow rules pos
+        revise ready <- call get_flag borrow state a
+        choose less b 255:
+          revise digit <- call get_flag borrow state b
+          revise ready <- product ready digit
+        revise known <- call get_flag borrow state h
+        choose same known 0:
+          choose same ready 1:
+            revise state <- call set_flag borrow state h
+            revise changed <- 1
+            speak render h
+            speak "\n"
+            speak render i
+            speak "\n"
+        revise i <- sum i 1
+    speak "end\n"
+    speak render evals
+    speak "\n"
+    speak render passes
+    speak "\n"
+    revise i <- 0
+    while less i n:
+      revise digit <- call get_flag borrow state i
+      speak render digit
+      speak "\n"
+      revise i <- sum i 1
+  yield status
+
+weave validate_cnf [borrow data: Bytes, n: Whole, budget: Whole] -> Whole:
+  bind size <- extent borrow data
+  bind rows <- quotient size 3
+  bind extra <- remainder size 3
+  bind mutable status <- 0
+  bind mutable i <- 0
+  bind mutable p <- 0
+  bind mutable v <- 0
+  bind mutable padded <- 0
+  bind mutable cell <- 0
+  choose less 32 rows:
+    revise status <- 50
+  choose less 0 extra:
+    revise status <- 50
+  choose same status 0:
+    choose less n 1:
+      revise status <- 51
+    choose less 8 n:
+      revise status <- 51
+    choose less budget 1:
+      revise status <- 51
+    choose less 256 budget:
+      revise status <- 51
+  choose same status 0:
+    while less i size:
+      revise cell <- remainder i 3
+      choose same cell 0:
+        revise padded <- 0
+      revise v <- octet borrow data i
+      choose same v 0:
+        revise padded <- 1
+      otherwise:
+        choose same padded 1:
+          revise status <- 52
+        choose less 16 v:
+          revise status <- 52
+        revise p <- v
+        choose less 8 v:
+          revise p <- difference v 8
+        choose less n p:
+          revise status <- 52
+      revise i <- sum i 1
+  yield status
+
+weave power_two [n: Whole] -> Whole:
+  bind mutable i <- 0
+  bind mutable answer <- 1
+  while less i n:
+    revise answer <- product answer 2
+    revise i <- sum i 1
+  yield answer
+
+weave literal_holds [code: Whole, mask: Whole] -> Whole:
+  bind mutable variable <- code
+  bind mutable polarity <- 1
+  bind mutable answer <- 0
+  bind mutable i <- 1
+  bind mutable rest <- mask
+  bind mutable bit <- 0
+  choose less 8 code:
+    revise polarity <- 0
+    revise variable <- difference code 8
+  while less i variable:
+    revise rest <- quotient rest 2
+    revise i <- sum i 1
+  revise bit <- remainder rest 2
+  choose same bit polarity:
+    revise answer <- 1
+  yield answer
+
+weave cnf_holds [borrow data: Bytes, mask: Whole] -> Whole:
+  bind size <- extent borrow data
+  bind rows <- quotient size 3
+  bind mutable r <- 0
+  bind mutable i <- 0
+  bind mutable pos <- 0
+  bind mutable code <- 0
+  bind mutable sat <- 0
+  bind mutable hit <- 0
+  bind mutable answer <- 1
+  while less r rows:
+    choose same answer 1:
+      revise i <- 0
+      revise sat <- 0
+      while less i 3:
+        revise pos <- product r 3
+        revise pos <- sum pos i
+        revise code <- octet borrow data pos
+        choose less 0 code:
+          revise hit <- call literal_holds code mask
+          choose same hit 1:
+            revise sat <- 1
+        revise i <- sum i 1
+      choose same sat 0:
+        revise answer <- 0
+    revise r <- sum r 1
+  yield answer
+
+weave cnf_run [borrow data: Bytes, n: Whole, budget: Whole] -> Whole:
+  bind status <- call validate_cnf borrow data n budget
+  bind mutable total <- 0
+  bind mutable cap <- 0
+  bind mutable cursor <- 0
+  bind mutable tested <- 0
+  bind mutable verdict <- 0
+  bind mutable mask <- -1
+  bind mutable hit <- 0
+  choose same status 0:
+    revise total <- call power_two n
+    revise cap <- total
+    choose less budget cap:
+      revise cap <- budget
+    while less cursor cap:
+      revise hit <- call cnf_holds borrow data cursor
+      revise tested <- sum tested 1
+      choose same hit 1:
+        revise verdict <- 1
+        revise mask <- cursor
+        revise cursor <- cap
+      otherwise:
+        revise cursor <- sum cursor 1
+    choose same verdict 0:
+      choose same tested total:
+        revise verdict <- 2
+      otherwise:
+        revise verdict <- 3
+    speak "cnf-v1\n"
+    speak render verdict
+    speak "\n"
+    speak render mask
+    speak "\n"
+    speak render tested
+    speak "\n"
+  yield status
