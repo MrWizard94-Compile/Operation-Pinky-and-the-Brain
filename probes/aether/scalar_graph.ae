@@ -1,9 +1,5 @@
 world scalar_graph
 
-shape cell:
-  value Whole
-  adjoint Whole
-
 weave scaled_mul [a: Whole, b: Whole] -> Whole:
   bind raw <- product a b
   yield quotient raw 100000000
@@ -56,30 +52,39 @@ weave magnitude [borrow data: Bytes, offset: Whole] -> Whole:
 weave validate_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole:
   bind size <- extent borrow data
   bind extra <- remainder size 8
-  choose same extra 0:
-    bind nodes <- quotient size 8
-    choose less nodes 1:
-      yield 10
-    choose less 64 nodes:
-      yield 10
+  bind nodes <- quotient size 8
+  bind mutable status <- 0
+  choose less 0 extra:
+    revise status <- 10
+  choose less nodes 1:
+    revise status <- 10
+  choose less 64 nodes:
+    revise status <- 10
+  choose same status 0:
     choose less output 0:
-      yield 11
-    choose less output nodes:
-      choose less target -1000000000:
-        yield 12
-      choose less 1000000000 target:
-        yield 12
-      bind mutable index <- 0
-      bind mutable offset <- 0
-      bind mutable op <- 0
-      bind mutable apos <- 0
-      bind mutable bpos <- 0
-      bind mutable spos <- 0
-      bind mutable a <- 0
-      bind mutable b <- 0
-      bind mutable sign <- 0
-      bind mutable mag <- 0
-      while less index nodes:
+      revise status <- 11
+    choose less nodes output:
+      revise status <- 11
+    choose same nodes output:
+      revise status <- 11
+  choose same status 0:
+    choose less target -1000000000:
+      revise status <- 12
+    choose less 1000000000 target:
+      revise status <- 12
+  bind mutable index <- 0
+  bind mutable offset <- 0
+  bind mutable op <- 0
+  bind mutable apos <- 0
+  bind mutable bpos <- 0
+  bind mutable spos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  bind mutable sign <- 0
+  bind mutable mag <- 0
+  choose same status 0:
+    while less index nodes:
+      choose same status 0:
         revise offset <- product index 8
         revise op <- octet borrow data offset
         revise apos <- sum offset 1
@@ -90,50 +95,70 @@ weave validate_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole
         revise sign <- octet borrow data spos
         revise mag <- call magnitude borrow data offset
         choose less 4 op:
-          yield 13
-        choose less op 2:
-          choose less a 255:
-            yield 14
-          choose less b 255:
-            yield 14
-          choose less 1 sign:
-            yield 15
-          choose less 1000000000 mag:
-            yield 15
-          choose same mag 0:
-            choose same sign 1:
-              yield 15
+          revise status <- 13
         otherwise:
-          choose less 0 sign:
-            yield 15
-          choose less 0 mag:
-            yield 15
-          choose less index a:
-            yield 14
-          choose same index a:
-            yield 14
-          choose same op 4:
+          choose less op 2:
+            choose less a 255:
+              revise status <- 14
             choose less b 255:
-              yield 14
+              revise status <- 14
+            choose same status 0:
+              choose less 1 sign:
+                revise status <- 15
+              choose less 1000000000 mag:
+                revise status <- 15
+              choose same mag 0:
+                choose same sign 1:
+                  revise status <- 15
           otherwise:
-            choose less index b:
-              yield 14
-            choose same index b:
-              yield 14
-        revise index <- sum index 1
-      yield 0
-    otherwise:
-      yield 11
-  otherwise:
-    yield 10
+            choose less 0 sign:
+              revise status <- 15
+            choose less 0 mag:
+              revise status <- 15
+            choose same status 0:
+              choose less index a:
+                revise status <- 14
+              choose same index a:
+                revise status <- 14
+              choose same op 4:
+                choose less b 255:
+                  revise status <- 14
+              otherwise:
+                choose less index b:
+                  revise status <- 14
+                choose same index b:
+                  revise status <- 14
+      revise index <- sum index 1
+  yield status
+
+weave get_whole [borrow cells: Bytes, index: Whole] -> Whole:
+  bind offset <- product index 8
+  bind high_offset <- sum offset 4
+  bind low <- unpack32 borrow cells offset
+  bind mutable high <- unpack32 borrow cells high_offset
+  choose less 2147483647 high:
+    revise high <- difference high 4294967296
+  bind upper <- product high 4294967296
+  yield sum upper low
+
+weave put_whole [borrow cells: Bytes, index: Whole, value: Whole] -> Bytes:
+  bind offset <- product index 8
+  bind end <- sum offset 8
+  bind size <- extent borrow cells
+  bind prefix <- slice borrow cells 0 offset
+  bind suffix <- slice borrow cells end size
+  bind encoded <- pack64 value
+  bind head <- fuse move prefix move encoded
+  yield fuse move head move suffix
 
 weave execute_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole:
   bind status <- call validate_graph borrow data output target
   choose same status 0:
     bind size <- extent borrow data
     bind nodes <- quotient size 8
-    bind memory <- arena 1024
-    bind mutable cells <- table cell layout rows
+    bind mutable values <- bytes ""
+    bind mutable adjoints <- bytes ""
+    bind mutable encoded <- bytes ""
     bind mutable index <- 0
     bind mutable left <- 0
     bind mutable right <- 0
@@ -151,119 +176,83 @@ weave execute_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole:
     bind mutable sign <- 0
     bind mutable complement <- 0
     bind mutable slope <- 0
-    choose allocate access memory move cells nodes into cells:
-      while less index nodes:
-        revise offset <- product index 8
-        revise op <- octet borrow data offset
-        revise apos <- sum offset 1
-        revise bpos <- sum offset 2
-        revise spos <- sum offset 3
-        revise a <- octet borrow data apos
-        revise b <- octet borrow data bpos
-        choose less op 2:
-          revise value <- call magnitude borrow data offset
-          revise sign <- octet borrow data spos
-          choose same sign 1:
-            revise value <- difference 0 value
-        otherwise:
-          choose load borrow cells a value into left:
-            choose same op 4:
-              revise value <- call sigmoid left
-            otherwise:
-              choose load borrow cells b value into right:
-                choose same op 2:
-                  revise value <- sum left right
-                otherwise:
-                  revise value <- call scaled_mul left right
-              otherwise:
-                yield 16
-          otherwise:
-            yield 16
-        choose store move cells index value value into cells:
-          choose store move cells index adjoint 0 into cells:
-            revise index <- sum index 1
-          otherwise:
-            yield 16
-        otherwise:
-          yield 16
-      choose load borrow cells output value into value:
-        revise delta <- difference value target
-        choose store move cells output adjoint delta into cells:
-          revise index <- difference nodes 1
-        otherwise:
-          yield 16
+    while less index nodes:
+      revise offset <- product index 8
+      revise op <- octet borrow data offset
+      revise apos <- sum offset 1
+      revise bpos <- sum offset 2
+      revise spos <- sum offset 3
+      revise a <- octet borrow data apos
+      revise b <- octet borrow data bpos
+      choose less op 2:
+        revise value <- call magnitude borrow data offset
+        revise sign <- octet borrow data spos
+        choose same sign 1:
+          revise value <- difference 0 value
       otherwise:
-        yield 16
-      while less -1 index:
-        revise offset <- product index 8
-        revise op <- octet borrow data offset
-        revise apos <- sum offset 1
-        revise bpos <- sum offset 2
-        revise a <- octet borrow data apos
-        revise b <- octet borrow data bpos
-        choose load borrow cells index adjoint into delta:
-          choose less 1 op:
-            choose same op 4:
-              choose load borrow cells index value into value:
-                revise complement <- difference 100000000 value
-                revise slope <- call scaled_mul value complement
-                revise contribution <- call scaled_mul delta slope
-              otherwise:
-                yield 16
-            otherwise:
-              choose same op 2:
-                revise contribution <- delta
-              otherwise:
-                choose load borrow cells b value into right:
-                  revise contribution <- call scaled_mul delta right
-                otherwise:
-                  yield 16
-            choose load borrow cells a adjoint into old:
-              revise contribution <- sum old contribution
-              choose store move cells a adjoint contribution into cells:
-                choose less op 4:
-                  choose same op 2:
-                    revise contribution <- delta
-                  otherwise:
-                    choose load borrow cells a value into left:
-                      revise contribution <- call scaled_mul delta left
-                    otherwise:
-                      yield 16
-                  choose load borrow cells b adjoint into old:
-                    revise contribution <- sum old contribution
-                    choose store move cells b adjoint contribution into cells:
-                      revise contribution <- 0
-                    otherwise:
-                      yield 16
-                  otherwise:
-                    yield 16
-              otherwise:
-                yield 16
-            otherwise:
-              yield 16
+        revise left <- call get_whole borrow values a
+        choose same op 4:
+          revise value <- call sigmoid left
         otherwise:
-          yield 16
-        revise index <- difference index 1
-      speak "graph-v1\n"
-      speak render nodes
-      speak "\n"
-      speak render output
-      speak "\n"
-      revise index <- 0
-      while less index nodes:
-        choose load borrow cells index value into value:
-          choose load borrow cells index adjoint into delta:
-            speak render value
-            speak "\n"
-            speak render delta
-            speak "\n"
-            revise index <- sum index 1
+          revise right <- call get_whole borrow values b
+          choose same op 2:
+            revise value <- sum left right
           otherwise:
-            yield 16
+            revise value <- call scaled_mul left right
+      revise encoded <- pack64 value
+      revise values <- fuse move values move encoded
+      revise encoded <- pack64 0
+      revise adjoints <- fuse move adjoints move encoded
+      revise index <- sum index 1
+    revise value <- call get_whole borrow values output
+    revise delta <- difference value target
+    revise adjoints <- call put_whole borrow adjoints output delta
+    revise index <- difference nodes 1
+    while less -1 index:
+      revise offset <- product index 8
+      revise op <- octet borrow data offset
+      revise apos <- sum offset 1
+      revise bpos <- sum offset 2
+      revise a <- octet borrow data apos
+      revise b <- octet borrow data bpos
+      revise delta <- call get_whole borrow adjoints index
+      choose less 1 op:
+        choose same op 4:
+          revise value <- call get_whole borrow values index
+          revise complement <- difference 100000000 value
+          revise slope <- call scaled_mul value complement
+          revise contribution <- call scaled_mul delta slope
         otherwise:
-          yield 16
-      yield 0
-    otherwise:
-      yield 16
-  otherwise:
-    yield status
+          choose same op 2:
+            revise contribution <- delta
+          otherwise:
+            revise right <- call get_whole borrow values b
+            revise contribution <- call scaled_mul delta right
+        revise old <- call get_whole borrow adjoints a
+        revise contribution <- sum old contribution
+        revise adjoints <- call put_whole borrow adjoints a contribution
+        choose less op 4:
+          choose same op 2:
+            revise contribution <- delta
+          otherwise:
+            revise left <- call get_whole borrow values a
+            revise contribution <- call scaled_mul delta left
+          revise old <- call get_whole borrow adjoints b
+          revise contribution <- sum old contribution
+          revise adjoints <- call put_whole borrow adjoints b contribution
+      revise index <- difference index 1
+    speak "graph-v1\n"
+    speak render nodes
+    speak "\n"
+    speak render output
+    speak "\n"
+    revise index <- 0
+    while less index nodes:
+      revise value <- call get_whole borrow values index
+      revise delta <- call get_whole borrow adjoints index
+      speak render value
+      speak "\n"
+      speak render delta
+      speak "\n"
+      revise index <- sum index 1
+  yield status

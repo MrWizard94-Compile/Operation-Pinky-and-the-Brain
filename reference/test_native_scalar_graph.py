@@ -9,8 +9,8 @@ from native_scalar_graph import (FOOTER, KERNEL, descriptor, expected, guest_sou
 class NativeScalarGraphTests(unittest.TestCase):
     def test_positive_corpus_and_binary_contract(self):
         cases = list(positive_cases())
-        self.assertEqual(len(cases), 23)
-        self.assertEqual(sum(2*len(c.graph.nodes) for c in cases), 1204)
+        self.assertEqual(len(cases), 24)
+        self.assertEqual(sum(2*len(c.graph.nodes) for c in cases), 1216)
         names = set()
         for c in cases:
             with self.subTest(name=c.name):
@@ -37,6 +37,10 @@ class NativeScalarGraphTests(unittest.TestCase):
         self.assertEqual(expected(cases['nonlast-disconnected']),
                          [(S//2, 5*S//4), (-S//4, 5*S//4), (S//4, 5*S//4),
                           (3*S, 0), (3*S//4, 0)])
+        wide = expected(cases['wide-whole'])
+        self.assertEqual(wide[2][0], -100*S)
+        self.assertEqual(wide[3][0], 100*S)
+        self.assertEqual(wide[-1][0], S//2)
         for sign in (-1, 1):
             result = expected(cases[f'saturation-{sign}'])
             self.assertEqual(result[-1][0], S if sign > 0 else 0)
@@ -50,6 +54,14 @@ class NativeScalarGraphTests(unittest.TestCase):
         for label, data, out, target, status in bad:
             with self.subTest(label=label):
                 self.assertTrue(guest_source(data, out, target).startswith(KERNEL.read_text()))
+
+    def test_product_control_flow_and_signed_whole_storage(self):
+        source = KERNEL.read_text()
+        self.assertTrue(all(line.startswith("  yield ") for line in source.splitlines()
+                            if line.strip().startswith("yield ")))
+        self.assertIn("pack64 value", source)
+        self.assertIn("unpack32 borrow cells offset", source)
+        self.assertIn("difference high 4294967296", source)
 
     def test_report_requires_complete_integer_payload_and_footer(self):
         output = 'graph-v1\n2\n1\n-3\n4\n5\n-6\n'+FOOTER+'0\n'

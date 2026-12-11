@@ -108,6 +108,13 @@ def positive_cases():
             Node('x', 'input'), Node('p', 'parameter'), Node('z', 'add', ('x', 'p')),
             Node('y', 'sigmoid', ('z',)),
         ], 'y'), {'x': sign*8*S}, {'p': sign*8*S}, (0 if sign > 0 else S))
+    # Exercise both signs beyond 32 bits while avoiding checked multiplication
+    # overflow in the backward pass. This extends the original corpus.
+    yield Case('wide-whole', Graph([
+        Node('x', 'input'), Node('p', 'parameter'), Node('negative', 'mul', ('x', 'p')),
+        Node('positive', 'mul', ('x', 'x')), Node('z', 'add', ('negative', 'positive')),
+        Node('y', 'sigmoid', ('z',)),
+    ], 'y'), {'x': 10*S}, {'p': -10*S}, S)
     # Capacity edge with safe growth: one leaf, 63 sigmoid nodes.
     nodes = [Node('x', 'input')]
     for i in range(1, MAX_NODES):
