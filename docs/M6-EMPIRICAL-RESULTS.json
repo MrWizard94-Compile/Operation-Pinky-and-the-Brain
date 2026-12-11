@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "candidate": "parent",
+      "edit_count": 0,
+      "edits": [],
+      "held_out_correct": 11,
+      "held_out_exact": true,
+      "held_out_mismatches": [],
+      "held_out_total": 11,
+      "publish_error": null,
+      "publish_ok": true,
+      "select_correct": 16,
+      "select_exact": true,
+      "select_mismatches": [],
+      "select_total": 16,
+      "stage": "publish",
+      "validate_ok": true,
+      "validate_reason": "ok"
+    },
+    {
+      "candidate": "raise_threshold",
+      "edit_count": 1,
+      "edits": [
+        "set_config"
+      ],
+      "held_out_correct": 8,
+      "held_out_exact": false,
+      "held_out_mismatches": [
+        "held_out:11:marginal-neural",
+        "held_out:23:marginal-neural",
+        "held_out:47:marginal-neural"
+      ],
+      "held_out_total": 11,
+      "publish_error": "publish requires exact held-out score",
+      "publish_ok": false,
+      "select_correct": 16,
+      "select_exact": true,
+      "select_mismatches": [],
+      "select_total": 16,
+      "stage": "score_held_out",
+      "validate_ok": true,
+      "validate_reason": "ok"
+    },
+    {
+      "candidate": "omit_field",
+      "edit_count": 1,
+      "edits": [
+        "replace_kind"
+      ],
+      "held_out_correct": 9,
+      "held_out_exact": false,
+      "held_out_mismatches": [
+        "held_out:47:zero-field",
+        "held_out:47:wrong-charge"
+      ],
+      "held_out_total": 11,
+      "publish_error": "publish requires exact select score",
+      "publish_ok": false,
+      "select_correct": 12,
+      "select_exact": false,
+      "select_mismatches": [
+        "select:11:zero-field",
+        "select:11:wrong-charge",
+        "select:23:zero-field",
+        "select:23:wrong-charge"
+      ],
+      "select_total": 16,
+      "stage": "score_held_out",
+      "validate_ok": true,
+      "validate_reason": "ok"
+    },
+    {
+      "candidate": "thce_replace",
+      "edit_count": 1,
+      "edits": [
+        "replace_kind"
+      ],
+      "stage": "propose",
+      "validate_ok": false,
+      "validate_reason": "forbidden kind: thce_winding"
+    },
+    {
+      "candidate": "over_budget",
+      "edit_count": 4,
+      "edits": [
+        "set_config",
+        "set_config",
+        "set_config",
+        "set_config"
+      ],
+      "stage": "propose",
+      "validate_ok": false,
+      "validate_reason": "edit budget exceeded"
+    }
+  ],
+  "summary": {
+    "claim": "technical governed mutation with held-out publish gate; not AGI or open-ended architectural superiority",
+    "held_out_cases": 11,
+    "published": [
+      "parent"
+    ],
+    "refused_validate": [
+      "thce_replace",
+      "over_budget"
+    ],
+    "select_cases": 16,
+    "ungoverned_choice": "raise_threshold",
+    "wall_seconds": 0.014046
+  }
+}

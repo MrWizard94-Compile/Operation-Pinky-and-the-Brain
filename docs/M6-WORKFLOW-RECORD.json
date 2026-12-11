@@ -1,0 +1,133 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M6-2026-12-11",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "M6 governed mutation with held-out evaluation; C1-C6. No THCE privilege, no GPU, purchases, paid inference, deployment, AGI or sister-repo mutation.",
+  "candidate": "pending-staging",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Authorized finite M6 contract from CHARTER governed mutation + held-out evaluation.",
+      "evidence": ["authorization", "preregister"]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Fresh origin/main at M5 docs tip c800c3b inspected; M5 runtime tip f494f33 retained.",
+      "evidence": ["baseline", "law"]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Host governor + closed edit catalog; THCE excluded; select/held-out disjoint by design.",
+      "evidence": ["design", "review"]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "C1-C6 fixtures, authority stages and budgets preregistered in M6 doc.",
+      "evidence": ["preregister", "design"]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Complete governor, experiment, tests, CI step and empirical artifact.",
+      "evidence": ["source"]
+    },
+    {
+      "stage": 6,
+      "status": "open",
+      "reason": "Awaiting serial staging CI then tip confirmation on main after FF promote.",
+      "evidence": ["reference"]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Technical governance gate only; no scientific superiority or THCE promotion claim.",
+      "evidence": ["review", "reference"]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Independent steward review and full Constitution adoption remain open.",
+      "evidence": ["law", "review"]
+    },
+    {
+      "stage": 9,
+      "status": "open",
+      "reason": "Serial staging push pending; promote only after green CI; no feature-branch PR.",
+      "evidence": ["authorization", "publication"]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Installed mirror, enforceable branch-budget ruleset certification and Keeper integration remain open.",
+      "evidence": ["law"]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "C1",
+      "criterion": "Declarative edits validated before evaluation; refuse unknown/THCE/over-budget",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference", "source"]
+    },
+    {
+      "id": "C2",
+      "criterion": "Authority stages propose→validate→score_select→score_held_out→publish enforced",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C3",
+      "criterion": "Disjoint select (16) vs held-out (11 with marginal-neural) fixtures",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C4",
+      "criterion": "Catalog outcomes: parent publish; raise_threshold held-out fail; omit_field select fail; THCE/over-budget refuse",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C5",
+      "criterion": "Ungoverned select-only prefers raise_threshold; governed publishes only parent",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C6",
+      "criterion": "All M1-M5 workflow jobs retained; mutation CI step added; no sister mutation",
+      "status": "open",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    }
+  ],
+  "evidence": {
+    "preregister": ["docs/M6-GOVERNED-MUTATION.md"],
+    "source": [
+      "reference/governed_mutation.py",
+      "reference/mutation_experiment.py",
+      "reference/test_governed_mutation.py",
+      ".github/workflows/capability-probes.yml"
+    ],
+    "reference": ["docs/M6-EMPIRICAL-RESULTS.json"],
+    "publication": [],
+    "law": ["AGENTS.md", "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6"]
+  },
+  "limitations": [
+    "Mutation governance is a host authority layer; native Aether remains the inherited M5 published-parent guest.",
+    "Finite closed catalog, not open-ended architecture search.",
+    "No scientific superiority, AGI or THCE promotion claimed.",
+    "Governance adoption, steward review and Keeper amendment remain open as for M1-M5."
+  ]
+}

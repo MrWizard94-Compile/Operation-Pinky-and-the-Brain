@@ -12,6 +12,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **All six bounded M5 technical gates passed** at [accepted tip `f494f334728a`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/f494f334728a1a13d351b7167ac6dc43c8ce54a0), [run 48821630134](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134). Typed composition of admitted neural, memory, Horn/CNF and conventional field operators matches the 24-case eligibility table; each homogeneous baseline errs at least once on that table; native Aether covers memory ranking plus Horn/CNF; THCE kinds remain refused with no privileged status. M5 is technical composition necessity on a finite table, not evidence of general architectural superiority. See [M5 closeout](docs/M5-HETEROGENEOUS-COMPOSITION.md).
 
+**M6 governed mutation** is on the serial `staging` slot pending clean CI and fast-forward promotion to `main`. Technical acceptance is not claimed until promotion with run evidence. See [M6 contract](docs/M6-GOVERNED-MUTATION.md).
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.
@@ -29,6 +31,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [M3 symbolic reasoning and constraint adapters](docs/M3-SYMBOLIC-CONSTRAINTS.md)
 - [M4 isolated THCE falsification and matched baselines](docs/M4-THCE-FALSIFICATION.md)
 - [M5 heterogeneous composition contract](docs/M5-HETEROGENEOUS-COMPOSITION.md)
+- [M6 governed mutation with held-out evaluation](docs/M6-GOVERNED-MUTATION.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
 ## Run the first executable reference
