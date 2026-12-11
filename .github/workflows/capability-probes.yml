@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           "$cli" version
-          "$cli" test probes/aether/whole_test.ae probes/aether/storage_test.ae probes/aether/sigmoid_test.ae probes/aether/shared_edge_test.ae --report "$RUNNER_TEMP/pinky-aether-positive.json"
+          "$cli" test probes/aether/whole_test.ae probes/aether/storage_test.ae probes/aether/sigmoid_test.ae probes/aether/shared_edge_test.ae probes/aether/xor_batch_test.ae --report "$RUNNER_TEMP/pinky-aether-positive.json"
           cat "$RUNNER_TEMP/pinky-aether-positive.json"
           "$cli" compile probes/aether/negative/nonzero.ae --output "$RUNNER_TEMP/pinky-nonzero.aeth"
           if "$cli" test probes/aether/negative/nonzero.ae; then
