@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           /usr/bin/time -v timeout 120 python3 -B -W error reference/reasoning_experiment.py
   thce-falsification:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: '1'
