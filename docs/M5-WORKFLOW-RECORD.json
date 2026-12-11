@@ -4,7 +4,7 @@
   "invocation": "pinky-M5-2026-03-11",
   "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
   "scope": "M5 heterogeneous composition of admitted neural, memory, Horn/CNF and conventional field operators vs homogeneous baselines; C1-C6. No THCE privilege, no GPU, purchases, paid inference, deployment or sister-repo mutation.",
-  "candidate": "pending-pr",
+  "candidate": "1fcd3480a57ac6c4ca3318d16092eb0b746838d0",
   "claim": "partial",
   "stages": [
     {
