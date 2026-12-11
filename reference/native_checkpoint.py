@@ -124,7 +124,9 @@ def parse_guest(stdout, count):
     lines = stdout.splitlines()
     width = len(FIELDS) + 1
     if len(lines) != count * width + 1 or lines[-1] != FOOTER:
-        raise ValueError('unexpected guest output or nonzero guest exit')
+        raise ValueError(f'unexpected guest output or nonzero guest exit: '
+                         f'{len(lines)} lines (expected {count * width + 1}), '
+                         f'zero footer={bool(lines and lines[-1] == FOOTER)}')
     rows = []
     for start in range(0, count * width, width):
         if lines[start] != MARKER:
@@ -152,14 +154,16 @@ def guest_source(requests):
             f'weave emit{i} [] -> Whole:',
             f'  bind p{i} <- make weights {values}',
             f'  bind t{i} <- call train borrow p{i} {relative}',
-            f'  speak "{MARKER}"',
+            f'  speak "{MARKER}\\n"',
             f'  bind relative{i} <- field borrow t{i} epoch',
             f'  bind absolute{i} <- sum relative{i} {state["epoch"]}',
             f'  speak render absolute{i}',
+            '  speak "\\n"',
         ]
         for field in FIELDS[1:]:
             source += [f'  bind value{i}_{field} <- field borrow t{i} {field}',
-                       f'  speak render value{i}_{field}']
+                       f'  speak render value{i}_{field}',
+                       '  speak "\\n"']
         source += ['  yield 0', '']
     source += ['weave main [] -> Whole:', '  bind mutable failures <- 0']
     for i in range(len(requests)):

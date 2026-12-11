@@ -79,6 +79,8 @@ class CheckpointTests(unittest.TestCase):
         self.assertIn('call train borrow p0 1', source)
         self.assertIn('call train borrow p1 0', source)
         self.assertIn('sum relative0 100', source)
+        self.assertEqual(source.count('  speak "' + MARKER + r'\n' + '"'), 2)
+        self.assertEqual(source.count('  speak "' + r'\n' + '"'), 2*len(FIELDS))
         for cap in (99, MAX_EPOCHS+1, True):
             with self.assertRaises(ValueError):
                 guest_source([(relative_state, cap)])
