@@ -1,0 +1,15 @@
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -146,6 +146,12 @@
+   leaf type. Verify that a filled leaf round-trips the declared cell count;
+   neither a reimplemented compressor nor a hard-coded count replaces a call
+   to the shipped store.
++- For a reported resource occupancy or high-water mark, distinguish configured
++  capacity, observed maximum, and any transient merge or allocation peak.
++  Derive the observed value from the actual returned/retained state across
++  the measured workload. Include a workload that does not saturate the cap:
++  a reporter substituting the configured cap for the observed count must
++  fail. Keep counts of distinct work phases separate from output cardinality.
+ - For a visual sampling span, measure shipped mesh vertices or shader inputs
+   in the contract's units. World-space metres after a grid-scale change do
+   not prove tiles per cell. A face specified to sample one full authored tile

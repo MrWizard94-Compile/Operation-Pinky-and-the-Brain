@@ -34,3 +34,33 @@ M2 is additive to M1. The CI workflow executes the reference empirical corpus an
 ## First native attempt (preserved negative observation)
 
 Candidate `14b548eb56de6aa4c64819f58993e31f7a032aa0`, [run 48804398858](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804398858): reference job passed all 41 tests and all 1,008 empirical ranked queries. The pinned 0.37.0 seed compiler rejected the first native empty-store fixture at line 70, column 5: bindings are only permitted at weave root, not conditional block scope. It did not execute native retrieval; the later M1 steps in that job did not run. Hoisted every rank-operation binding to weave root, retaining the input admission, native computation, rank order and all acceptance criteria. The full workflow must run again on the corrected candidate.
+
+## Final acceptance evidence
+
+Accepted implementation candidate: [`3ee5dd1b3127ddb2664f922533c9d9cc8f124739`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739), [CI run 48804685661](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661). The prior failing candidate remains in history. A subsequent documentation-only closeout records evidence rather than claiming a separate runtime run on the documentation commit.
+
+| Gate | Evidence |
+|---|---|
+| P1 — durable store | [Reference job](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741690): 13 new tests; actual CLI process writes and reads, uncommitted child crash with rollback journal, explicit recovery, deterministic ties, data/schema corruption and capacity refusal. |
+| P2 — exact rank contract | Same reference job: all 1,008 ranked queries matched full-sort oracle; checks include empty, threshold, insufficient known bits, domain bounds, and tie ordering. |
+| P3 — Aether native | [Aether job](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741670): 7 restored query fixtures, 13 actual seed-compiled batches, 36 exact merged result fields plus per-batch oracle comparisons, 11 negative cases; 7.31 s including compilation, child writers and rejection cases, 27,384 KiB reported peak RSS. [Full recorded observations](M2-NATIVE-RESULTS.json). |
+| P4 — preregistered CPU experiment | Reference job: all empirical thresholds passed, including each seed/size and shifted-target negative control. Complete nine-row output in [M2-EMPIRICAL-RESULTS.json](M2-EMPIRICAL-RESULTS.json). |
+| P5 — prior regressions | 41 tests, all inherited Aether gates, [CGP browser](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741948) and [SEF Windows](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741945) passed on the exact candidate. No original workflow line removed. |
+
+### Repeated empirical observations
+
+| Associations | Seed 11 top-1 | Seed 23 top-1 | Seed 47 top-1 | Combined | Recent-16 baseline |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 16/16 | 16/16 | 16/16 | 48/48 (100%) | 48/48 |
+| 64 | 63/64 | 64/64 | 64/64 | 191/192 (99.48%) | 48/192 |
+| 256 | 251/256 | 253/256 | 253/256 | 757/768 (98.57%) | 48/768 |
+
+Total exact ranked parity 1008/1008; correct target 996/1008; shifted-target matches 0/1008; abstentions 0. At N=256 the gain over the deliberately capacity-limited recent-window baseline is 92.32 percentage points, not an equally provisioned speed or accuracy advantage. The full-sort oracle is the equal-data baseline. Every query scores every stored key, and every verified snapshot audits every record: 209,664 comparisons and 209,664 separate audit rows. The largest experimental database occupied 32,768 bytes; reference workload elapsed 1.13s and GNU time reported peak RSS 26,184 KiB on the CI runner (local rerun 1.92s, 14,080 KiB). Runtime and memory are runner-dependent, not silicon efficiency or constrained-device acceptance. Returned candidates never exceeded 4, but Python insertion can transiently hold 5 before trimming and native merge combines up to 8 candidates (additional lists/references and the verified snapshot are not counted in that number). The observed maximum is reported, not the configured top-k.
+
+### Governance and interpretation
+
+All 145 original blob paths retained, 143 unchanged; exactly 8 paths differ from M1 closeout, including six new paths, no removal, and 151 total blobs at tested candidate. Exact changed file hashes matched local intended implementation and remote tree. Main only, no open PR. The source manifest for Constitution v7.18.0 was checked 26/26 raw Git blobs against canonical accepted main. The local filesystem adoption checker passed for the materialized project subset; it is not full installed mirror, indirect consumer, or pinned governance-CI verification. Branch names are presently compliant but there is no repository branch-creation budget ruleset; no admin changes or upstream mutations were authorized here. Independent steward review remains open. See [partial workflow record](M2-WORKFLOW-RECORD.json), structurally validated, not proof of compliance.
+
+Rule-specific proposal for Keeper: [observed-capacity patch](M2-KEEPER-OBSERVED-CAPACITY.patch) against canonical v7.18.0, extending the existing TEST-QUALITY-001 measurement section. The first exploratory report relabeled a configured cap of 4 as observed occupancy; the corrected implementation measures actual returned count, and an independent full-sort review of all nine measurement rows rejects a synthetic constant-cap substitution (first observed maximum was 2). The patch was verified with git apply --check and applied to a disposable copy of the verified source. It is a queued rule-specific proposal, not a versioned canonical amendment or accepted law. Keeper owns serial integration and version/ledger changes.
+
+**M2 bounded technical acceptance: complete.** Persistent storage and associative retrieval are real; the durable store feeds native computation. This is not yet an integrated recurrent cognitive workspace, a trained semantic embedding model, an ANN index, a general semantic memory system, a live upstream LWF adapter, or production deployment. M3 (symbolic and constraint adapters) is the next finite research boundary; not started in this milestone.

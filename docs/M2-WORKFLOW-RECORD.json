@@ -1,0 +1,428 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M2-2026-12-11",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Bounded persistent memory and associative retrieval; M2 P1-P5 in docs/M2-ASSOCIATIVE-MEMORY.md; no upstream modifications, purchases, deployment or paid inference.",
+  "candidate": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Authorized scope and preregistered contract.",
+      "evidence": [
+        "authorization",
+        "preregister"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Baseline, law manifest, and dependency pins verified.",
+      "evidence": [
+        "baseline",
+        "law"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "LWF semantics and persistence trust boundary reviewed.",
+      "evidence": [
+        "design"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Finite P1-P5, budgets, rollback and independent oracle.",
+      "evidence": [
+        "preregister",
+        "design"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Bounded ledger, native guest, CLI and tests.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Exact candidate runtime and regression results.",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Initial compiler failure preserved, corrected root cause; measurable claims delimited.",
+      "evidence": [
+        "first-native-failure",
+        "reference",
+        "native",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Independent steward review and full adoption remain unaccepted.",
+      "evidence": [
+        "law",
+        "review"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Remote exact candidate verified main only, no open PR.",
+      "evidence": [
+        "authorization",
+        "publication",
+        "review"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Installed mirror verification, branch budget enforcement and Keeper canonical review remain open.",
+      "evidence": [
+        "law",
+        "proposal"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "P1",
+      "criterion": "Durable closed transactional storage, cross-process CLI and crash recovery",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "id": "P2",
+      "criterion": "Independent exact ranked results and strict query/record validation",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "id": "P3",
+      "criterion": "Pinned native guest retrieval from restored rows, exact batch and merged oracle, negatives",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "native"
+      ]
+    },
+    {
+      "id": "P4",
+      "criterion": "1008 preregistered queries, accuracy and negative control, cost evidence",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "id": "P5",
+      "criterion": "Preserve and pass all M1 checks in exact candidate workflow",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Finite bounded technical P1-P5",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "open",
+      "reason": "Dependency pins and law-tree hashes verified; frozen-load tool and installed mirrors not certified.",
+      "evidence": [
+        "law",
+        "native"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "First compiler rejection corrected without adjusting tests; final workflow required.",
+      "evidence": [
+        "first-native-failure",
+        "native"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Independent oracle, actual persistence and runtime tests.",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Closed contract, commands, rollback, limits, actual evidence.",
+      "evidence": [
+        "preregister",
+        "design",
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Closed schema and path, capacity/shape/chain checks, synthetic data, env allow-list for new native path.",
+      "evidence": [
+        "source",
+        "design"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Measured workload and exact comparison count, audit cost separate, no resource superiority claim.",
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Same pinned Aether, original CGP and SEF, checked source law.",
+      "evidence": [
+        "native",
+        "cgp",
+        "sef",
+        "law"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Reviewed full immutable candidate tree and changed paths.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Fixed CPU limits; no API spend, purchases or new external repo writes.",
+      "evidence": [
+        "authorization",
+        "review"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Independent reproducible seed corpus and pinned runtime; timings vary, no packaged deployable claim.",
+      "evidence": [
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Sibling design attributed, no copied implementation or invention claim.",
+      "evidence": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "Single integrator, no delegated work.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Versioned technical report, explicit evidence limits and next steps.",
+      "evidence": [
+        "preregister",
+        "review",
+        "publication"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self-audit below records verified scope and omissions.",
+      "evidence": [
+        "review",
+        "law"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "Director authorized M2 persistent memory and associative retrieval; standing publication authority covers the Pinky repository."
+    },
+    {
+      "id": "preregister",
+      "kind": "analysis",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "Prespecified contract and thresholds before implementation: https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/9905971766d0ff5e83995515590f814c2bea6d26"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "cadcda0cf6a20a3a415813e09642cfc619b819b9",
+      "reference": "Initial M1 closeout SHA and tree verified; a remote tree comparison showed additive changes and no original M1 test or probe removal."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "Current accepted Constitution main v7.18.0; 26/26 raw blob hashes compared to the canonical tree; no installed mirror or full frozen-load checkout certification."
+    },
+    {
+      "id": "design",
+      "kind": "analysis",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "Versioned SQLite closed schema and digest chain; exact masked Hamming, bounded native batches; LWF design comparison at ea18f7b364185d077070a185132d48688b555cab, no cross-repo runtime claim."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "All changed file hashes and exact candidate tree checked; Python compile and 41 local tests pass, no removed workflow step or prior test path; no exact Git checkout gate-integrity tool."
+    },
+    {
+      "id": "reference",
+      "kind": "runtime",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741690: 41 tests, actual separate-process crash rollback, 1008/1008 ranked query parity; 996 correct targets, 0 shifted targets, measured 1.13s and 26184 KiB RSS."
+    },
+    {
+      "id": "first-native-failure",
+      "kind": "runtime",
+      "subject": "14b548eb56de6aa4c64819f58993e31f7a032aa0",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804398858/job/150050711179: first guest compile failed because binds were declared in block scope; no native retrieval run."
+    },
+    {
+      "id": "native",
+      "kind": "runtime",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741670: native M2 step success, actual pinned Aether batch/recovery and rejection fixtures; all inherited Aether steps pass."
+    },
+    {
+      "id": "cgp",
+      "kind": "runtime",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741948: real CGP M1 browser acceptance and clean shutdown."
+    },
+    {
+      "id": "sef",
+      "kind": "runtime",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661/job/150051741945: real SEF windows M1 parity, limits, cancellation, timeout and cleanup."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "Matched remote full tree against initial blobs plus reviewed additive paths; primitive M2 payloads are synthetic, no user data or paid inference; no claims of scaling or actual LWF adapter."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739"
+    },
+    {
+      "id": "proposal",
+      "kind": "review",
+      "subject": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+      "reference": "docs/M2-KEEPER-OBSERVED-CAPACITY.patch: exact rule-specific diff applies to hash-verified source; independent oracle observed returned occupancy in 9 report rows and rejected substituting constant cap 4 for actual 2. Keeper owns integration; not a versioned canonical amendment."
+    }
+  ],
+  "evolution": {
+    "status": "unstarted",
+    "evidence": [
+      "proposal"
+    ]
+  },
+  "self_audit": [
+    "Verified candidate source and remote tree against the frozen M1 closeout; original M1 probes and workflows preserved.",
+    "13 new local persistent-memory tests, 41 total tests and 1008 empirical queries; separate process crash recovery observed.",
+    "Native Aether seed\u2192VM ranked restoration actually passed; first compiler failure preserved and root binding scope corrected.",
+    "All M1 jobs must pass at candidate before P5 closure; no inference, purchases, production deployment, or external repository modification.",
+    "LWF design attribution is not a live LWF runtime adapter or cross-repository differential parity claim.",
+    "Constitution source verified by raw blob hashes, but installed mirror and full adoption, independent review, and enforced branch policy remain open."
+  ],
+  "remaining": [
+    "Independent review and complete constitutional adoption, installed mirror/frozen-load verification and branch-creation ruleset enforcement.",
+    "Keeper to review the exact rule-specific proposal; no canonical Constitution mutation or versioned amendment claim.",
+    "Proceed to M3 symbolic and constraint adapters only in a new authorized milestone."
+  ],
+  "publication": {
+    "initial_sha": "cadcda0cf6a20a3a415813e09642cfc619b819b9",
+    "remote_sha": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+    "commit_sha": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M2-ASSOCIATIVE-MEMORY.md",
+      "probes/aether/associative_memory.ae",
+      "reference/memory_experiment.py",
+      "reference/memory_ledger.py",
+      "reference/native_memory.py",
+      "reference/test_memory_ledger.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

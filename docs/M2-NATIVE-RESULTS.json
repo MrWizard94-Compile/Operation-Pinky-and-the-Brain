@@ -1,0 +1,33 @@
+{
+  "schema": "pinky.m2-native-evidence/v1",
+  "candidate": "3ee5dd1b3127ddb2664f922533c9d9cc8f124739",
+  "run": 48804685661,
+  "job": 150051741670,
+  "wall_seconds": 7.31,
+  "max_rss_kib": 27384,
+  "query_fixtures": 7,
+  "real_batches": 13,
+  "global_exact_result_fields": 36,
+  "rejected": 11,
+  "observations": [
+    "PASS native empty: rows=0 batches=1 hits=[] head=80fb52e2b1c54584bb1b63c7339b69148a342c69acc9dc76806be4eb5509751d",
+    "PASS native ties: rows=3 batches=1 hits=[Hit(distance=0, id=1, value=-7), Hit(distance=0, id=2, value=9)] head=b45e263f74fe300238751c494f2ef463c74f971bea642ece8ea60c6b8df30652",
+    "PASS native threshold: rows=3 batches=1 hits=[] head=b45e263f74fe300238751c494f2ef463c74f971bea642ece8ea60c6b8df30652",
+    "PASS native boundary: rows=64 batches=1 hits=[Hit(distance=3, id=64, value=-115261301), Hit(distance=4, id=21, value=603600380)] head=1915230739bc6608bd0562c872c9e305529f2522fd8b80211d71a60fb1de06e5",
+    "PASS native multi-a: rows=130 batches=3 hits=[Hit(distance=3, id=1, value=618769808), Hit(distance=4, id=119, value=1678880072), Hit(distance=5, id=23, value=-1993782805)] head=353cc371554827928c3de0dea5556cb1a05c2a35fe1e860316d6272f1b110579",
+    "PASS native multi-b: rows=130 batches=3 hits=[Hit(distance=3, id=65, value=-1450575236), Hit(distance=6, id=86, value=-157149556)] head=353cc371554827928c3de0dea5556cb1a05c2a35fe1e860316d6272f1b110579",
+    "PASS native multi-c: rows=130 batches=3 hits=[Hit(distance=3, id=130, value=1811721449), Hit(distance=6, id=53, value=-335969185), Hit(distance=6, id=64, value=-115261301)] head=353cc371554827928c3de0dea5556cb1a05c2a35fe1e860316d6272f1b110579",
+    "PASS native reject shape: status=30",
+    "PASS native reject row-over-cap: status=30",
+    "PASS native reject short-cue: status=31",
+    "PASS native reject long-cue: status=31",
+    "PASS native reject cue-symbol: status=31",
+    "PASS native reject all-erased: status=31",
+    "PASS native reject k-zero: status=32",
+    "PASS native reject k-high: status=32",
+    "PASS native reject limit-negative: status=32",
+    "PASS native reject limit-high: status=32",
+    "PASS native reject key-symbol: status=33",
+    "PASS M2 native: 7 persisted query fixtures, 13 real batches, 36 exact result fields, 11 negative cases"
+  ]
+}

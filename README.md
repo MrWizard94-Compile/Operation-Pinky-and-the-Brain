@@ -4,6 +4,8 @@
 
 Status: CPU research prototype. **All six bounded M1 technical gates passed** at [accepted implementation `3646900a5659`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7), [run 48695549119](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48695549119): native scalar graph, generalized training and checkpoint restoration, local CGP browser lab, and private Windows SEF execution pilot. Full constitutional adoption and independent steward review remain open; no general production runtime, unrestricted graph editor or desktop installation claimed.
 
+**M2 bounded technical gates passed** at [accepted implementation `3ee5dd1b3127`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739), [run 48804685661](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661). Durable SQLite associative ledger, incomplete/corrupted cue exact ranking, native Aether restoration and all M1 regressions verified; see the M2 closeout.
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.
