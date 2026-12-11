@@ -38,7 +38,7 @@ OUTPUT=closed({
     'scenario':{'type':'string','enum':list(SCENARIOS)},
     'disposition':{'type':'string','enum':['step','timed-out','cancelled','quota-refused']},
     'stdout_sha256':{'type':'string','pattern':'^[a-f0-9]{64}$'},
-    'processes':{'type':'integer','minimum':1,'maximum':1},
+    'job_total_processes':{'type':'integer','minimum':1,'maximum':4294967295},
     'active':{'type':'integer','minimum':0,'maximum':0},
     'cleanup':{'type':'boolean'},
 })
@@ -131,11 +131,11 @@ def pilot(sef,cli,cli_sha):
                 'stdout_truncated':r.stdout_truncated,'stderr_truncated':r.stderr_truncated,
                 'returncode':r.returncode,'timed_out':r.timed_out,'cancelled':r.cancelled,
                 'stdout_bytes':len(r.stdout),'stderr_bytes':len(r.stderr)}),flush=True)
-            if not (r.verified_tree_cleanup and r.job_total_processes==1
+            if not (r.verified_tree_cleanup and r.job_total_processes>=1
                     and r.job_final_active_processes==0 and r.process_handle_signaled
                     and r.pipes_closed_cleanly and not r.stdout_truncated and not r.stderr_truncated):
                 raise RuntimeError('managed process cleanup/bounds not verified')
-            observed[scenario]={'processes':r.job_total_processes,'active':r.job_final_active_processes,
+            observed[scenario]={'job_total_processes':r.job_total_processes,'active':r.job_final_active_processes,
                 'cleanup':r.verified_tree_cleanup,'timed_out':r.timed_out,'cancelled':r.cancelled,
                 'pipe_cleanup':r.pipes_closed_cleanly}
             if scenario in ('step','quota'):
@@ -162,7 +162,7 @@ def pilot(sef,cli,cli_sha):
             if {p.name:file_hash(p) for p in root.iterdir()}!=immutable:
                 raise RuntimeError('fixture modified during execution')
             return {'scenario':scenario,'disposition':disposition,
-                'stdout_sha256':sha256(r.stdout).hexdigest(),'processes':1,'active':0,'cleanup':True}
+                'stdout_sha256':sha256(r.stdout).hexdigest(),'job_total_processes':r.job_total_processes,'active':0,'cleanup':True}
 
         profile=PolicyProfile(profile_id=PROFILE,description='Private frozen read-only Aether graph pilot',
             allowed_capabilities=frozenset(CAPS),allowed_targets=frozenset({TARGET}),

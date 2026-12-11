@@ -40,6 +40,13 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll('#nodes tr').length===11);
   assert.equal(await page.locator('#diagram [data-node]').count(),11);
   const before=await page.locator('#nodes').textContent();
+  const serverState=()=>page.evaluate(async()=>{
+    const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'state'})});
+    if(!r.ok)throw Error('State request failed');
+    return (await r.json()).state;
+  });
+  const beforeServer=await serverState();
   await page.fill('#value','1000000001');
   await page.click('#edit');
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('bounded parameter'));
@@ -52,6 +59,7 @@ try {
   });
   assert.equal(bad,400);
   assert.equal(await page.locator('#nodes').textContent(),before);
+  assert.deepEqual(await serverState(),beforeServer);
   await page.fill('#value','10000000');
   await page.click('#edit');
   await page.waitForFunction(()=>document.querySelector('tr[data-index="2"] td:last-child').textContent==='10000000');
