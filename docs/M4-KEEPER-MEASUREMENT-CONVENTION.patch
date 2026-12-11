@@ -1,0 +1,15 @@
+--- a/law/SPECIALIST.md
++++ b/law/SPECIALIST.md
+@@ -10,6 +10,12 @@
+ For novel computation or architecture, state mathematical, information,
+ security, and behavior invariants before or alongside implementation. Turn
+ them into executable checks where possible.
++
++When measurements depend on traversal, coordinates, or label conventions,
++compare histories under an identical convention or explicitly transform them
++to a common convention. Include an unchanged-state, changed-convention
++negative control; do not infer a state or history change from a convention-
++induced sign or label change alone.
+ 
+ ### RND-CORE-001 — Demonstrate the claim
+ 

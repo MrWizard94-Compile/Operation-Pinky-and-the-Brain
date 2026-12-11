@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M4-2026-12-11",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "M4 isolated THCE falsification, independently matched CPU baselines, actual pinned four source modules; F1-F5. No GPU, purchases, paid inference, deployment or external repository edits.",
+  "candidate": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Authorized finite falsification contract.",
+      "evidence": [
+        "authorization",
+        "preregister"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Frozen law, M3 and exact pinned THCE source inspected.",
+      "evidence": [
+        "baseline",
+        "law"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Independent algorithms and observation confounds reviewed.",
+      "evidence": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Fixed F1-F5 inputs, CPU budgets and tolerances preregistered.",
+      "evidence": [
+        "preregister",
+        "design"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Runnable isolated experiment, guard, baselines and CI with corrected exact environment.",
+      "evidence": [
+        "source",
+        "failure1",
+        "failure2"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Exact candidate THCE and inherited runtime verification.",
+      "evidence": [
+        "thce",
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Claims reconciled against independent numerical and negative evidence.",
+      "evidence": [
+        "review",
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Independent steward review and full adoption remain open.",
+      "evidence": [
+        "law",
+        "review"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Exact candidate main, zero open PRs; tree matched.",
+      "evidence": [
+        "authorization",
+        "publication",
+        "source"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Installed mirror, enforceable branch budget and Keeper integration remain open.",
+      "evidence": [
+        "law",
+        "proposal"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "F1",
+      "criterion": "Actual discrete matrix and exact independent Q8 recurrence; order hypothesis measured",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "id": "F2",
+      "criterion": "Shared-cell finite state, repeat parity, separation and residuals",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "id": "F3",
+      "criterion": "Analytic phase/readout parity, guard negatives, orientation counterexample",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "id": "F4",
+      "criterion": "Actual field trajectories vs Euler recurrence, mass, field decoding and timing",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "id": "F5",
+      "criterion": "Clean exact source, bounded actual experiment and all preserved M1-M3 gates",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "thce",
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "All scoped technical gates; no scientific superiority claim.",
+      "evidence": [
+        "thce",
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "open",
+      "reason": "Exact dependencies and law manifest checked; full installed mirror and frozen-load check not certified.",
+      "evidence": [
+        "law",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Two setup failures diagnosed/corrected without changing criteria; dependency action Node runtime deprecation notice outside owned source.",
+      "evidence": [
+        "failure1",
+        "failure2",
+        "thce",
+        "native"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Actual pinned execution, independent numerical oracle and negative controls; inherited gates.",
+      "evidence": [
+        "thce",
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Preregistered contract, exact pins, documented execution, scope and raw outputs.",
+      "evidence": [
+        "design",
+        "preregister",
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Hash-verified imports, finite guards, bounded single-thread workload, CI read-only checkout.",
+      "evidence": [
+        "source",
+        "design",
+        "thce"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Matched timing/state payload/RSS and explicitly local scope.",
+      "evidence": [
+        "thce",
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Exact source SHA, pinned NumPy wheel and Python; no changes to existing dependency pins.",
+      "evidence": [
+        "design",
+        "source",
+        "thce"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Exact remote source tree and preserved baseline inspected.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No paid inference, purchases, deployment, GPU or upstream changes.",
+      "evidence": [
+        "authorization",
+        "review"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Repeated deterministic state observations, refused controls, all inherited verification.",
+      "evidence": [
+        "thce",
+        "local",
+        "native"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Upstream origins attributed, scripts not copied into project, no novelty or legal claim.",
+      "evidence": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "One integrator; no delegation.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Reports, reproducibility, raw evidence, limits and next bounded research direction.",
+      "evidence": [
+        "review",
+        "publication",
+        "preregister"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self-audit records omissions, source-only findings, two failures and scientific limits.",
+      "evidence": [
+        "review",
+        "law",
+        "failure1",
+        "failure2"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "Director authorized M4; standing publication authority covers the operation repository."
+    },
+    {
+      "id": "preregister",
+      "kind": "analysis",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "Frozen F1-F5 before implementation: https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e0a9580ce61e036fcf17da7c0823c5c2ab05cd37"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "67c2fe74828f278a3fb357fcaf75e0ef496baf7d",
+      "reference": "M3 closeout source tree 168 blobs; exact baseline compared to candidate."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "Current accepted v7.18.0 law manifest 26/26 raw Git blob hashes verified. Filesystem adoption scan passed on materialized source subset; not full installed-mirror/frozen-load checkout certification."
+    },
+    {
+      "id": "design",
+      "kind": "analysis",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "Fixed input workloads, independent Q8 algebra, matrix recurrence, complex Euler stencil and phase-product contour, strict refuse/abstain controls. Exact upstream pin b96b03358873ed711ebdc4a6c90cd7abecc77f66; four imported raw blob hashes checked before source execution."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "Exact remote candidate tree 173 blobs, 7 changed paths (5 additions), 0 removals, 166 baseline files unchanged. All 221 original workflow lines retained in order, 43 lines added."
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "docs/M4-LOCAL-RESULTS.json: local actual pinned modules, 90 matched positive cases, unchanged-field orientation confound and 7 refused controls; CPython 3.12.16 and NumPy 2.3.5."
+    },
+    {
+      "id": "failure1",
+      "kind": "runtime",
+      "subject": "1483f8df327657c588509d6909956f229fc3940f",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48811868611/job/150077080280: Python 3.12 executable unavailable; no experiment executed."
+    },
+    {
+      "id": "failure2",
+      "kind": "runtime",
+      "subject": "7e4e7c17c1b081a477f35481c52f6c60a25c108a",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812069794/job/150077800608: setup-python could not supply 3.12.10 on Ubuntu 26.04; no experiment executed."
+    },
+    {
+      "id": "thce",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079680780: 13 tests, 106 JSON rows, 90 matched positives, 7 negatives, orientation control, 3.81 s wall, 50236 KiB RSS, exit 0. Python 3.12.10 and NumPy 2.3.5 on Ubuntu 24.04. docs/M4-EXPERIMENT-RESULTS.json contains exact raw observations."
+    },
+    {
+      "id": "reference",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681280: 59 tests, 1008 M2 ranked queries and 144 M3 cases exact."
+    },
+    {
+      "id": "native",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681312: inherited native Aether M1-M3 gates passed."
+    },
+    {
+      "id": "cgp",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681146: real CGP browser compose/service and valid/rejected edits passed."
+    },
+    {
+      "id": "sef",
+      "kind": "runtime",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681323: Windows real managed native parity, closed input, launch quota, timeout/cancel and full cleanup passed."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "docs/M4-SOURCE-AUDIT.md: 0 discrete divergence, 80.48797 shared-cell L1, paired raw orientation false positive, 9/18 winding vs 12/18 centroid. Scientific advantage not established. Source-only validation, routing and AST claims not admitted."
+    },
+    {
+      "id": "proposal",
+      "kind": "review",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "docs/M4-KEEPER-MEASUREMENT-CONVENTION.patch: validated exact rule-specific diff, actual unchanged-field counterexample; Keeper owns canonical versioning and review."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c"
+    }
+  ],
+  "evolution": {
+    "status": "unstarted",
+    "evidence": [
+      "proposal"
+    ]
+  },
+  "self_audit": [
+    "Exact original and candidate inventories reconciled; original workflow preserved.",
+    "90 matched clean-run observations and 7 refusals, 13 tests; 106 raw rows and both local runs retained.",
+    "Two dependency preparation failures occurred before experiment; supported exact runner image fixed them with thresholds unchanged.",
+    "Same static field orientation reverse produced positive raw verdict; not admitted as history dependence.",
+    "Conventional algorithms are faster on matched matrix workloads; field-only winding decoding inferior to centroid. No generalized logic/quantum/hardware claim.",
+    "Source-only observations not executed, no external repository changes.",
+    "Law manifest 26/26; installed mirror/frozen-load validation, full adoption, enforceable branch budget, independent steward review incomplete."
+  ],
+  "remaining": [
+    "Full constitutional adoption, installed mirror/frozen-load verification, enforceable branch creation budget, independent steward review.",
+    "Keeper to review the validated rule-specific proposal; canonical Constitution unchanged.",
+    "M5 heterogeneous composition remains separate; use only admitted capabilities and conventional fallback."
+  ],
+  "publication": {
+    "initial_sha": "67c2fe74828f278a3fb357fcaf75e0ef496baf7d",
+    "remote_sha": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+    "commit_sha": "05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M4-THCE-FALSIFICATION.md",
+      "integrations/thce/baselines.py",
+      "integrations/thce/experiment.py",
+      "integrations/thce/requirements-linux-cp312.txt",
+      "integrations/thce/test_baselines.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

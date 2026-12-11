@@ -40,3 +40,48 @@ Candidate `1483f8df327657c588509d6909956f229fc3940f`, [run 48811868611](https://
 ## Second clean CI attempt
 
 Candidate `7e4e7c17c1b081a477f35481c52f6c60a25c108a`, [run 48812069794](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812069794), job 150077800608: upstream checkout succeeded, but setup-python reported no CPython 3.12.10 distribution for the runner's Ubuntu 26.04 image. No experiment ran. The official [Python versions manifest](https://github.com/actions/python-versions/blob/main/versions-manifest.json) explicitly lists the Linux x64 Ubuntu 24.04 build of 3.12.10. Only the THCE job is therefore pinned to ubuntu-24.04; all prior jobs, numerical dependency hashes, implementation and preregistered experiment remain unchanged. This is an environmental correction, not a post-observation change to the study.
+
+## Clean THCE runtime evidence
+
+Exact implementation candidate [05e7ab7cb2748cbbe5eb43596c10789051555a8c](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c), [run 48812601233, THCE job 150079680780](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079680780), Ubuntu 24.04, Python 3.12.10, NumPy 2.3.5, single-thread environment. Exact upstream checkout confirmed, dependency hash installation succeeded, 13/13 baseline/guard unit tests passed, and 106 JSON observation rows (90 matched positive cases, seven negative cases, three paired differences, orientation control and summaries/environment) extracted from the actual clean job. Experiment wall time 3.81 s, peak process RSS 50,236 KiB, exit 0; within the 120 s bound. See [all clean-run observations](M4-EXPERIMENT-RESULTS.json) and [both local observations](M4-LOCAL-RESULTS.json).
+
+| Workload | Cases matched | Worst numerical error | THCE median ms | Conventional median ms | Scientific disposition |
+|---|---:|---:|---:|---:|---|
+| Discrete register | 6/6 | 0 | 308.536919 | 0.742397 | 0 order separation; conventional ~415.6x faster, compact state 1024 vs 65536 bytes |
+| Shared-cell latch | 6/6 | 1.329e-12 | 257.761667 | 5.067006 | 80.4879724 elementwise L1 paired divergence; conventional ~50.9x faster with same materialized output |
+| Analytic winding | 60/60 | 6.661e-16 | 0.115647 | 0.114295 | mathematical winding reproduced; guarded conventional comparator includes preflight, not an equivalent metadata API |
+| Continuous field | 18/18 | 5.661e-16 | 5.744862 | 6.068122 | comparable timings; down-ring chirality inferior to conventional centroid baseline |
+
+All repeated field/matrix states had zero repeat error. Shared-cell max unitarity residual 4.451e-16 and determinant residual 6.056e-14; continuous mass error <=1.421e-14. The compact Q8 representation materializes the same 64 KiB matrix output; timings include this materialization. No inference about energy consumption, GPU memory or arbitrary scaling. The direct input-label baseline (not blinded) is perfect because it has the answer as input, and is not a meaningful blinded-decoding comparator.
+
+The unchanged +1 analytic field (identical SHA256) produced CW -1, CCW +1, raw positive history verdict and ratio 16806.72268907563; same orientation delta zero. Admission false. Seven guard cases refuse, including zero amplitude (raw upstream VACUUM), nonfinite, out-of-bounds and undersampled phase increments. The baseline guard demonstrates bounded safe refusal, not universal sampling adequacy. The fixed orientation field-only downstream winding yields 9/18 correct signs, centroid gives 12/18. The 18 source injection runs reproduce the independent Euler update but do not prove useful topological encoding. This falsifies the broad architecture-benefit hypothesis for the registered workloads; it does not establish impossibility for all future THCE research.
+
+## Source review and governance
+
+[Source evidence audit](M4-SOURCE-AUDIT.md) separates executed measurements from source-only observations on larger validation/routing/AST scripts. No external repository was edited. [Proposed Keeper improvement](M4-KEEPER-MEASUREMENT-CONVENTION.patch) adds a convention-controlled negative control to RND-INVAR-001. Verified exact diff applicability and application to a disposable canonical file copy; actual unchanged-field test demonstrates relevance. Keeper alone accepts and versions canonical law. Constitution manifest verified 26/26, project filesystem adoption scan on materialized subset passed; full frozen-load checkout, installed mirror/adoption and pinned governance CI, enforceable branch creation budget, and independent review remain unverified. The project has one branch main, zero open PRs, no active branch rulesets. Scope excludes canonical modifications.
+
+Baseline tree 168 blobs, candidate 173, 166 original blobs unchanged, two modified and five added, no removals. All 221 original workflow lines preserved in order; 43 lines added for separate THCE job. Original M1–M3 source/dependency pins unchanged.
+
+Cross-environment reconciliation: all 106 final local and clean CI rows matched in every recorded field after excluding the CPython patch version and five timing fields. This includes exact data fingerprints, all classifications, refusal reasons and numerical residuals; the first local exploratory run is retained separately. The clean run emits the upstream Node.js action runtime deprecation notice (runner forced Node 24); action ran successfully. No source warning or test failure was suppressed.
+
+## Technical acceptance and research disposition
+
+The exact candidate `05e7ab7cb2748cbbe5eb43596c10789051555a8c` passed all five jobs of [run 48812601233](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233):
+
+| Job | Result | Evidence |
+|---|---|---|
+| THCE falsification | PASS | [150079680780](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079680780), 13 tests and 106 rows, 90/90 positives and seven negatives |
+| Reference | PASS | [150079681280](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681280), 59 tests, 1008 ranked M2 queries and 144 M3 oracle cases |
+| Native Aether | PASS | [150079681312](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681312), all 22 steps including native M2 retrieval, M3 Horn/CNF and sibling adapters, M1 alternate topologies, three-seed native training and restoration |
+| CGP | PASS | [150079681146](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681146), real browser compose/service, playback, valid and rejected edits |
+| SEF | PASS | [150079681323](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233/job/150079681323), native Windows managed parity, refusal, process ceiling, timeout, cancellation and cleanup |
+
+- F1 PASS: exact independent Q8 matrices and disjoint-order falsification.
+- F2 PASS: independently reproduced shared-cell order separation, no general history decoder.
+- F3 PASS: 60 analytic measurements, seven guard refusals and unchanged-field orientation control.
+- F4 PASS: 18 finite independently matched fields and measured inferior down-channel decoder.
+- F5 PASS: raw pinned source execution within bound, all positive/negative controls and every inherited regression passed, full observation records retained.
+
+**Technical acceptance of the bounded study is distinct from scientific acceptance of a performance or logic superiority claim.** No superiority was demonstrated on these fixtures. For M5, prefer conventional Q8/matrix/field and phase readout operators where they provide the same semantics; only admit a distinctive THCE capability once a task, independent decoder, controls and measured benefit establish it. Retain THCE as experimental; no modifications to the independent research repository are implied. M5 is not begun in M4.
+
+[Workflow record](M4-WORKFLOW-RECORD.json) validates as structurally consistent partial, not as constitutional completion, for the exact implementation candidate. Documentation-only closeout preserves that accepted runtime: the workflow path filters do not trigger merely from README/docs edits. Governance limitations above remain open. No extra branch or pull request.

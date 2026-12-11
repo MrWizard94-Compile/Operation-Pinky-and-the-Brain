@@ -8,6 +8,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **M3 bounded technical gates passed** at [accepted implementation `15b7ad0beeea`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/15b7ad0beeeaebba9966720aebe4bc6196cc736b), [run 48808197000](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000). Native Horn inference and finite Boolean decisions, actual pinned TSAM and EP-GRM adapters, persisted memory admission and all M1/M2 regressions verified.
 
+**All five bounded M4 technical gates passed** at [implementation `05e7ab7cb274`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c), [run 48812601233](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233). 90 independently matched numerical cases and seven refusal controls; same-field orientation flip exposes a false positive for history dependence. Conventional discrete/shared-cell algorithms outperform the upstream matrix workloads; tested field winding does not reliably decode chirality. M4 is a falsification study, not evidence of generalized topological or quantum computational superiority.
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.
