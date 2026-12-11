@@ -2,7 +2,7 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
-Status: initial research reference; no integrated production runtime, trained network or GUI yet.
+Status: CPU research prototype. Fixed-topology Aether XOR training verified; cross-process checkpoint restoration candidate; no general native graph runtime or GUI yet.
 
 ## Mission
 
@@ -13,6 +13,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [Charter and finite first milestone](docs/CHARTER.md)
 - [Project governance pointer](AGENTS.md)
 - [Initial evidence and limitations](docs/STARTUP-EVIDENCE.md)
+- [Native convergence evidence and checkpoint restoration acceptance](docs/M1-NATIVE-CHECKPOINT.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
 ## Run the first executable reference

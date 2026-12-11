@@ -67,3 +67,8 @@ jobs:
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 "$cli" test probes/aether/xor_training_test.ae --report "$RUNNER_TEMP/pinky-aether-training.json"
           cat "$RUNNER_TEMP/pinky-aether-training.json"
+      - name: Cross-process native checkpoint restoration (bounded CPU)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_checkpoint.py --cli "$cli"
