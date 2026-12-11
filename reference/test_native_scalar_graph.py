@@ -62,6 +62,8 @@ class NativeScalarGraphTests(unittest.TestCase):
         self.assertTrue(all(line.startswith("  bind ") for line in source.splitlines()
                             if line.strip().startswith("bind ")))
         self.assertIn("pack64 value", source)
+        self.assertIn("fuse borrow values borrow encoded", source)
+        self.assertIn("fuse borrow adjoints borrow encoded", source)
         self.assertIn("unpack32 borrow cells offset", source)
         self.assertIn("difference high 4294967296", source)
 

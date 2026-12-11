@@ -61,6 +61,11 @@ jobs:
           if "$cli" check probes/aether/negative/decimal.ae; then
             echo "ERROR: decimal source accepted; reassess numeric support"; exit 1
           fi
+      - name: Data-driven native scalar DAG parity (bounded CPU)
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_scalar_graph.py --cli "$cli"
       - name: Sustained native XOR training (bounded CPU)
         run: |
           set -euo pipefail
@@ -72,8 +77,3 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 python3 -B -W error reference/native_checkpoint.py --cli "$cli"
-      - name: Data-driven native scalar DAG parity (bounded CPU)
-        run: |
-          set -euo pipefail
-          cli="$PWD/upstream-aether/target/debug/aether"
-          /usr/bin/time -v timeout 600 python3 -B -W error reference/native_scalar_graph.py --cli "$cli"

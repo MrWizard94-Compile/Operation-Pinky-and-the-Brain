@@ -200,9 +200,9 @@ weave execute_graph [borrow data: Bytes, output: Whole, target: Whole] -> Whole:
           otherwise:
             revise value <- call scaled_mul left right
       revise encoded <- pack64 value
-      revise values <- fuse move values move encoded
+      revise values <- fuse borrow values borrow encoded
       revise encoded <- pack64 0
-      revise adjoints <- fuse move adjoints move encoded
+      revise adjoints <- fuse borrow adjoints borrow encoded
       revise index <- sum index 1
     revise value <- call get_whole borrow values output
     revise delta <- difference value target
