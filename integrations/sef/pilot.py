@@ -111,10 +111,26 @@ def pilot(sef,cli,cli_sha):
                 timer.start()
             try:
                 r=run_managed_subprocess(ctx,spec)
+            except Exception as error:
+                # This private diagnostic exposes only bounded exception metadata;
+                # the public SEF receipt stays redacted and the failure stays fatal.
+                print('SEF backend diagnostic '+json.dumps({
+                    'scenario':scenario,'type':type(error).__name__,
+                    'errno':getattr(error,'errno',None),'winerror':getattr(error,'winerror',None),
+                    'message':str(error)[:240]}),flush=True)
+                raise
             finally:
                 if timer is not None:
                     timer.cancel()
                     timer.join()
+            print('SEF process observation '+json.dumps({
+                'scenario':scenario,'job_total_processes':r.job_total_processes,
+                'active':r.job_final_active_processes,'cleanup':r.verified_tree_cleanup,
+                'process_handle_signaled':r.process_handle_signaled,
+                'pipes_closed_cleanly':r.pipes_closed_cleanly,
+                'stdout_truncated':r.stdout_truncated,'stderr_truncated':r.stderr_truncated,
+                'returncode':r.returncode,'timed_out':r.timed_out,'cancelled':r.cancelled,
+                'stdout_bytes':len(r.stdout),'stderr_bytes':len(r.stderr)}),flush=True)
             if not (r.verified_tree_cleanup and r.job_total_processes==1
                     and r.job_final_active_processes==0 and r.process_handle_signaled
                     and r.pipes_closed_cleanly and not r.stdout_truncated and not r.stderr_truncated):

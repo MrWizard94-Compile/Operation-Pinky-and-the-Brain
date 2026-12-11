@@ -28,3 +28,7 @@ python -B -W error integrations/sef/pilot.py --sef <pinned-sef> --cli <aether.ex
 ```
 
 Both integration gates must run and pass on the exact candidate. Local syntax/interface validation is not evidence of browser or Windows runtime success. No paid inference or upstream mutation. Full constitutional adoption and independent steward review remain open; no production-grade performance, general heterogeneous intelligence or desktop-installation claim.
+
+## First integration observation
+
+[Run 48694878683](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48694878683) at 88ee1f327942a63db34db06c7926560988935d6c passed the real CGP browser integration (native activation/parameter view, repeated edges, step/run/pause/reset, two graph topologies, valid edit and two rejected edits; clean shutdown). The SEF Windows build and direct native graph step succeeded; the sealed workflow admitted the request and reserved one launch, but its first managed operation returned FAILED/operation_exception without process cleanup evidence. This is not an accepted SEF gate. The corrective diagnostic records bounded exception metadata or actual process observations inside the private handler before applying the unchanged hard-control criteria. No production changes, acceptance relaxation or retry without new diagnostic evidence.
