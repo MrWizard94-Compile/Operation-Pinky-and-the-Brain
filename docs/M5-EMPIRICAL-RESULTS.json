@@ -1,0 +1,664 @@
+{
+  "rows": [
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "valid",
+      "expected": true,
+      "hetero": true,
+      "refused": [],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=True",
+        "confirm:cnf=SAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "partial-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.268941>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "corrupt-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.880797>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "ambiguous-memory",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-memory-value",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "low-neural",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.000911>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "zero-field",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:undefined or too-small contour magnitude",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-charge",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 11,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:sign mismatch",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "valid",
+      "expected": true,
+      "hetero": true,
+      "refused": [],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=True",
+        "confirm:cnf=SAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "partial-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.268941>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "corrupt-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.880797>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "ambiguous-memory",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-memory-value",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "low-neural",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.000911>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "zero-field",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:undefined or too-small contour magnitude",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-charge",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 23,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:sign mismatch",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "valid",
+      "expected": true,
+      "hetero": true,
+      "refused": [],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=True",
+        "confirm:cnf=SAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "partial-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.268941>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "corrupt-cue",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.880797>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "ambiguous-memory",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": false,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-memory-value",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "mem",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=False",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": true,
+        "memory_only": true,
+        "neural_only": false,
+        "symbolic_only": true
+      },
+      "case": "low-neural",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "neu",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.000911>=0.9=>False",
+        "fld:field_admit=True:ok",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "zero-field",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:undefined or too-small contour magnitude",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    },
+    {
+      "baselines": {
+        "field_only": false,
+        "memory_only": true,
+        "neural_only": true,
+        "symbolic_only": true
+      },
+      "case": "wrong-charge",
+      "expected": false,
+      "hetero": false,
+      "refused": [
+        "fld",
+        "gate",
+        "confirm"
+      ],
+      "seed": 47,
+      "trace": [
+        "cue:input_bytes",
+        "neural_bundle:input_graph",
+        "field_bundle:input_field",
+        "mem:memory_admit=True",
+        "neu:neural_score=0.993307>=0.9=>True",
+        "fld:field_admit=False:sign mismatch",
+        "gate:horn=False",
+        "confirm:cnf=UNSAT"
+      ]
+    }
+  ],
+  "summary": {
+    "baseline_mistakes": {
+      "field_only": 15,
+      "memory_only": 9,
+      "neural_only": 12,
+      "symbolic_only": 21
+    },
+    "cases": 24,
+    "claim": "technical composition necessity on finite table; not scientific superiority",
+    "hetero_correct": 24,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "thce_in_composition": false,
+    "wall_seconds": 0.010671
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M5-2026-03-11",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "M5 heterogeneous composition of admitted neural, memory, Horn/CNF and conventional field operators vs homogeneous baselines; C1-C6. No THCE privilege, no GPU, purchases, paid inference, deployment or sister-repo mutation.",
+  "candidate": "pending-pr",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Authorized finite composition contract from charter + M4 disposition.",
+      "evidence": ["authorization", "preregister"]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Fresh origin/main at M4 closeout be15bd4 inspected; pins retained.",
+      "evidence": ["baseline", "law"]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Typed hetero graph + stdlib conventional field; THCE excluded by design.",
+      "evidence": ["design", "review"]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "C1-C6 fixtures, baselines and budgets preregistered in M5 doc.",
+      "evidence": ["preregister", "design"]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Complete reference runtime, experiment, native composition, tests, CI steps.",
+      "evidence": ["source"]
+    },
+    {
+      "stage": 6,
+      "status": "open",
+      "reason": "Local reference 69 tests + 24/24 composition + 8/8 native seed-11 verified; full GitHub CI jobs pending on PR candidate.",
+      "evidence": ["reference", "native"]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Technical necessity on finite table only; no scientific superiority claim.",
+      "evidence": ["review", "reference", "native"]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Independent steward review and full Constitution adoption remain open.",
+      "evidence": ["law", "review"]
+    },
+    {
+      "stage": 9,
+      "status": "open",
+      "reason": "PR publication pending CI green and director merge; not pushed to main yet.",
+      "evidence": ["authorization"]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Closeout, Keeper evolution and branch-budget enforcement remain open.",
+      "evidence": ["law"]
+    }
+  ],
+  "evidence": {
+    "preregister": ["docs/M5-HETEROGENEOUS-COMPOSITION.md"],
+    "source": [
+      "reference/heterogeneous_graph.py",
+      "reference/conventional_field.py",
+      "reference/composition_experiment.py",
+      "reference/native_composition.py",
+      "reference/test_heterogeneous_graph.py",
+      ".github/workflows/capability-probes.yml"
+    ],
+    "reference": ["docs/M5-EMPIRICAL-RESULTS.json"],
+    "native": ["docs/M5-NATIVE-RESULTS.json"],
+    "law": ["AGENTS.md", "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6"]
+  },
+  "limitations": [
+    "Neural score and conventional field remain host/Python in the native path.",
+    "Composition necessity is table-local, not a general architecture theorem.",
+    "Full five-job GitHub Actions evidence not yet attached to a merged candidate.",
+    "Governance adoption, steward review and Keeper amendment remain open as for M1-M4."
+  ]
+}

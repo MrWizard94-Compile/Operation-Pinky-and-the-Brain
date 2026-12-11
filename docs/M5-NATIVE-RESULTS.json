@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "cnf_status": "SAT",
+      "eligible": true,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "021685d4a72fb97e6be4bfeca10e2d6f0e0f0a4d11cf0e035380a4b7f83d7b52",
+      "horn_known": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "label": "valid",
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": true,
+      "neural_score": 0.9933071490757153,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "021685d4a72fb97e6be4bfeca10e2d6f0e0f0a4d11cf0e035380a4b7f83d7b52",
+      "horn_known": [
+        2
+      ],
+      "label": "partial-cue",
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": false,
+      "neural_score": 0.2689414213699951,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "021685d4a72fb97e6be4bfeca10e2d6f0e0f0a4d11cf0e035380a4b7f83d7b52",
+      "horn_known": [
+        2
+      ],
+      "label": "corrupt-cue",
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": false,
+      "neural_score": 0.8807970779778823,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "6a3aa7001b172dde1c6e9373fdf23fbd3d67cff200f83d2c9b322d7989b434e4",
+      "horn_known": [
+        1,
+        2
+      ],
+      "label": "ambiguous-memory",
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": true,
+      "neural_score": 0.9933071490757153,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "f85bd12c4a6392d20e228db8d4c7bf08fd913634e60d8834aaa75f339c2a18f2",
+      "horn_known": [
+        1,
+        2
+      ],
+      "label": "wrong-memory-value",
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": true,
+      "neural_score": 0.9933071490757153,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": true,
+      "field_prediction": 1,
+      "field_reason": "ok",
+      "head": "f42978f7dde875fa4b45f90ef978e22bddfac5176337b385f168804f536170e7",
+      "horn_known": [
+        0,
+        2
+      ],
+      "label": "low-neural",
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": false,
+      "neural_score": 0.0009110511944006454,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": false,
+      "field_prediction": 0,
+      "field_reason": "undefined or too-small contour magnitude",
+      "head": "021685d4a72fb97e6be4bfeca10e2d6f0e0f0a4d11cf0e035380a4b7f83d7b52",
+      "horn_known": [
+        0,
+        1,
+        3
+      ],
+      "label": "zero-field",
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": true,
+      "neural_score": 0.9933071490757153,
+      "thce_used": false
+    },
+    {
+      "cnf_status": "UNSAT",
+      "eligible": false,
+      "field_admitted": false,
+      "field_prediction": -1,
+      "field_reason": "sign mismatch",
+      "head": "021685d4a72fb97e6be4bfeca10e2d6f0e0f0a4d11cf0e035380a4b7f83d7b52",
+      "horn_known": [
+        0,
+        1,
+        3
+      ],
+      "label": "wrong-charge",
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "mode": "native",
+      "neural_admitted": true,
+      "neural_score": 0.9933071490757153,
+      "thce_used": false
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "claim": "native memory+Horn+CNF composition parity on seed-11 table; host neural/field",
+    "correct": 8,
+    "seed": 11,
+    "wall_seconds": 7.719517
+  }
+}

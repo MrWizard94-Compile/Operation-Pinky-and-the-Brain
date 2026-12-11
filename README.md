@@ -10,6 +10,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **All five bounded M4 technical gates passed** at [implementation `05e7ab7cb274`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/05e7ab7cb2748cbbe5eb43596c10789051555a8c), [run 48812601233](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48812601233). 90 independently matched numerical cases and seven refusal controls; same-field orientation flip exposes a false positive for history dependence. Conventional discrete/shared-cell algorithms outperform the upstream matrix workloads; tested field winding does not reliably decode chirality. M4 is a falsification study, not evidence of generalized topological or quantum computational superiority.
 
+**M5 heterogeneous composition** is in progress on this branch: typed composition of admitted neural, memory, symbolic/constraint, and conventional field operators versus homogeneous baselines under budgets. THCE stays experimental with no privileged status. See [M5 contract](docs/M5-HETEROGENEOUS-COMPOSITION.md). Technical acceptance is not claimed until CI evidence is recorded.
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.
@@ -26,6 +28,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [M2 persistent associative memory contract and implementation](docs/M2-ASSOCIATIVE-MEMORY.md)
 - [M3 symbolic reasoning and constraint adapters](docs/M3-SYMBOLIC-CONSTRAINTS.md)
 - [M4 isolated THCE falsification and matched baselines](docs/M4-THCE-FALSIFICATION.md)
+- [M5 heterogeneous composition contract](docs/M5-HETEROGENEOUS-COMPOSITION.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
 ## Run the first executable reference
