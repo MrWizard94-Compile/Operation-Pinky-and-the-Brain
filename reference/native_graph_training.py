@@ -191,15 +191,16 @@ def guest_source(data,samples,output,mode,start,cap):
         f'  yield call train_graph borrow data borrow samples {output} {mode} {start} {cap}\n')
 
 
-def run_native(cli,directory,label,data,samples,output,mode,start,cap):
+def run_native(cli,directory,label,data,samples,output,mode,start,cap,*,
+               compile_timeout=60,run_timeout=480):
     src=directory/f'{label}.ae'
     artifact=directory/f'{label}.aeth'
     src.write_text(guest_source(data,samples,output,mode,start,cap))
     compiled=subprocess.run([str(cli),'compile',str(src),'--output',str(artifact)],
-                            timeout=60,capture_output=True,text=True)
+                            timeout=compile_timeout,capture_output=True,text=True)
     if compiled.returncode or compiled.stderr:
         raise RuntimeError(f'{label}: seed compile: {compiled.stderr!r} {compiled.stdout!r}')
-    return subprocess.run([str(cli),'run',str(artifact)],timeout=480,
+    return subprocess.run([str(cli),'run',str(artifact)],timeout=run_timeout,
                           capture_output=True,text=True)
 
 

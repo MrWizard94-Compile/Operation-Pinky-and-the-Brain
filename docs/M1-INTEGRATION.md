@@ -1,0 +1,30 @@
+# M1 — pinned CGP consumer and SEF execution qualification
+
+Native baseline b5a965f1fab08cafd19de022f05dc9d9e86db11c, [run 48693805932](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48693805932): 28 reference tests; 1,216 graph comparisons + 606 earlier exact fields; 1,192 new exact training fields across 38 native states and 10 disk round trips, 16 new malformed/unsafe training negatives. XOR epochs 1917/1709/1435, OR 692, signed regression 7 fixed updates. Group wall times 24.30s smoke, 51.02s seed 11, 25.19s seed 23, 21.76s seed 47; peak process RSS at most 24,352 KiB. CPU and host/CLI overhead included, not physical device measurements. No paid inference or guest grants.
+
+Aether pin a8ce09e46d1bcfec0347fb5538ee69edb408bc80 (0.37.0); CGP pin 91a4c261cc5004dec520fe9eae9a295256b87f61 (0.5.0); SEF pin 586f3e060ed14c3e147a684bbbf3b72122bde106 (1.0.0); Constitution v7.18.0 pin 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6, 26/26 raw blob hashes matched. Each external repository remains untouched.
+
+## CGP acceptance
+
+Compose two modules with the real pinned CGP Foundations, using its explicitly trusted in-process policy and one mutating service slot. Graph state is held by the provider, and only complete successful native results are published. Browser control sends closed actions to the loopback-only same-origin host; the provider invokes a fixed Python bridge with a closed graph/epoch/weight data request, not a command or arbitrary path. Both trainer and inspection execute via real seed-compiled Aether. No model/fixture predictions are used as displayed state. A local smoke against 23 pinned Foundations source files verified module registration and callService routing with test-only stub data; it **does not** count toward native GUI acceptance.
+
+Acceptance requires a real headed API/headless Chromium browser exercise: graph nodes and repeated edge instances visible, actual activations and adjoints listed, parameters inspectable; step verifies independent analytic output/parameter change, run/pause stops before the fixed budget, reset restores initial state, selection switches actual graph topology, valid parameter edit resets epoch, malformed/out-of-bound edits refused without state mutation, clean CGP shutdown. Pause is cooperative after the current bounded step, not hard process cancellation. Trusted in-process CGP does not enforce isolation; each fixed native command has separate 8s compile/run timeouts and 45s outer host cap. Local lab cap is 7 regression or 20 OR updates, not the full training experiment. This is a distinct local CGP-composed browser lab, not a modification of the upstream CGP console or Electron package. Unrestricted graph editing and desktop installation not claimed.
+
+Run from a clean checkout with trusted pinned Aether CLI and CGP source, its locked browser dependencies and Chromium installed:
+
+```sh
+node --experimental-strip-types integrations/cgp/host.mjs /path/to/cgp /path/to/aether
+node --experimental-strip-types integrations/cgp/check.mjs /path/to/cgp /path/to/aether
+```
+
+## SEF acceptance
+
+The pinned SEF production catalog is sealed and Class B managed process-tree cleanup is Windows-qualified. Follow its offline private-pilot pattern: build immutable small graph artifacts outside the managed operation, pin the trusted executable digest and exact fixture bytes, register a private sealed one-operation host and closed scenario schema. No production catalog change, arbitrary client filesystem/executable, provider or model session. The same bounded native graph step is run directly and through the real SEF host. Require exact output bytes, independent analytic frame parity, real receipt with one owned process, and a clean Job Object with zero active processes. Require unknown request field refused before launch, actual second launch refused by the one-launch budget, actual long native training interrupted by timeout and by caller cancellation after launch, clean pipes/process tree, redacted receipts and clean shutdown. A timeout or cancelled graph is not a successful training result. Job Objects govern process lifetime and quotas, not filesystem/network ACLs. The owned artifacts are private temp files; the managed command only runs them.
+
+Run on Windows with trusted pinned CLI, SHA-256 and pinned SEF checkout:
+
+```powershell
+python -B -W error integrations/sef/pilot.py --sef <pinned-sef> --cli <aether.exe> --cli-sha256 <trusted-digest>
+```
+
+Both integration gates must run and pass on the exact candidate. Local syntax/interface validation is not evidence of browser or Windows runtime success. No paid inference or upstream mutation. Full constitutional adoption and independent steward review remain open; no production-grade performance, general heterogeneous intelligence or desktop-installation claim.

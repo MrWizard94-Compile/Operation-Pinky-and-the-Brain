@@ -182,15 +182,16 @@ def parse_success(stdout, count, output):
     return list(zip(values[::2], values[1::2]))
 
 
-def run_guest(cli, directory, label, data, output, target):
+def run_guest(cli, directory, label, data, output, target, *,
+              compile_timeout=60, run_timeout=60):
     source = directory / f'{label}.ae'
     artifact = directory / f'{label}.aeth'
     source.write_text(guest_source(data, output, target), encoding='utf-8')
     compiled = subprocess.run([str(cli), 'compile', str(source), '--output', str(artifact)],
-                              timeout=60, capture_output=True, text=True)
+                              timeout=compile_timeout, capture_output=True, text=True)
     if compiled.returncode or compiled.stderr:
         raise RuntimeError(f'{label}: seed compile failed: {compiled.stderr!r} {compiled.stdout!r}')
-    return subprocess.run([str(cli), 'run', str(artifact)], timeout=60,
+    return subprocess.run([str(cli), 'run', str(artifact)], timeout=run_timeout,
                           capture_output=True, text=True)
 
 
