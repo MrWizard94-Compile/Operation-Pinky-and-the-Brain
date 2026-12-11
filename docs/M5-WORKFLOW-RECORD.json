@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "publication_mode": "git",
-  "invocation": "pinky-M5-2026-03-11",
+  "invocation": "pinky-M5-2026-12-11",
   "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
   "scope": "M5 heterogeneous composition of admitted neural, memory, Horn/CNF and conventional field operators vs homogeneous baselines; C1-C6. No THCE privilege, no GPU, purchases, paid inference, deployment or sister-repo mutation.",
-  "candidate": "1fcd3480a57ac6c4ca3318d16092eb0b746838d0",
+  "candidate": "f494f334728a1a13d351b7167ac6dc43c8ce54a0",
   "claim": "partial",
   "stages": [
     {
@@ -39,14 +39,14 @@
     },
     {
       "stage": 6,
-      "status": "open",
-      "reason": "Local reference 69 tests + 24/24 composition + 8/8 native seed-11 verified; full GitHub CI jobs pending on PR candidate.",
-      "evidence": ["reference", "native"]
+      "status": "done",
+      "reason": "Exact tip main CI 48821630134 five jobs green; staging same-SHA 48820396324 also 5/5; local 69 tests, 24/24 composition, 8/8 native seed-11.",
+      "evidence": ["reference", "native", "cgp", "sef", "thce"]
     },
     {
       "stage": 7,
       "status": "done",
-      "reason": "Technical necessity on finite table only; no scientific superiority claim.",
+      "reason": "Technical necessity on finite table only; no scientific superiority or THCE promotion claim.",
       "evidence": ["review", "reference", "native"]
     },
     {
@@ -57,15 +57,59 @@
     },
     {
       "stage": 9,
-      "status": "open",
-      "reason": "Feature-branch PR #1 closed without merge (Constitution VCS-CLEAN-001). Relanded on serial staging; promotion to main and staging retirement pending green gates and closeout.",
-      "evidence": ["authorization", "publication"]
+      "status": "done",
+      "reason": "Feature-branch PR #1 closed without merge; FF-promoted staging to main; staging retired; tip on main; zero open PRs; closeout branch audit PASS.",
+      "evidence": ["authorization", "publication", "source"]
     },
     {
       "stage": 10,
       "status": "open",
-      "reason": "Closeout, Keeper evolution and branch-budget enforcement remain open.",
+      "reason": "Installed mirror, enforceable branch-budget ruleset certification and Keeper integration remain open.",
       "evidence": ["law"]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "C1",
+      "criterion": "Typed composition runtime admits listed kinds only; rejects unknown and thce_*",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference", "source"]
+    },
+    {
+      "id": "C2",
+      "criterion": "24-case eligibility table exact for seeds 11/23/47",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C3",
+      "criterion": "Each homogeneous baseline errs at least once on the finite table",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference"]
+    },
+    {
+      "id": "C4",
+      "criterion": "Conventional stdlib field feature only; no THCE import or privilege",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference", "native", "source"]
+    },
+    {
+      "id": "C5",
+      "criterion": "Native Aether memory+Horn/CNF seed-11 parity; host neural/field explicit",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["native"]
+    },
+    {
+      "id": "C6",
+      "criterion": "All M1-M4 workflow jobs retained and green with M5 steps on tip",
+      "status": "pass",
+      "required_evidence": ["runtime"],
+      "evidence": ["reference", "native", "cgp", "sef", "thce"]
     }
   ],
   "evidence": {
@@ -78,14 +122,18 @@
       "reference/test_heterogeneous_graph.py",
       ".github/workflows/capability-probes.yml"
     ],
-    "reference": ["docs/M5-EMPIRICAL-RESULTS.json"],
-    "native": ["docs/M5-NATIVE-RESULTS.json"],
+    "reference": ["docs/M5-EMPIRICAL-RESULTS.json", "48821630134"],
+    "native": ["docs/M5-NATIVE-RESULTS.json", "48821630134"],
+    "cgp": ["48821630134"],
+    "sef": ["48821630134"],
+    "thce": ["48821630134", "48820396324"],
+    "publication": ["f494f334728a1a13d351b7167ac6dc43c8ce54a0"],
     "law": ["AGENTS.md", "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6"]
   },
   "limitations": [
     "Neural score and conventional field remain host/Python in the native path.",
     "Composition necessity is table-local, not a general architecture theorem.",
-    "Full five-job GitHub Actions evidence not yet attached to a merged candidate.",
+    "No scientific superiority or THCE promotion claimed.",
     "Governance adoption, steward review and Keeper amendment remain open as for M1-M4."
   ]
 }

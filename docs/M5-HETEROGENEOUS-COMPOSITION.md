@@ -31,10 +31,10 @@ python -B -W error native_composition.py --cli /absolute/path/to/aether
 
 | Claim class | Status under this contract |
 |---|---|
-| Typed hetero graph executes admitted kinds and refuses THCE kinds | Technical acceptance target |
-| Exact eligibility on the 24-case table | Technical acceptance target |
-| Each homogeneous baseline errs ≥1 time on that table | Technical necessity on **this** table only |
-| Native memory+Horn+CNF parity for seed-11 | Technical acceptance target when CLI pin present |
+| Typed hetero graph executes admitted kinds and refuses THCE kinds | **Technical pass** on accepted tip |
+| Exact eligibility on the 24-case table | **Technical pass** (24/24) |
+| Each homogeneous baseline errs ≥1 time on that table | **Technical necessity on this table only** |
+| Native memory+Horn+CNF parity for seed-11 | **Technical pass** (8/8) |
 | Heterogeneous architectures are generally superior | **Not claimed** |
 | THCE belongs in the default composition path | **Rejected** by M4 disposition and this contract |
 | Production runtime / unrestricted editor / AGI | **Not claimed** |
@@ -59,4 +59,27 @@ Reference suite: 69/69 unittest cases including new M5 tests. Composition experi
 
 ## Delivery process correction
 
-An initial feature-branch PR (`cursor/opb-m5-heterogeneous-composition-a208`, PR #1) was opened against Project cloud defaults and was rejected by the Human Director as a Constitution/`VCS-CLEAN-001` violation (only `main` and optional `staging`; never leave a PR open). PR #1 was closed without merge. M5 substance is relanded on the serial `staging` slot from accepted `main` `be15bd42338b3998724d72a9d6beb9e89221603a`. Promote to `main` only after required gates; retire `staging` at successful closeout; leave zero open PRs. Clean GitHub Actions evidence on the staging (then main) candidate remains required before technical acceptance closeout.
+An initial feature-branch PR (`cursor/opb-m5-heterogeneous-composition-a208`, PR #1) was opened against Project cloud defaults and was rejected by the Human Director as a Constitution/`VCS-CLEAN-001` violation (only `main` and optional `staging`; never leave a PR open). PR #1 was closed without merge. M5 substance was relanded on serial `staging` from `be15bd42338b3998724d72a9d6beb9e89221603a`, FF-promoted to `main` with no open PR, and `staging` retired. Closeout branch audit: main only; zero open PRs.
+
+## Technical acceptance and research disposition
+
+Exact tip [`f494f334728a1a13d351b7167ac6dc43c8ce54a0`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/f494f334728a1a13d351b7167ac6dc43c8ce54a0) passed all five jobs of [run 48821630134](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134). Same-SHA staging run [48820396324](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48820396324) was also 5/5 before promotion. Implementation feature commit `1fcd3480a57ac6c4ca3318d16092eb0b746838d0` is included in the tip.
+
+| Job | Result | Evidence |
+|---|---|---|
+| Reference | PASS | [150111752684](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134/job/150111752684), composition experiment + inherited M1–M3 reference gates |
+| THCE falsification | PASS | [150111752094](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134/job/150111752094), inherited M4 isolated study retained |
+| Native Aether | PASS | [150111752949](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134/job/150111752949), M5 native composition plus inherited M1–M3 native/adapters |
+| CGP | PASS | [150111752763](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134/job/150111752763) |
+| SEF | PASS | [150111752841](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134/job/150111752841) |
+
+- C1 PASS: typed composition; unknown/`thce_*` refused.
+- C2 PASS: 24/24 hetero exact on seeds 11/23/47.
+- C3 PASS: baseline mistakes neural 12, memory 9, field 15, symbolic 21 (each ≥1).
+- C4 PASS: stdlib conventional field only; no THCE modules in composition path.
+- C5 PASS: native memory+Horn/CNF seed-11 8/8; host neural/field explicit.
+- C6 PASS: all inherited M1–M4 jobs green with M5 steps on tip.
+
+**Technical acceptance of the bounded composition study is distinct from scientific acceptance of a general superiority claim.** Necessity holds for this finite table only. THCE remains experimental with no privileged status; conventional field operators stay preferred where semantics match. No AGI, production runtime, unrestricted editor, or sister-repo mutation claimed. Full Constitution adoption, installed mirror certification, enforceable branch-budget ruleset proof, and independent steward review remain open as for M1–M4.
+
+[Workflow record](M5-WORKFLOW-RECORD.json) is structurally consistent **partial** (governance stages open), not a full constitutional completion certificate. Documentation-only closeout preserves the accepted runtime tip: workflow path filters do not trigger merely from README/docs edits. M6 governed mutation is not started here.
