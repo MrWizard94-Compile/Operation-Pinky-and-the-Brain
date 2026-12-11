@@ -1,0 +1,425 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M3-2026-12-11",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "M3 bounded Horn inference, finite CNF, actual pinned TSAM/EP-GRM, persisted M2 memory to native Aether reasoning; R1-R5; no deployment, paid inference, purchases or external repository changes.",
+  "candidate": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Authorized finite evidence contract.",
+      "evidence": [
+        "authorization",
+        "preregister"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Exact frozen law, M2 and pinned upstream source manifests inspected.",
+      "evidence": [
+        "baseline",
+        "law"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Design and actual sibling independent risks reviewed.",
+      "evidence": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "R1-R5 and CPU budgets preregistered.",
+      "evidence": [
+        "preregister",
+        "design"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Complete bounded implementation, adapters, commands and checks.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Exact candidate native and inherited runtime evidence.",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Claims reconciled against oracle and concrete upstream findings.",
+      "evidence": [
+        "review",
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Independent steward and full adoption remain open.",
+      "evidence": [
+        "law",
+        "review"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Exact main candidate verified, no open PRs.",
+      "evidence": [
+        "authorization",
+        "publication",
+        "source"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Installed mirrors, branch-budget enforcement and Keeper integration remain open.",
+      "evidence": [
+        "law",
+        "proposal"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "R1",
+      "criterion": "Sound complete bounded Horn fixed points and replayable proof",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "Finite Boolean decisions, validated witnesses and distinct UNKNOWN",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "Real native Aether seed execution, both modes, positives and negatives",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "native"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "Actual pinned sibling graph/constraints and M2 persisted-native proof path",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "native"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "144 exact empirical cases and all preserved M1/M2 regression gates",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "All bounded technical R1-R5; no production claim.",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "open",
+      "reason": "Dependency pins and law manifest bytes verified; installed mirror/frozen-load checkout not certified.",
+      "evidence": [
+        "law",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Owned checks complete on tested candidate; actual intentional domain refusals retained.",
+      "evidence": [
+        "native",
+        "reference"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Independent intended-behavior checks, native and actual sibling path; all inherited gates.",
+      "evidence": [
+        "reference",
+        "native",
+        "cgp",
+        "sef"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Preregistered contract, documented entrypoints, closed payloads, exact evidence limits.",
+      "evidence": [
+        "design",
+        "preregister",
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Strict bounded input, upstream source hashes, closed spec registry, no candidate code execution; new subprocess env allow-list.",
+      "evidence": [
+        "design",
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Measured counts, budgets, timing and memory reported; no speed superiority.",
+      "evidence": [
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Exact Aether 0.37, TSAM 0.9, EP-GRM pin, same M1/M2 dependencies.",
+      "evidence": [
+        "design",
+        "native"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Exact remote source files checked, no baseline removals.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "CPU-only, no paid inference, purchases, deployment or external changes.",
+      "evidence": [
+        "authorization",
+        "review"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Repeated deterministic reference and pinned runtime, variance recorded.",
+      "evidence": [
+        "reference",
+        "native"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Sibling origins attributed, no copied upstream source in project, no novelty/legal claim.",
+      "evidence": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "Single integrator, no delegation.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Technical report, commands, evidence, constraints and next steps.",
+      "evidence": [
+        "review",
+        "publication",
+        "preregister"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self-audit records actual verification and omissions.",
+      "evidence": [
+        "review",
+        "law"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Director authorized M3 symbolic reasoning and constraint adapters; standing publication authority covers operation repository."
+    },
+    {
+      "id": "preregister",
+      "kind": "analysis",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Frozen R1-R5 contract before implementation: https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/4e1b3b9069d57204b9e0cef7bf6a124de7c4b4b9"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "f36ee3bcded7e3db1ae1a068f9f14a121ee207f2",
+      "reference": "M2 closeout remote source tree 155 blobs; exact baseline hash compared to candidate, all prior workflow lines retained."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Current accepted Constitution v7.18.0: 26/26 manifest raw Git blob hashes matched canonical tree. Not installed-mirror/frozen-load checkout certification."
+    },
+    {
+      "id": "design",
+      "kind": "analysis",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Closed positive Horn, exhaustive bounded 8-variable CNF, independent closure and tuple truth-table oracle; exact source pins for TSAM and EP-GRM, verified 5 imported file hashes."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Exact remote candidate tree of 163 blobs, 10 changed paths, 8 added, no removed, 153 original blobs unchanged. 33 CI lines added; all original lines retained. 59 local reference tests; local actual pinned sibling-source/reference path passed 10 decisions and 7 negatives."
+    },
+    {
+      "id": "reference",
+      "kind": "runtime",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064241075: 59 tests; 1008 inherited M2 queries matched; 144/144 M3 differential cases; 207 proof steps, 4351 rule evaluations, 3845 assignments, 40 SAT/23 UNSAT/9 UNKNOWN."
+    },
+    {
+      "id": "native",
+      "kind": "runtime",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064241105: native Horn/CNF acceptance and persisted-memory, TSAM and EP-GRM adapter steps succeeded; all inherited Aether steps pass."
+    },
+    {
+      "id": "cgp",
+      "kind": "runtime",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064240981: M1 real CGP browser verification and shut down; final inherited gate status pass."
+    },
+    {
+      "id": "sef",
+      "kind": "runtime",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064240365: M1 Windows managed Aether parity and limits, real cancel/timeout and cleanup passed."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "Pins unchanged outside M3; proof not general reasoning; TSAM AST checks not execution; EP-GRM Tier2 primitive actual, not simulator; unknown/incomplete cannot map to success. No upstream changes or API spend."
+    },
+    {
+      "id": "proposal",
+      "kind": "review",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "docs/M3-KEEPER-VERDICT-ADMISSION.patch: validated exact diff on pinned ENG-FW-001. Real pinned TSAM raw unknown-kind satisfied=True; adapter denies, invalid parse raw no-forbidden pass suppressed. Keeper owns canonical versioning and review."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/15b7ad0beeeaebba9966720aebe4bc6196cc736b"
+    }
+  ],
+  "evolution": {
+    "status": "unstarted",
+    "evidence": [
+      "proposal"
+    ]
+  },
+  "self_audit": [
+    "Exact baseline and candidate file inventory reconciled; all original workflow lines retained.",
+    "59 local and GitHub reference tests, 144 exact M3 cases, M2 corpus preserved.",
+    "Pinned native Horn/CNF and actual M2\u2192TSAM\u2192Aether\u2192EP-GRM acceptance observed; first native run passed.",
+    "A partial cue or ambiguous association does not become a fact; unknown TSAM kinds and vacuous parse-failure passes cannot be promoted.",
+    "No claim of generalized synthesis, learned reasoning, real hardware movement or full EP-GRM simulator acceptance.",
+    "Canonical manifest checked 26/26; full installed mirror, governance adoption, independent review and enforced branch rules remain open."
+  ],
+  "remaining": [
+    "Full constitutional adoption, installed mirror/frozen-load verification, branch creation budget enforcement, independent steward review.",
+    "Keeper to review the rule-specific proposal; no canonical Constitution change claimed.",
+    "M4 isolated THCE falsification is the next milestone, not started here."
+  ],
+  "publication": {
+    "initial_sha": "f36ee3bcded7e3db1ae1a068f9f14a121ee207f2",
+    "remote_sha": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+    "commit_sha": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M3-SYMBOLIC-CONSTRAINTS.md",
+      "integrations/reasoning/pipeline.py",
+      "integrations/reasoning/sibling_adapters.py",
+      "probes/aether/symbolic_constraints.ae",
+      "reference/native_symbolic.py",
+      "reference/reasoning_experiment.py",
+      "reference/symbolic_reasoning.py",
+      "reference/test_symbolic_reasoning.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

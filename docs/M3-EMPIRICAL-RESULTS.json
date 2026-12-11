@@ -1,0 +1,73 @@
+{
+  "schema": "pinky.m3-empirical-evidence/v1",
+  "candidate": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+  "run": 48808197000,
+  "job": 150064241075,
+  "wall_seconds": 0.04,
+  "max_rss_kib": 14596,
+  "reference_tests": 59,
+  "reference_test_seconds": 4.531,
+  "rows": [
+    {
+      "assignments_tested": 1502,
+      "cnf_cases": 24,
+      "derived_atoms": 58,
+      "exact_parity": 48,
+      "horn_cases": 24,
+      "passes": 43,
+      "rule_evaluations": 1190,
+      "seed": 11,
+      "verdicts": {
+        "SAT": 15,
+        "UNKNOWN": 2,
+        "UNSAT": 7
+      },
+      "wall_seconds": 0.004304
+    },
+    {
+      "assignments_tested": 1352,
+      "cnf_cases": 24,
+      "derived_atoms": 49,
+      "exact_parity": 48,
+      "horn_cases": 24,
+      "passes": 43,
+      "rule_evaluations": 1121,
+      "seed": 23,
+      "verdicts": {
+        "SAT": 11,
+        "UNKNOWN": 4,
+        "UNSAT": 9
+      },
+      "wall_seconds": 0.004364
+    },
+    {
+      "assignments_tested": 991,
+      "cnf_cases": 24,
+      "derived_atoms": 100,
+      "exact_parity": 48,
+      "horn_cases": 24,
+      "passes": 53,
+      "rule_evaluations": 2040,
+      "seed": 47,
+      "verdicts": {
+        "SAT": 14,
+        "UNKNOWN": 3,
+        "UNSAT": 7
+      },
+      "wall_seconds": 0.004184
+    }
+  ],
+  "totals": {
+    "cases": 144,
+    "exact_parity": 144,
+    "derived_atoms": 207,
+    "rule_evaluations": 4351,
+    "passes": 139,
+    "assignments_tested": 3845,
+    "verdicts": {
+      "SAT": 40,
+      "UNSAT": 23,
+      "UNKNOWN": 9
+    }
+  }
+}

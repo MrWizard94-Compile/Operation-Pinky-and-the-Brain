@@ -1,0 +1,17 @@
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -59,6 +59,14 @@
+ Respect framework lifecycle, registration, event, threading, I/O, memory,
+ configuration, and error propagation contracts. For a port, map behavior
+ semantically rather than transplanting an incompatible pattern.
++When adapting an external verifier or decision engine, preserve raw verdicts
++separately from admitted evidence. Admit only explicitly supported checks
++with independently established prerequisites and a validated result schema.
++A parser failure, missing input, unchecked/unknown operation, vacuous pass,
++budget exhaustion, or inconclusive result MUST NOT become proof of success or
++falsity solely through an adapter's default mapping. Exercise actual upstream
++unknown/default and missing-prerequisite paths alongside a valid result;
++verify the downstream admission decision as well as the raw report.
+ For generated or converted content, verify the actual consumer's capacity,
+ schema, and fallback policy before constructing output. A serializable value
+ may still be unusable. Preserve every required input and the original

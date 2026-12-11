@@ -1,0 +1,767 @@
+{
+  "schema": "pinky.m3-adapter-evidence/v1",
+  "candidate": "15b7ad0beeeaebba9966720aebe4bc6196cc736b",
+  "run": 48808197000,
+  "job": 150064241105,
+  "wall_seconds": 11.4,
+  "max_rss_kib": 29368,
+  "decisions": 10,
+  "eligible": 1,
+  "rejected": 9,
+  "epgrm_rewrites": 16,
+  "max_focus": 3,
+  "native_memory_batches": 10,
+  "negative_controls": 7,
+  "rows": [
+    {
+      "case": "valid",
+      "cnf": {
+        "mask": 31,
+        "status": "SAT",
+        "tested": 32
+      },
+      "eligible": true,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "proof_edges": 8,
+        "rewrites": 4,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "missing-method",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "proof_edges": 6,
+        "rewrites": 3,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ]
+        ]
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": false
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": false
+      }
+    },
+    {
+      "case": "forbidden-import",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": false,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": false,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "missing-api",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": false,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": false,
+        "required_method": true
+      }
+    },
+    {
+      "case": "ambiguous",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "head": "19d59ee7af4ce74115024166e5b5dedd02151f112855c84d5ae1bec42aefa71a",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        },
+        {
+          "distance": 0,
+          "id": 2,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "partial",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "corrupt-cue",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "memory_hits": [],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "wrong-scope-value",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "proof_edges": 2,
+        "rewrites": 1,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "head": "f4fe5da06ed857ecb434709907f36c8ef405b8df3f04951a9a9a33b04911e6d1",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "memory_admitted": false,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 8
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": true
+      }
+    },
+    {
+      "case": "syntax-error",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 0,
+        "known": [
+          0
+        ],
+        "proof_edges": 0,
+        "rewrites": 0,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 4,
+        "known": [
+          0
+        ],
+        "passes": 1,
+        "steps": []
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": false,
+        "required_api": false,
+        "required_method": false
+      },
+      "tsam_admitted": {
+        "no_forbidden": false,
+        "parse": false,
+        "required_api": false,
+        "required_method": false
+      }
+    },
+    {
+      "case": "multi-class-missing-method",
+      "cnf": {
+        "mask": -1,
+        "status": "UNSAT",
+        "tested": 32
+      },
+      "eligible": false,
+      "graph": {
+        "focus_peak": 3,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "proof_edges": 6,
+        "rewrites": 3,
+        "versions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "head": "4d2adb7d4c6b94e17a7e93a424912767a1773778b1dfaf3974cb7217a68a23ec",
+      "horn": {
+        "evaluations": 8,
+        "known": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "passes": 2,
+        "steps": [
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ]
+        ]
+      },
+      "memory_admitted": true,
+      "memory_batches": 1,
+      "memory_hits": [
+        {
+          "distance": 0,
+          "id": 1,
+          "value": 0
+        }
+      ],
+      "mode": "native",
+      "tsam": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": false
+      },
+      "tsam_admitted": {
+        "no_forbidden": true,
+        "parse": true,
+        "required_api": true,
+        "required_method": false
+      }
+    }
+  ]
+}

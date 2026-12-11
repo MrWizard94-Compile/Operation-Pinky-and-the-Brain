@@ -40,3 +40,38 @@ Reference and native requests share closed validation, strict UTF-8 JSON, duplic
 The Aether kernel accepts only bounded byte arrays: Horn initial flags 0/1 and rule triples (first premise, second premise or 255, head); CNF clauses of 3 cells padded with trailing zeros, positives 1..8 and negatives 9..16. Horn reports actual proof pairs, rule evaluation count, passes and closure flags; CNF reports actual verdict, witness mask or -1, and tested assignments. No model or fixture answer is supplied. Native runtime failure is never a logic verdict.
 
 The sibling integration verifies exact raw Git blobs (one EP-GRM file and four TSAM modules) and uses their actual implementations. Only read-only upstream checkouts are used. Local source-only integration is available by omitting --cli and is explicitly labeled local-reference, not native acceptance. TSAM parsing never executes the submitted source. Raw upstream verdicts are retained separately from admitted facts: when parse is false, all structural admissions are false even if a check vacuously passed the empty graph. The memory gate requires one full exact hit with the designated value 0; a partial cue, even at distance zero on known bits, is not a fact, and a match outside the designated scope is not admitted. CNF gates on explicit admission booleans; it does not negate an unproven Horn fact. EP-GRM projects verified proof steps into actual in-memory versioned graph primitives without executing its simulator; focus cardinality is observed per local rewrite, not evidence of total bounded memory or real hardware movement.
+
+## Final acceptance evidence
+
+Accepted implementation [`15b7ad0beeeaebba9966720aebe4bc6196cc736b`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/15b7ad0beeeaebba9966720aebe4bc6196cc736b), [CI run 48808197000](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000). A subsequent documentation-only closeout records the tested implementation's evidence, not a distinct runtime run on the closeout commit.
+
+| Gate | Evidence |
+|---|---|
+| R1 — symbolic inference | [Reference job](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064241075): 18 new focused cases, 72 independent generated fixed points, all proofs replayed. |
+| R2 — Boolean decisions | Same reference job: 72 generated exact truth-table decisions; fixed empty, contradiction, duplicate/tautology, budget and final-mask controls. |
+| R3 — native Aether | [Aether job](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064241105): 10 Horn and 10 CNF fixtures passed; 54 native proof steps, 257 exact report fields, 9 Horn and 10 CNF negatives, 14.19 s elapsed and 24,940 KiB reported peak RSS. [Native observations](M3-NATIVE-RESULTS.json). |
+| R4 — actual sibling and memory adapters | Same Aether job: 10 decisions, 7 adapter negatives, actual M2 separate-process storage/native recall, TSAM four HARD structural checks, native Horn and CNF decisions, EP-GRM Tier2 real proof rewrites. 1 eligibility and 9 refusals, 16 actual versioned rewrites, observed focus peak 3, 10 native memory batches; 11.40 s elapsed and 29,368 KiB reported peak RSS. [Complete pipeline observations](M3-ADAPTER-RESULTS.json). |
+| R5 — empirical and regression | 144/144 exact reference cases; 59 total tests, all inherited Aether and M2 empirical/native checks; [CGP browser](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064240981), [SEF Windows](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48808197000/job/150064240365) passed. |
+
+### Empirical counts
+
+| Seed | Horn cases | Derived atoms | Rule evaluations | CNF cases | SAT | UNSAT | UNKNOWN | Assignments |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 24 | 58 | 1,190 | 24 | 15 | 7 | 2 | 1,502 |
+| 23 | 24 | 49 | 1,121 | 24 | 11 | 9 | 4 | 1,352 |
+| 47 | 24 | 100 | 2,040 | 24 | 14 | 7 | 3 | 991 |
+| Total | 72 | 207 | 4,351 | 72 | 40 | 23 | 9 | 3,845 |
+
+All parity exact. The CI reference workload elapsed 0.04s, GNU time reported maximum RSS 14,596 KiB; native and adapter measurements include fresh compile/run processes and child durable writers where applicable, not physical hardware energy or total simultaneously resident process-tree memory. [All three per-seed records](M3-EMPIRICAL-RESULTS.json) include exact verdicts and observed wall time. At most 32 atoms/64 rules and 8 variables/32 clauses, finite budgets; brute-force constraint search is exponential in variable count. No comparative efficiency claim.
+
+### Evidence admission observations
+
+TSAM's actual pinned raw checker was directly exercised locally: an unsupported HARD check kind returned satisfied=True. The adapter refuses this kind before calling it. An invalid AST also returned raw no_forbidden=True (empty inventory), while parse=False; the pipeline preserved the raw report and admitted no structural facts. A partial memory cue produced a zero-distance hit over known positions, yet was not authorized as a full-key fact; duplicate exact hits likewise did not grant admission. The CNF constraints are explicit policy admission flags, not negative Horn entailments. Therefore the eligible fixture reaches atom 8 only after actual input facts and four rule derivations; all nine refusal fixtures fail the eligibility gate. The graph provides in-memory version history, not a durable EP-GRM storage or simulator performance claim.
+
+### Governance
+
+All 155 original blob paths retained, 153 unchanged; 10 changed paths (8 added), no removals, exact changed file hashes matched local bytes, 163 total blobs at the tested implementation. All original M1/M2 workflow lines preserved, 33 new lines. Only main exists, zero open PRs, and the current project has no branch-creation budget ruleset. Law manifest 26/26 raw blob hashes compared to canonical accepted v7.18.0. The local materialized subset passed the adoption scanner; complete frozen-load checkout, installed mirrors, pinned adoption CI, indirect consumers, branch enforcement and independent steward review remain unaccepted. [Partial workflow record](M3-WORKFLOW-RECORD.json) structurally validated, not a full compliance certificate.
+
+Keeper proposal [M3-KEEPER-VERDICT-ADMISSION.patch](M3-KEEPER-VERDICT-ADMISSION.patch) extends existing ENG-FW-001 on raw verifier reports versus admitted evidence; the two observed TSAM default/missing-prerequisite cases establish the need. The exact patch passed git apply --check and applied to a disposable copy of hash-verified canonical source. Queued for Keeper, not a canonical versioned amendment, no upstream mutation.
+
+**M3 bounded technical acceptance: complete.** Actual specialized components exchange verified facts, verdicts and proof records. This does not establish generalized semantic reasoning, scalable solving, arbitrary source synthesis or verification, full EP-GRM simulation/physical memory, generalized TSAM integration, GUI, production deployment, or AGI. M4 isolated THCE falsification against simple baselines is the next boundary; not started here.
