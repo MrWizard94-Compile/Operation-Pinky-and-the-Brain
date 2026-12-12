@@ -4,6 +4,7 @@ on:
     branches: [main, staging]
     paths:
       - 'experiments/coupled.py'
+      - 'experiments/pooled/**'
       - 'reference/scaled_neural.py'
       - 'reference/scaling_oracle.py'
       - 'reference/neural_scaling_experiment.py'
@@ -37,3 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH=reference timeout 300 python3 -B -W error experiments/coupled.py --cli "$PWD/upstream-aether/target/release/aether" --workers 4 --max-neurons 10000
+      - name: Pooled features, hidden gradients and cold checkpoint inference
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=reference
+          cli="$PWD/upstream-aether/target/release/aether"
+          root="$RUNNER_TEMP/pool"
+          python3 -B -W error experiments/pooled/test_pool.py
+          timeout 180 python3 -B -W error experiments/pooled/train.py --cli "$cli" --workers 4 --max-neurons 100000
+          timeout 300 python3 -B -W error experiments/pooled/shared.py --cli "$cli" --workers 4 --max-neurons 100000 --checkpoint-dir "$root"
+          timeout 60 python3 -B -W error experiments/pooled/predict.py --cli "$cli" --neurons 100000 --checkpoint "$root/shared-100000-101.bin" --point 0 0 --point -2048 1024

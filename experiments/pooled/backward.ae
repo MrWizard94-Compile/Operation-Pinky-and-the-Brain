@@ -1,0 +1,105 @@
+world pooled_backward
+
+host weave read_bytes [borrow path: Text] -> Bytes
+host weave write_bytes [borrow path: Text, borrow body: Bytes] -> Whole
+
+weave signed [borrow data: Bytes, pos: Whole] -> Whole:
+  bind mutable answer <- unpack32 borrow data pos
+  choose less 2147483647 answer:
+    revise answer <- difference answer 4294967296
+  yield answer
+
+weave word_bytes [value: Whole] -> Bytes:
+  bind mutable word <- value
+  choose less value 0:
+    revise word <- sum value 4294967296
+  choose less value -2147483648:
+    revise word <- -1
+  choose less 2147483647 value:
+    revise word <- -1
+  yield pack32 word
+
+weave advance_slot [borrow data: Bytes, pos: Whole, total: Whole, batch: Whole] -> Bytes:
+  bind param <- call signed borrow data pos
+  bind slot <- sum pos 4
+  bind old <- call signed borrow data slot
+  bind decay <- quotient old 2
+  bind grad <- quotient total batch
+  bind velocity <- sum decay grad
+  bind change <- quotient velocity 4
+  bind new_value <- difference param change
+  bind a <- call word_bytes new_value
+  bind b <- call word_bytes velocity
+  yield fuse move a move b
+
+weave main [] -> Whole:
+  bind name <- "groups.bin"
+  bind rows_name <- "rows.bin"
+  bind out_name <- "update.bin"
+  bind data <- call read_bytes borrow name
+  bind rows <- call read_bytes borrow rows_name
+  bind size <- extent borrow data
+  bind limit <- extent borrow rows
+  bind batch <- quotient limit 16
+  bind extra <- product batch 4
+  bind stride <- sum extra 32
+  bind mutable result <- bytes ""
+  bind mutable piece <- bytes ""
+  bind mutable base <- 0
+  bind mutable pos <- 0
+  bind mutable n <- 0
+  bind mutable weight <- 0
+  bind mutable i <- 0
+  bind mutable x <- 0
+  bind mutable y <- 0
+  bind mutable label <- 0
+  bind mutable prediction <- 0
+  bind mutable active <- 0
+  bind mutable delta <- 0
+  bind mutable term <- 0
+  bind mutable dx <- 0
+  bind mutable dy <- 0
+  bind mutable db <- 0
+  while less base size:
+    revise n <- unpack32 borrow data base
+    revise pos <- sum base 4
+    revise weight <- call signed borrow data pos
+    revise pos <- sum base 32
+    revise i <- 0
+    revise dx <- 0
+    revise dy <- 0
+    revise db <- 0
+    while less i limit:
+      revise x <- call signed borrow rows i
+      revise i <- sum i 4
+      revise y <- call signed borrow rows i
+      revise i <- sum i 4
+      revise label <- call signed borrow rows i
+      revise i <- sum i 4
+      revise prediction <- call signed borrow rows i
+      revise i <- sum i 4
+      revise active <- unpack32 borrow data pos
+      revise pos <- sum pos 4
+      revise delta <- difference prediction label
+      revise delta <- product delta weight
+      revise delta <- product delta active
+      revise delta <- quotient delta n
+      revise delta <- quotient delta 4096
+      revise db <- sum db delta
+      revise term <- product delta x
+      revise term <- quotient term 4096
+      revise dx <- sum dx term
+      revise term <- product delta y
+      revise term <- quotient term 4096
+      revise dy <- sum dy term
+    revise pos <- sum base 8
+    revise piece <- call advance_slot borrow data pos dx batch
+    revise result <- fuse borrow result borrow piece
+    revise pos <- sum pos 8
+    revise piece <- call advance_slot borrow data pos dy batch
+    revise result <- fuse borrow result borrow piece
+    revise pos <- sum pos 8
+    revise piece <- call advance_slot borrow data pos db batch
+    revise result <- fuse borrow result borrow piece
+    revise base <- sum base stride
+  yield call write_bytes borrow out_name borrow result

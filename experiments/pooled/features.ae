@@ -1,0 +1,75 @@
+world pooled_features
+
+host weave read_bytes [borrow path: Text] -> Bytes
+host weave write_bytes [borrow path: Text, borrow body: Bytes] -> Whole
+
+weave signed [borrow data: Bytes, pos: Whole] -> Whole:
+  bind mutable answer <- unpack32 borrow data pos
+  choose less 2147483647 answer:
+    revise answer <- difference answer 4294967296
+  yield answer
+
+weave main [] -> Whole:
+  bind input_name <- "samples.bin"
+  bind group_name <- "groups.bin"
+  bind output_name <- "features.bin"
+  bind samples <- call read_bytes borrow input_name
+  bind groups <- call read_bytes borrow group_name
+  bind size <- extent borrow samples
+  bind end <- extent borrow groups
+  bind mutable result <- bytes ""
+  bind mutable pos <- 0
+  bind mutable index <- 0
+  bind mutable x <- 0
+  bind mutable y <- 0
+  bind mutable u <- 0
+  bind mutable v <- 0
+  bind mutable center <- 0
+  bind mutable n <- 0
+  bind mutable value <- 0
+  bind mutable step <- 0
+  bind mutable total <- 0
+  bind mutable active <- 0
+  bind mutable i <- 0
+  bind mutable denom <- 0
+  bind mutable word <- bytes ""
+  while less pos size:
+    revise x <- call signed borrow samples pos
+    revise pos <- sum pos 4
+    revise y <- call signed borrow samples pos
+    revise pos <- sum pos 4
+    revise index <- 0
+    while less index end:
+      revise u <- call signed borrow groups index
+      revise index <- sum index 4
+      revise v <- call signed borrow groups index
+      revise index <- sum index 4
+      revise center <- call signed borrow groups index
+      revise index <- sum index 4
+      revise n <- unpack32 borrow groups index
+      revise index <- sum index 4
+      revise value <- product u x
+      revise step <- product v y
+      revise value <- sum value step
+      revise step <- product center 4096
+      revise value <- sum value step
+      revise value <- difference value 1048576
+      revise value <- product value n
+      revise value <- sum value 1048576
+      revise total <- 0
+      revise active <- 0
+      revise i <- 0
+      while less i n:
+        choose less 0 value:
+          revise total <- sum total value
+          revise active <- sum active 1
+        revise value <- sum value 2097152
+        revise i <- sum i 1
+      revise denom <- product n n
+      revise denom <- product denom 4096
+      revise total <- quotient total denom
+      revise word <- pack32 total
+      revise result <- fuse borrow result borrow word
+      revise word <- pack32 active
+      revise result <- fuse borrow result borrow word
+  yield call write_bytes borrow output_name borrow result
