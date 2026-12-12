@@ -28,3 +28,16 @@ gradient path and its overshoot evidence. Test a second topology separately.
   high-water marks, checkpoint size and hashes. Bound trials to 240 seconds
   each, 60 seconds per VM call, 256 MiB child RSS and eight workers. Record
   failures and distinguish exploratory reruns. No paid services or GPU.
+
+## Second test registered after the frozen runs
+
+The 100,000 and million-neuron frozen runs returned identical Q12 held-out
+scores on all three seeds. Test whether training the shared directions and
+centers is feasible and changes the result. Use the existing populations,
+seeds and splits, eight epochs of full-batch 32 training at 1/4 with half
+momentum, starting at zero readout. Compare a matched eight-epoch frozen
+head on exactly the same data. Preserve the original 48-epoch comparison.
+Check every group against independent forward and derivative calculations.
+Require a nonzero hidden change, exact midway restore and at least 20%
+held-out improvement from initialization per seed. Retain the same resource
+ceilings. Do not assume shared updates improve on the frozen control.
