@@ -69,3 +69,7 @@ jobs:
         run: |
           export PYTHONPATH=reference:experiments
           timeout 180 python3 -B -W error experiments/independent/check_tiles.py --cli "$PWD/upstream-aether/target/release/aether"
+      - name: Check directional scores, governance and recovery
+        run: |
+          export PYTHONPATH=reference:experiments
+          timeout 180 python3 -B -W error experiments/independent/check_directions.py --cli "$PWD/upstream-aether/target/release/aether"

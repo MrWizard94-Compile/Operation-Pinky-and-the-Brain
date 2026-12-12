@@ -11,19 +11,15 @@ import time
 import numpy as np
 
 from audit_million import div, pages
+from directions import ATTACH, EXTRA, PRUNE
 from governed_mutation import Edit, MutationCandidate, ScoreCard
 from million import Tiles, packed
 from neural_plasticity import neural_governor
 from neural_scaling_experiment import dataset, mse, utilization
-from scaled_neural import Edge, Neuron, Q, canonical, load_checkpoint, save_checkpoint
+from scaled_neural import Q, canonical, load_checkpoint, save_checkpoint
 
 SOURCE = 'f440a9185168ea8af1f83a1c35f7e1d61676b35f1fdabeb9220f453bda760850'
-EXTRA = Neuron('extra', 'extension', 'relu', 'extra.bias',
-               (Edge('extra.x', 'x', 'extra.x'), Edge('extra.y', 'y', 'extra.y')))
-GROW = (Edit('add_neuron', 'extra', (EXTRA,)),
-        Edit('add_edge', 'z', (Edge('extra.out', 'extra', 'extra.out'),)),
-        Edit('set_weight', 'extra.x', (Q//2,)))
-PRUNE = (Edit('remove_edge', 'z', ('extra.out',)), Edit('remove_neuron', 'extra'))
+GROW = ATTACH + (Edit('set_weight', 'extra.x', (Q//2,)),)
 
 
 def matrix(state):
@@ -82,7 +78,7 @@ def verify(state, rows, updated=None):
     return tuple(scores.tolist())
 
 
-def decide(parent, name, edits, valid, hold, log):
+def decide(parent, name, edits, valid, hold, log, *, factory=neural_governor):
     def evaluator(rows):
         expected = verify(parent, rows)
 
@@ -93,7 +89,7 @@ def decide(parent, name, edits, valid, hold, log):
             return ScoreCard(len(rows), len(rows)-len(misses), misses)
         return score
 
-    governor = neural_governor(parent, evaluator(valid), evaluator(hold))
+    governor = factory(parent, evaluator(valid), evaluator(hold))
     governor.propose(MutationCandidate(name, edits))
     result, _ = governor.validate(name)
     if not result.ok:
