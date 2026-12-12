@@ -1,0 +1,61 @@
+name: Neural measurements viewer
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'docs/NEURAL-SCALING.html'
+      - 'docs/NEURAL-SCALING-RESULTS.json'
+      - '.github/workflows/neural-report.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - name: Verify embedded measurements and exercise all filters in Chrome
+        shell: python
+        run: |
+          import json, subprocess, tempfile
+          from pathlib import Path
+          html = Path('docs/NEURAL-SCALING.html').read_text()
+          raw = json.loads(Path('docs/NEURAL-SCALING-RESULTS.json').read_text())
+          data, _ = json.JSONDecoder().raw_decode(html.split('const data=', 1)[1])
+          if (data['coupled'] != raw['coupled'] or data['learning'] != raw['coupled_learning']
+              or data['banks'] != raw['packed'][1:] or data['mutation'] != raw['candidate_replay'][-1]['plasticity']):
+              raise ValueError('Embedded measurements are stale')
+          test = """
+          for (const kind of [0,1]) {
+            el('kind').selectedIndex=kind;
+            for(let i=0;i<4;i++){
+              el('rung').selectedIndex=i;
+              el('rung').dispatchEvent(new Event('change'));
+              const r=(kind?data.banks:data.coupled)[i];
+              if(!el('hash').textContent.includes(r.checkpoint_sha256)) throw Error('wrong checkpoint');
+              if(document.documentElement.scrollWidth>innerWidth) throw Error('viewport overflow');
+            }
+          }
+          for(const seed of ['71','83','97']){
+            el('seed').value=seed;
+            el('seed').dispatchEvent(new Event('change'));
+            if(document.querySelectorAll('#plot polyline').length!==2 ||
+               document.querySelectorAll('#history tbody tr').length!==13 ||
+               !el('scores').textContent.includes(fmt(data.learning.find(r=>r.seed===+seed).final_hold)))
+               throw Error('loss data mismatch');
+          }
+          document.documentElement.setAttribute('data-viewer-test','passed');
+          """
+          with tempfile.TemporaryDirectory() as tmp:
+              path=Path(tmp)/'index.html'
+              path.write_text(html.replace('</script>',test+'</script>'))
+              for width in (375,1280):
+                  run=subprocess.run(['google-chrome','--headless','--disable-gpu','--disable-background-networking',
+                                      f'--user-data-dir={tmp}/chrome-{width}',f'--window-size={width},900',
+                                      '--dump-dom',path.as_uri()],capture_output=True,text=True,timeout=60,check=True)
+                  if 'data-viewer-test="passed"' not in run.stdout:
+                      raise ValueError(run.stderr[-1000:] or 'browser checks failed')
+                  print('Verified viewport',width)
