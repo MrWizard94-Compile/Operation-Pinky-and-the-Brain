@@ -1,4 +1,4 @@
-"""Packed execution for the 96-ReLU, one-head mean model (Q12, rate 1/4)."""
+"""Packed execution for variable-width two-input ReLU blocks with a linear head (Q12, rate 1/4)."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -21,7 +21,23 @@ from train import WIDTH, initial, remaining
 
 SINGLE = '105038db552cd08163672868c1cf8e2d8b938a6c565f7c8919ed943a41cee13b'
 WORDS = 4 * WIDTH + 1
-BANK = 8 * WORDS
+
+
+def routing(layout):
+    """Map each hidden node to its own readout weight, independent of edge order."""
+    model = layout.compile()
+    hidden, output = layout.neurons[:-1], layout.neurons[-1]
+    width = len(hidden)
+    if (not width or layout.inputs != ('x', 'y') or layout.outputs != (output.id,)
+            or output.operation != 'linear' or len(output.edges) != width
+            or len(model.parameters) != 4*width+1
+            or any(n.operation != 'relu' or tuple(e.source for e in n.edges) != layout.inputs
+                   for n in hidden)):
+        raise ValueError('unsupported packed topology')
+    offsets = {edge.source: 4*(3*width+i) for i, edge in enumerate(output.edges)}
+    if set(offsets) != {n.id for n in hidden}:
+        raise ValueError('readout must cover each hidden node once')
+    return tuple(offsets[n.id] for n in hidden)
 
 
 def packed(seed, count, splits):
@@ -99,19 +115,24 @@ class Tiles:
 
     def execute(self, state, rows, deadline, train=(), errors=()):
         count = len(state.banks)
+        routes = routing(state.layout)
+        words = 4*len(routes)+1
+        bank_size = 8*words
         if (not count or not rows or not isinstance(state.banks, PackedBanks)
-                or state.banks.width != WORDS or state.loss != 0 or state.rate != Q//4
+                or state.banks.width != words or state.loss != 0 or state.rate != Q//4
                 or len(train) != len(errors) or any(len(r.features) != 2 or len(r.targets) != 1
                                                    for r in (*train, *rows))):
             raise ValueError('tile contract')
         batch = pack(v for r, e in zip(train, errors) for v in (*r.features, e))
         features = pack(v for r in rows for v in r.features)
-        prefix = pack((8+len(batch), 8+len(batch)+len(features))) + batch + features
-        stride = BANK + 4*len(rows)
+        base = 12+4*len(routes)
+        boundary = base+len(batch)
+        prefix = pack((boundary, boundary+len(features), base, *routes)) + batch + features
+        stride = bank_size + 4*len(rows)
 
         def dispatch(i):
             n = min(self.tile, count-i)
-            data = state.banks.data[i*BANK:(i+n)*BANK]
+            data = state.banks.data[i*bank_size:(i+n)*bank_size]
             return i, self.guest('tile', prefix+data, n*stride, deadline)
 
         learned, parts = bytearray(), []
@@ -122,9 +143,9 @@ class Tiles:
                     if i != len(parts):
                         raise AssertionError('tile order')
                     for j in range(0, len(result), stride):
-                        learned.extend(result[j:j+BANK])
-                        parts.append(unpack(result[j+BANK:j+stride]))
-        banks = PackedBanks(bytes(learned), WORDS)
+                        learned.extend(result[j:j+bank_size])
+                        parts.append(unpack(result[j+bank_size:j+stride]))
+        banks = PackedBanks(bytes(learned), words)
         del learned
         if len(banks) != count or (not train and banks != state.banks):
             raise AssertionError('inference or cardinality')

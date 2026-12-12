@@ -33,7 +33,9 @@ weave activate [wx: Whole, wy: Whole, bias: Whole, x: Whole, y: Whole] -> Whole:
   yield value
 
 weave update [borrow row: Bytes, pos: Whole, gradient: Whole, batch: Whole] -> Bytes:
-  bind momentum <- sum pos 1540
+  bind size <- extent borrow row
+  bind offset <- quotient size 2
+  bind momentum <- sum pos offset
   bind old <- call read_signed borrow row momentum
   bind half <- quotient old 2
   bind avg <- quotient gradient batch
@@ -47,12 +49,17 @@ weave update [borrow row: Bytes, pos: Whole, gradient: Whole, batch: Whole] -> B
   revise changed <- poke32 borrow changed momentum b
   yield move changed
 
-weave learn [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
+weave learn [borrow row: Bytes, borrow samples: Bytes, borrow routes: Bytes] -> Bytes:
   bind size <- extent borrow samples
+  bind routing_size <- extent borrow routes
+  bind limit <- product routing_size 3
+  bind output_bias <- sum limit routing_size
+  bind mutable slot <- 0
   bind batch <- quotient size 12
-  bind mutable learned <- slice borrow row 0 3080
+  bind row_size <- extent borrow row
+  bind mutable learned <- slice borrow row 0 row_size
   bind mutable i <- 0
-  bind mutable j <- 1152
+  bind mutable j <- 0
   bind mutable pos <- 0
   bind mutable wx <- 0
   bind mutable wy <- 0
@@ -69,13 +76,14 @@ weave learn [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
   bind mutable gb <- 0
   bind mutable go <- 0
   bind mutable total <- 0
-  while less i 1152:
+  while less i limit:
     revise wx <- call read_signed borrow row i
     revise pos <- sum i 4
     revise wy <- call read_signed borrow row pos
     revise pos <- sum i 8
     revise bias <- call read_signed borrow row pos
-    revise head <- call read_signed borrow row j
+    revise slot <- unpack32 borrow routes j
+    revise head <- call read_signed borrow row slot
     revise gx <- 0
     revise gy <- 0
     revise gb <- 0
@@ -106,13 +114,17 @@ weave learn [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
     revise i <- sum i 4
     revise learned <- call update borrow learned i gb batch
     revise i <- sum i 4
-    revise learned <- call update borrow learned j go batch
+    revise learned <- call update borrow learned slot go batch
     revise j <- sum j 4
-  revise learned <- call update borrow learned 1536 total batch
+  revise learned <- call update borrow learned output_bias total batch
   yield move learned
 
-weave predict [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
+weave predict [borrow row: Bytes, borrow samples: Bytes, borrow routes: Bytes] -> Bytes:
   bind size <- extent borrow samples
+  bind routing_size <- extent borrow routes
+  bind limit <- product routing_size 3
+  bind output_bias <- sum limit routing_size
+  bind mutable slot <- 0
   bind mutable i <- 0
   bind mutable j <- 0
   bind mutable pos <- 0
@@ -131,17 +143,18 @@ weave predict [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
     revise pos <- sum pos 4
     revise y <- call read_signed borrow samples pos
     revise pos <- sum pos 4
-    revise total <- call read_signed borrow row 1536
+    revise total <- call read_signed borrow row output_bias
     revise i <- 0
-    revise j <- 1152
-    while less i 1152:
+    revise j <- 0
+    while less i limit:
       revise wx <- call read_signed borrow row i
       revise i <- sum i 4
       revise wy <- call read_signed borrow row i
       revise i <- sum i 4
       revise bias <- call read_signed borrow row i
       revise i <- sum i 4
-      revise head <- call read_signed borrow row j
+      revise slot <- unpack32 borrow routes j
+      revise head <- call read_signed borrow row slot
       revise j <- sum j 4
       revise h <- call activate wx wy bias x y
       revise h <- call scaled head h
@@ -158,7 +171,12 @@ weave main [] -> Whole:
   bind size <- extent borrow data
   bind boundary <- unpack32 borrow data 0
   bind start <- unpack32 borrow data 4
-  bind train <- slice borrow data 8 boundary
+  bind base <- unpack32 borrow data 8
+  bind routes <- slice borrow data 12 base
+  bind routing_size <- extent borrow routes
+  bind weights <- product routing_size 8
+  bind row_size <- sum weights 8
+  bind train <- slice borrow data base boundary
   bind eval <- slice borrow data boundary start
   bind mutable pos <- start
   bind mutable stop <- 0
@@ -166,11 +184,11 @@ weave main [] -> Whole:
   bind mutable scores <- bytes ""
   bind mutable result <- bytes ""
   while less pos size:
-    revise stop <- sum pos 3080
+    revise stop <- sum pos row_size
     revise row <- slice borrow data pos stop
-    choose less 8 boundary:
-      revise row <- call learn borrow row borrow train
-    revise scores <- call predict borrow row borrow eval
+    choose less base boundary:
+      revise row <- call learn borrow row borrow train borrow routes
+    revise scores <- call predict borrow row borrow eval borrow routes
     revise result <- fuse borrow result borrow row
     revise result <- fuse borrow result borrow scores
     revise pos <- stop
