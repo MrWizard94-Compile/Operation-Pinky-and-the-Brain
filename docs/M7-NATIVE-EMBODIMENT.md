@@ -38,9 +38,8 @@ no oracle positions, combined verdicts, release times or expected output.
   has a 60 s ceiling; the whole native step has a 120 s and 256 MiB peak
   RSS ceiling on Linux. Retain all five inherited workflow jobs.
 
-The host owns admission signal production and M6 publication. This follow-up
-covers native finite simulated control; it does not move the host sensor
-operators to Aether, add device access, or establish architectural superiority.
+The host owns admission signal production and M6 publication. The native guest
+is scoped to finite simulated control over fixture bytes.
 Stop after N1–N4. Rollback is a Git revert in this repository.
 
 ## Reproduction and local observations
@@ -65,3 +64,15 @@ for each positive batch. A second local experiment reproduced the log byte
 for byte in 4.992 s with 17,860 KiB peak child RSS. The full Python suite passed
 89 tests. The first compile identified the reserved identifier `field`;
 the guest uses `field_admission` after that correction.
+
+## Technical acceptance
+
+[Preregistration](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e7faec9413c08dca1fedbc253dc5814d3e003ee5) preceded implementation. The exact
+[native implementation](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60) passed all five jobs in the
+[staging run](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48960797730) and [main run](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48961231485). The Aether job reran both
+controller modes, truth-table and malformed input controls, byte-compared the
+result log, and checked the native experiment's time and RSS ceilings. The
+verifier also rejected an exploratory scratch guest forced to admit every
+reading, on the seed-11 partial-cue fixture. The
+[workflow record](M7-NATIVE-WORKFLOW-RECORD.json) preserves the scope and open
+project-wide governance items.

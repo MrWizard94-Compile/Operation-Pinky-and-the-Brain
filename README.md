@@ -16,6 +16,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **All five bounded M7 technical gates passed** at [`ee46e86c4c77`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee46e86c4c778f56c8b662898feb2124ea1cf387), [main run 48956463564](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48956463564). The M6-published graph and matched conjunction each followed the oracle in 27/27 simulated corridor episodes. Six episodes reached the goal and all 21 sustained refusals stopped at the barrier. See [M7 closeout](docs/M7-SIMULATED-EMBODIMENT.md).
 
+**M7 native Aether follow-up passed** at [`74c726aedc4d`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60), [main run 48961231485](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48961231485). Aether ran and independently matched all 54 corridor traces over host-produced sensor observations. See the [native closeout](docs/M7-NATIVE-EMBODIMENT.md).
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.

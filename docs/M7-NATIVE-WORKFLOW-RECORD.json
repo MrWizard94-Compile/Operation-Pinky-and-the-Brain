@@ -1,0 +1,376 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M7-native-2026-12-12",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Continue M7 with grant-free native Aether corridor execution and N1\u2013N4 parity, malformed input and reproducibility checks.",
+  "candidate": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Scoped the continuation to native simulation and verified the existing M7 boundary.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified the project baseline and frozen law source.",
+      "evidence": [
+        "baseline"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Checked the pinned compiler and reused the M6 graph and M7 oracle.",
+      "evidence": [
+        "baseline",
+        "source"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Published the ABI, budgets, controls and stopping rule before implementation.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Implemented the guest, host transport, tests and CI.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Verified native and host results locally and on both branches.",
+      "evidence": [
+        "source",
+        "runtime",
+        "staging-ci",
+        "main-ci"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Checked reference and oracle parity, malformed input, replay and exact evidence.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Technical evidence packaged; independent steward review and wider adoption are open.",
+      "evidence": [
+        "source",
+        "main-ci"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified exact implementation publication and branch cleanup.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Keeper propagation and installed mirror certification remain open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "N1",
+      "criterion": "Compile pinned seed to AETH and run the grant-free native tick loop over separate sensor flags.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "N2",
+      "criterion": "All 54 native traces and terminal results match the Python paths and independent oracle.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "N3",
+      "criterion": "All eight truth combinations and nine malformed requests pass; host rejects malformed output frames.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "N4",
+      "criterion": "Repeat each positive artifact, reproduce the report under 120 s and 256 MiB, retain all inherited jobs.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "All four scoped acceptance items passed.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "The pinned CLI and inherited dependency paths ran.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Warning-strict host tests and final seed compile passed.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Trace parity, truth combinations, negative transport and replay passed.",
+      "evidence": [
+        "runtime"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Contract, evidence, README and closeout describe the same boundary.",
+      "evidence": [
+        "contract",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Guest validates the complete batch before emitting output and runs without grants.",
+      "evidence": [
+        "source",
+        "runtime"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Measured elapsed time and RSS are inside the declared ceilings.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Aether 0.37.0 and Rust 1.88.0 verified; host uses standard library.",
+      "evidence": [
+        "runtime"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Reviewed tree and published implementation match.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Finite CPU-only test bounds enforced in CI.",
+      "evidence": [
+        "contract",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Positive VM replay and deterministic evidence reproduced locally and on CI.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "na",
+      "reason": "No new third-party implementation or invention claim.",
+      "evidence": []
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "A single integrator used the serial staging slot.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Exact trace evidence, changed paths and run references recorded.",
+      "evidence": [
+        "source",
+        "publication",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "The audit identifies native and host boundaries and evidence.",
+      "evidence": [
+        "runtime",
+        "main-ci"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "Director requested continuation from M7 on the established Pinky publication scope."
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2a070de3030987267b42a6bb58ac7ea0189d73a; Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 validated and 26 binding files byte-verified."
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e7faec9413c08dca1fedbc253dc5814d3e003ee5; fixed protocol, fixtures and resource bounds published before implementation."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60; reviewed Git tree and exact remote worktree match; git diff --check and gate-integrity screen passed."
+    },
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "Pinned Aether 0.37.0 built with Rust 1.88.0. 89 local Python tests passed. Real seed compile and VM runs reproduced docs/M7-NATIVE-RESULTS.jsonl in 4.992 s at 17860 KiB peak RSS; clean remote worktree reproduced the report. A scratch guest with forced admission was rejected at seed 11 partial-cue."
+    },
+    {
+      "id": "staging-ci",
+      "kind": "runtime",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48960797730"
+    },
+    {
+      "id": "main-ci",
+      "kind": "runtime",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48961231485"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "Hosting API verified main only and zero open PRs; project branch ruleset enforcement remains open."
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "subject": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+      "reference": "Prior validated v7.18.1 verification-backed authorization proposal remains staged for Keeper in this continuation. Patch SHA-256 6481750602137a4e524466e6eb9fa2bba144cd6f860b294f8304bab0cdcc2244."
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Preregistration was published before implementation.",
+    "The native VM produced the trace from separate input signals; the host and closed-form oracle verified it afterwards.",
+    "The immutable implementation passed both CI runs and reproduced the checked-in report.",
+    "Host sensing and publication remain outside the native guest."
+  ],
+  "remaining": [
+    "Project-wide adoption, installed mirror and enforceable branch ruleset verification.",
+    "Independent steward review and Keeper propagation of the continuation proposal."
+  ],
+  "publication": {
+    "initial_sha": "b2a070de3030987267b42a6bb58ac7ea0189d73a",
+    "remote_sha": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+    "commit_sha": "74c726aedc4dcef432daaa81df84e9ca8699cf60",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M7-NATIVE-EMBODIMENT.md",
+      "docs/M7-NATIVE-RESULTS.jsonl",
+      "probes/aether/corridor.ae",
+      "reference/native_embodiment.py",
+      "reference/test_native_embodiment.py"
+    ],
+    "open_pull_requests": 0
+  }
+}
