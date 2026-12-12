@@ -1,0 +1,57 @@
+name: Independent Aether block training
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'experiments/coupled.py'
+      - 'experiments/independent/**'
+      - 'reference/neural_plasticity.py'
+      - 'reference/governed_mutation.py'
+      - 'reference/scaled_neural.py'
+      - 'reference/scaling_oracle.py'
+      - 'reference/neural_scaling_experiment.py'
+      - 'probes/aether/scaled_neural.ae'
+      - '.github/workflows/independent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8ce09e46d1bcfec0347fb5538ee69edb408bc80
+          path: upstream-aether
+          persist-credentials: false
+      - name: Build pinned Aether release
+        working-directory: upstream-aether
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a8ce09e46d1bcfec0347fb5538ee69edb408bc80
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 build --release --locked -p aether-cli
+      - name: Train mean blocks and verify restored checkpoints and structural decisions
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=reference:experiments
+          cli="$PWD/upstream-aether/target/release/aether"
+          dir="$RUNNER_TEMP/independent"
+          timeout 420 python3 -B -W error experiments/independent/train.py --cli "$cli" --workers 4 --max-blocks 16 --checkpoint-dir "$dir" | tee "$RUNNER_TEMP/training.jsonl"
+          timeout 120 python3 -B -W error experiments/independent/verify.py --cli "$cli" --workers 4 --max-blocks 16 --checkpoint-dir "$dir" | tee "$RUNNER_TEMP/restore.jsonl"
+          python3 -B -W error - "$RUNNER_TEMP" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          def records(name, key):
+              rows = (root / name).read_text().splitlines()
+              return {(r['blocks'],r['seed']):(r['checkpoint_sha256'],r[key]) for r in map(json.loads, rows)}
+          trained = records('training.jsonl','heldout_mse')
+          if len(trained)!=6 or trained!=records('restore.jsonl','restored_mse'):
+              raise SystemExit('checkpoint replay mismatch')
+          PY
+          timeout 240 python3 -B -W error experiments/independent/plasticity.py --cli "$cli" --workers 4 --blocks 16 --checkpoint "$dir/mean-16-307.bin"
