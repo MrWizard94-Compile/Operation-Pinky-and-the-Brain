@@ -50,8 +50,7 @@ python -B -W error reference/native_sensing.py --cli /path/to/aether > native-se
 cmp docs/M7-NATIVE-SENSING-RESULTS.jsonl native-sensing.jsonl
 ```
 
-Pending release evidence is tracked independently of local results. The
-[local results](M7-NATIVE-SENSING-RESULTS.jsonl) matched all 432 input frames
+The [local results](M7-NATIVE-SENSING-RESULTS.jsonl) matched all 432 input frames
 and 396 ticks. The fixed sigmoid agreed with the floating-point reference
 on all 81 inputs, including 15 admissions. All three memory controls
 matched and all nine malformed requests were refused before any trace.
@@ -66,3 +65,13 @@ This transport uses key/value pairs because exact unique admission is
 independent of record IDs. The guest emits the three flags per frame
 and reuses the established corridor trace format. Detailed position
 and outcome traces in the reference are verified against guest output.
+
+## Technical acceptance
+
+[Preregistration](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/09ce9b0ca1655d0cf6710a39abc09db59c1c2518) preceded implementation. The exact
+[implementation](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c0721b8df21e32b9e11e87de9ce9a4f68379bbee) passed all five jobs on [staging](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48964723667) and
+[main](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48965119497). The native step reproduced the report and enforced the
+120 s and 256 MiB budgets. A separate scratch probe forced neural admission
+and the verifier caught the mismatch even though memory still refused the
+same input. The [workflow record](M7-NATIVE-SENSING-WORKFLOW-RECORD.json)
+contains the evidence and open project-wide governance items.

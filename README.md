@@ -18,6 +18,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **M7 native Aether follow-up passed** at [`74c726aedc4d`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60), [main run 48961231485](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48961231485). Aether ran and independently matched all 54 corridor traces over host-produced sensor observations. See the [native closeout](docs/M7-NATIVE-EMBODIMENT.md).
 
+**M7 native sensing passed** at [`c0721b8df21e`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c0721b8df21e32b9e11e87de9ce9a4f68379bbee), [main run 48965119497](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48965119497). Aether computed memory and neural admission from raw fixture inputs and matched 432 sensor frames and 396 corridor ticks. See [native sensing results](docs/M7-NATIVE-SENSING.md).
+
 ## Mission
 
 Build an executable, observable and composable laboratory for investigating computational intelligence. A graph may contain neural operators, persistent memory, symbolic reasoning, constraint solvers, field-based computation or composite subsystems. Compare homogeneous and heterogeneous architectures under matched tasks, resource budgets and correctness criteria. Preserve negative results and distinguish simulation, source execution, deployment and measured hardware evidence.
