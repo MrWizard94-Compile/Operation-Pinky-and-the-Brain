@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**[Independent million-neuron training](docs/S4-INDEPENDENT.md)** · [Offline inspector](docs/S4-INSPECTOR.html) · [Trained checkpoint](docs/s4-10310-4.bin.xz). Four updates changed 3,017,908 of 3,969,350 parameters. A cold restart reproduced the final checkpoint. This single-seed capacity result leaves broader learning and structural adaptation open.
+
 [Twelve-update convergence study](docs/BLOCK-CONVERGENCE.md) · [Offline inspector](docs/BLOCK-CONVERGENCE.html) · [16 final checkpoints](docs/convergence-final.zip). Better initialization decreased error across six paired trials. In a one-seed follow-up, 100,007 neurons reached 0.007594 held-out MSE while 97 reached 0.006687.
 
 **Neural scaling in progress.** [Independent block training](docs/INDEPENDENT-BLOCKS.md) reached 49,280 trainable slots over eight epochs on three seeds. A separate 100,007-neuron trial updated 276,133 of 396,935 slots over four epochs and scored worse than its small control. [Download nine verified checkpoints](docs/independent-checkpoints.zip).
