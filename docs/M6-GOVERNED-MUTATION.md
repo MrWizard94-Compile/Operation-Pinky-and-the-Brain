@@ -31,9 +31,9 @@ python -B -W error mutation_experiment.py
 
 | Claim class | Status under this contract |
 |---|---|
-| Governor validates candidates before evaluation and enforces authority stages | **Technical target** |
-| Held-out exact required before publish; select-only promotion blocked | **Technical target** |
-| Catalog negatives (THCE, over-budget, omit-field, raise_threshold held-out fail) preserved | **Technical target** |
+| Governor validates candidates before evaluation and enforces authority stages | **Technical pass** |
+| Held-out exact required before publish; select-only promotion blocked | **Technical pass** |
+| Catalog negatives (THCE, over-budget, omit-field, raise_threshold held-out fail) preserved | **Technical pass** |
 | Open-ended self-modifying search / AGI | **Not claimed** |
 | THCE privileged or admitted by mutation | **Rejected** |
 | Production auto-deploy of mutated graphs | **Not claimed** |
@@ -54,7 +54,7 @@ Reference suite: 76/76 unittest cases including new M6 tests. Mutation experimen
 
 ## Technical acceptance and research disposition
 
-Pending serial `staging` CI and fast-forward promotion to `main`. No AGI, open-ended self-modification, THCE privilege, or scientific superiority claimed.
+The original candidate `1c3ac0dadadb` passed staging CI before the review below. The corrected [`8e963ce03207`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/8e963ce03207dc0e9b1414e1b1c563587ba64931) passed all five jobs on [staging](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48951152745) and [main](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48951565285) at the same SHA. The five jobs cover the Python reference, native Aether, isolated THCE falsification, CGP and SEF. The scope of that acceptance is C1–C6 and the two project follow-up controls. No AGI, open-ended self-modification, THCE privilege, or scientific superiority claimed.
 
 ## Independent candidate review
 
@@ -76,3 +76,8 @@ and **8/11** on held-out cases. The governor refused publication. The
 refusals remained in the [per-candidate results](M6-EMPIRICAL-RESULTS.json).
 New regressions exercise typed validation, the scorecard injection refusal,
 snapshot isolation and scoring order.
+
+The [workflow record](M6-WORKFLOW-RECORD.json) identifies the tested candidate
+and separates its technical acceptance from broader project adoption,
+installed mirror verification and independent steward review. M7 remains the
+next charter milestone.

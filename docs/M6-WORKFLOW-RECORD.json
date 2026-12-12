@@ -3,69 +3,103 @@
   "publication_mode": "git",
   "invocation": "pinky-M6-2026-12-11",
   "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
-  "scope": "M6 governed mutation with held-out evaluation; C1-C6. No THCE privilege, no GPU, purchases, paid inference, deployment, AGI or sister-repo mutation.",
-  "candidate": "pending-staging",
+  "scope": "Resume M6 governed mutation and verify C1\u2013C6, including the M5 information-matched conjunction and memory controls. CPU-only finite experiments in Pinky. No deployment, purchases, paid inference, privileged THCE or upstream mutation.",
+  "candidate": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
   "claim": "partial",
   "stages": [
     {
       "stage": 1,
       "status": "done",
-      "reason": "Authorized finite M6 contract from CHARTER governed mutation + held-out evaluation.",
-      "evidence": ["authorization", "preregister"]
+      "reason": "Resumed the finite M6 scope and unresolved M5 controls from the project handoff.",
+      "evidence": [
+        "authorization",
+        "contract"
+      ]
     },
     {
       "stage": 2,
       "status": "done",
-      "reason": "Fresh origin/main at M5 docs tip c800c3b inspected; M5 runtime tip f494f33 retained.",
-      "evidence": ["baseline", "law"]
+      "reason": "Verified remote branches, original candidate and frozen canonical Constitution.",
+      "evidence": [
+        "baseline",
+        "law"
+      ]
     },
     {
       "stage": 3,
       "status": "done",
-      "reason": "Host governor + closed edit catalog; THCE excluded; select/held-out disjoint by design.",
-      "evidence": ["design", "review"]
+      "reason": "Reviewed the authority boundary and selected fixed host evaluators with validated topology snapshots.",
+      "evidence": [
+        "contract",
+        "source"
+      ]
     },
     {
       "stage": 4,
       "status": "done",
-      "reason": "C1-C6 fixtures, authority stages and budgets preregistered in M6 doc.",
-      "evidence": ["preregister", "design"]
+      "reason": "Kept the original fixtures and budgets; added targeted follow-up controls.",
+      "evidence": [
+        "contract"
+      ]
     },
     {
       "stage": 5,
       "status": "done",
-      "reason": "Complete governor, experiment, tests, CI step and empirical artifact.",
-      "evidence": ["source"]
+      "reason": "Added the M5 matched control and memory fixes and closed the M6 validation and score loopholes.",
+      "evidence": [
+        "source"
+      ]
     },
     {
       "stage": 6,
-      "status": "open",
-      "reason": "Awaiting serial staging CI then tip confirmation on main after FF promote.",
-      "evidence": ["reference"]
+      "status": "done",
+      "reason": "Exact candidate passed the local suite and all five jobs on staging and main.",
+      "evidence": [
+        "reference",
+        "staging-ci",
+        "main-ci"
+      ]
     },
     {
       "stage": 7,
       "status": "done",
-      "reason": "Technical governance gate only; no scientific superiority or THCE promotion claim.",
-      "evidence": ["review", "reference"]
+      "reason": "Checked experiment results against original criteria and preserved the matched tie and held-out failures.",
+      "evidence": [
+        "contract",
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "stage": 8,
       "status": "open",
-      "reason": "Independent steward review and full Constitution adoption remain open.",
-      "evidence": ["law", "review"]
+      "reason": "Technical evidence package verified; independent steward review and project-wide adoption are open.",
+      "evidence": [
+        "source",
+        "reference",
+        "main-ci",
+        "law"
+      ]
     },
     {
       "stage": 9,
-      "status": "open",
-      "reason": "Serial staging push pending; promote only after green CI; no feature-branch PR.",
-      "evidence": ["authorization", "publication"]
+      "status": "done",
+      "reason": "Verified the exact implementation candidate on main after fast-forward promotion.",
+      "evidence": [
+        "authorization",
+        "publication",
+        "branch-policy"
+      ]
     },
     {
       "stage": 10,
       "status": "open",
-      "reason": "Installed mirror, enforceable branch-budget ruleset certification and Keeper integration remain open.",
-      "evidence": ["law"]
+      "reason": "Prepared evolution proposal for Keeper. Project-wide ruleset and mirror certification remain open.",
+      "evidence": [
+        "evolution-patch",
+        "branch-policy",
+        "law"
+      ]
     }
   ],
   "acceptance": [
@@ -73,61 +107,340 @@
       "id": "C1",
       "criterion": "Declarative edits validated before evaluation; refuse unknown/THCE/over-budget",
       "status": "pass",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference", "source"]
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "id": "C2",
-      "criterion": "Authority stages propose→validate→score_select→score_held_out→publish enforced",
+      "criterion": "Authority stages propose\u2192validate\u2192score_select\u2192score_held_out\u2192publish enforced",
       "status": "pass",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference"]
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "id": "C3",
       "criterion": "Disjoint select (16) vs held-out (11 with marginal-neural) fixtures",
       "status": "pass",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference"]
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "id": "C4",
       "criterion": "Catalog outcomes: parent publish; raise_threshold held-out fail; omit_field select fail; THCE/over-budget refuse",
       "status": "pass",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference"]
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "id": "C5",
       "criterion": "Ungoverned select-only prefers raise_threshold; governed publishes only parent",
       "status": "pass",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference"]
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     },
     {
       "id": "C6",
       "criterion": "All M1-M5 workflow jobs retained; mutation CI step added; no sister mutation",
-      "status": "open",
-      "required_evidence": ["runtime"],
-      "evidence": ["reference"]
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "M5-control",
+      "criterion": "Information-matched direct conjunction and Horn/CNF report per-fixture accuracy; duplicate and invalid key controls pass.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "M6-authority",
+      "criterion": "Static typed and budget rejection, host-bound scores, validated topology snapshot, and selection before held-out scoring.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
     }
   ],
-  "evidence": {
-    "preregister": ["docs/M6-GOVERNED-MUTATION.md"],
-    "source": [
-      "reference/governed_mutation.py",
-      "reference/mutation_experiment.py",
-      "reference/test_governed_mutation.py",
-      ".github/workflows/capability-probes.yml"
-    ],
-    "reference": ["docs/M6-EMPIRICAL-RESULTS.json"],
-    "publication": [],
-    "law": ["AGENTS.md", "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6"]
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Finite M5/M6 acceptance criteria and follow-up controls passed.",
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned runtime prerequisites exercised through all inherited GitHub jobs.",
+      "evidence": [
+        "main-ci",
+        "law"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Reference ran with warnings promoted to errors; GitHub Actions jobs passed.",
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Targeted admission, stage, type, fixture and negative controls passed.",
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Contract, README, evidence and runtime agree on the bounded claims.",
+      "evidence": [
+        "contract",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Candidate data is shape-, type- and budget-checked. Trusted host owns evaluation and publication transitions.",
+      "evidence": [
+        "source",
+        "reference"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Bounded CPU acceptance ran under declared time budgets.",
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Reference standard-library Python and unchanged pinned CI toolchains exercised.",
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Locally verified tree matched published implementation tree.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Bounded CPU fixture evaluation and no paid inference or purchase.",
+      "evidence": [
+        "contract",
+        "reference"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Fixtures and votes reproducible; wall-time variance recorded in JSON.",
+      "evidence": [
+        "reference"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "na",
+      "reason": "No new third-party code, assets, dependencies or invention claims.",
+      "evidence": []
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Original staging work preserved as an ancestor and reviewed before promotion.",
+      "evidence": [
+        "baseline",
+        "source"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Changed-file inventory, commands, limitations and evidence recorded.",
+      "evidence": [
+        "source",
+        "publication",
+        "contract"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Review self-audit below ties the observations to the candidate.",
+      "evidence": [
+        "reference",
+        "main-ci"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "Director instruction to gather project context and resume; standing GitHub publication authority."
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c800c3b3c42f82d71f26c0430590eba1fd82075b; initially staged 1c3ac0dadadb530ad900861f3b166bd163bb2a86, run 48824570673."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "validate-source.py and check-frozen-load.py --sha 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 passed, verifying 26 binding files."
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "docs/M6-GOVERNED-MUTATION.md and docs/M5-HETEROGENEOUS-COMPOSITION.md; original fixtures, budgets and tie-break retained."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/8e963ce03207dc0e9b1414e1b1c563587ba64931; remote candidate tree 109cb5e9903031767e6fc94998062337ff0e80c9 matched the locally verified tree. git diff --check and check-gate-integrity.py --base c800c3b3c42f82d71f26c0430590eba1fd82075b passed."
+    },
+    {
+      "id": "reference",
+      "kind": "runtime",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "python -B -W error -m unittest discover -s reference -q: 80 tests, exit 0, 10.329 s overall, peak child RSS 21868 KiB. M5/M6 fixture results: docs/M5-EMPIRICAL-RESULTS.json and docs/M6-EMPIRICAL-RESULTS.json."
+    },
+    {
+      "id": "staging-ci",
+      "kind": "runtime",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48951152745"
+    },
+    {
+      "id": "main-ci",
+      "kind": "runtime",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48951565285"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/8e963ce03207dc0e9b1414e1b1c563587ba64931"
+    },
+    {
+      "id": "branch-policy",
+      "kind": "review",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "Hosting API returned zero open pull requests, main only, no repository ruleset and automatic branch deletion disabled."
+    },
+    {
+      "id": "evolution-patch",
+      "kind": "source",
+      "subject": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+      "reference": "WPAI-Constitution-7.18.1-proposal.patch SHA-256 6481750602137a4e524466e6eb9fa2bba144cd6f860b294f8304bab0cdcc2244. Validated source, 224 tests with one existing skip, and git apply --check on the frozen base; prepared for Keeper."
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution-patch"
+    ]
   },
-  "limitations": [
-    "Mutation governance is a host authority layer; native Aether remains the inherited M5 published-parent guest.",
-    "Finite closed catalog, not open-ended architecture search.",
-    "No scientific superiority, AGI or THCE promotion claimed.",
-    "Governance adoption, steward review and Keeper amendment remain open as for M1-M5."
-  ]
+  "self_audit": [
+    "The byte-exact v7.18.0 law and baseline/prior candidate were verified.",
+    "The M5 follow-up reproduced both admission defects before correcting them and retained the matched conjunction tie.",
+    "The M6 review exercised the original scorecard loophole before fixing it and verified the same catalog after the change.",
+    "Reference and remote runtime verification target the exact implementation tree; project-wide adoption and mirror installation are separately scoped."
+  ],
+  "remaining": [
+    "Keeper review and propagation of the staged Constitution patch.",
+    "Configure and verify enforceable branch-budget rules, project-wide adoption and installed mirror certification.",
+    "M7 bounded simulated embodiment remains the next charter milestone."
+  ],
+  "publication": {
+    "initial_sha": "c800c3b3c42f82d71f26c0430590eba1fd82075b",
+    "remote_sha": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+    "commit_sha": "8e963ce03207dc0e9b1414e1b1c563587ba64931",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/8e963ce03207dc0e9b1414e1b1c563587ba64931",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M5-EMPIRICAL-RESULTS.json",
+      "docs/M5-HETEROGENEOUS-COMPOSITION.md",
+      "docs/M6-EMPIRICAL-RESULTS.json",
+      "docs/M6-GOVERNED-MUTATION.md",
+      "docs/M6-WORKFLOW-RECORD.json",
+      "reference/composition_experiment.py",
+      "reference/governed_mutation.py",
+      "reference/heterogeneous_graph.py",
+      "reference/memory_ledger.py",
+      "reference/mutation_experiment.py",
+      "reference/native_composition.py",
+      "reference/test_governed_mutation.py",
+      "reference/test_heterogeneous_graph.py"
+    ],
+    "open_pull_requests": 0
+  }
 }

@@ -12,7 +12,7 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 
 **All six bounded M5 technical gates passed** at [accepted tip `f494f334728a`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/f494f334728a1a13d351b7167ac6dc43c8ce54a0), [run 48821630134](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48821630134). Typed composition of admitted neural, memory, Horn/CNF and conventional field operators matches the 24-case eligibility table; each homogeneous baseline errs at least once on that table; native Aether covers memory ranking plus Horn/CNF; THCE kinds remain refused with no privileged status. The information-matched direct conjunction also scored 24/24. The table demonstrates composition and leaves the need for Horn/CNF orchestration unproven. See [M5 closeout](docs/M5-HETEROGENEOUS-COMPOSITION.md).
 
-**M6 governed mutation** is on the serial `staging` slot pending clean CI and fast-forward promotion to `main`. Technical acceptance is not claimed until promotion with run evidence. See [M6 contract](docs/M6-GOVERNED-MUTATION.md).
+**All six bounded M6 technical gates passed** at [`8e963ce03207`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/8e963ce03207dc0e9b1414e1b1c563587ba64931), [main run 48951565285](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48951565285). The host governor evaluated the exact validated graph. The parent passed 16/16 selection and 11/11 held-out cases. The select-only rule preferred the raised neural threshold, which missed three held-out cases and was refused publication. See [M6 closeout](docs/M6-GOVERNED-MUTATION.md).
 
 ## Mission
 
