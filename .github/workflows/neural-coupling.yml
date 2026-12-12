@@ -1,0 +1,39 @@
+name: Coupled Aether graph parity
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'experiments/coupled.py'
+      - 'reference/scaled_neural.py'
+      - 'reference/scaling_oracle.py'
+      - 'reference/neural_scaling_experiment.py'
+      - 'probes/aether/scaled_neural.ae'
+      - '.github/workflows/neural-coupling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coupled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8ce09e46d1bcfec0347fb5538ee69edb408bc80
+          path: upstream-aether
+          persist-credentials: false
+      - name: Build pinned Aether release
+        working-directory: upstream-aether
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a8ce09e46d1bcfec0347fb5538ee69edb408bc80
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 build --release --locked -p aether-cli
+      - name: Compare native partitions to one unsplit graph
+        run: |
+          set -euo pipefail
+          PYTHONPATH=reference timeout 300 python3 -B -W error experiments/coupled.py --cli "$PWD/upstream-aether/target/release/aether" --workers 4 --max-neurons 10000
