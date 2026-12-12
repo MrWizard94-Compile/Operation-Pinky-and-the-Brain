@@ -55,3 +55,13 @@ jobs:
               raise SystemExit('checkpoint replay mismatch')
           PY
           timeout 240 python3 -B -W error experiments/independent/plasticity.py --cli "$cli" --workers 4 --blocks 16 --checkpoint "$dir/mean-16-307.bin"
+      - name: Compare initialization and reproduce training across a cold restart
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=reference:experiments
+          cli="$PWD/upstream-aether/target/release/aether"
+          dir="$RUNNER_TEMP/convergence"
+          results="$RUNNER_TEMP/convergence.jsonl"
+          timeout 240 python3 -B -W error experiments/independent/convergence.py --cli "$cli" --directory "$dir" --workers 4 | tee "$results"
+          test "$(wc -l < "$results")" = 12
+          timeout 240 python3 -B -W error experiments/independent/recover.py --cli "$cli" --directory "$dir" --records "$results" --workers 2 --replay
