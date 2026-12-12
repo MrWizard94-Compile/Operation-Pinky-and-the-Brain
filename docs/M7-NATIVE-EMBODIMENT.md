@@ -42,3 +42,26 @@ The host owns admission signal production and M6 publication. This follow-up
 covers native finite simulated control; it does not move the host sensor
 operators to Aether, add device access, or establish architectural superiority.
 Stop after N1–N4. Rollback is a Git revert in this repository.
+
+## Reproduction and local observations
+
+Build `aether-cli` with Rust 1.88.0 from the pinned Aether checkout using
+`cargo +1.88.0 build --locked -p aether-cli`. From the Pinky repository root:
+
+```sh
+python -B -W error -m unittest discover -s reference -p test_native_embodiment.py -v
+python -B -W error reference/native_embodiment.py --cli /path/to/aether > native-m7.jsonl
+cmp docs/M7-NATIVE-RESULTS.jsonl native-m7.jsonl
+```
+
+Aether matched every tick and terminal result of **54/54 episodes**. Each
+controller mode reached six goals. Feedback made zero blocked requests,
+repeated advance made 132, and neither crossed without current authorization.
+The nine-row truth table observed only the all-true rows crossing. All nine
+invalid requests returned their expected refusal status with no partial trace.
+The [result log](M7-NATIVE-RESULTS.jsonl) contains hashes of the requests, guest
+stdout and individual trajectories. Real AETH artifacts were executed twice
+for each positive batch. A second local experiment reproduced the log byte
+for byte in 4.992 s with 17,860 KiB peak child RSS. The full Python suite passed
+89 tests. The first compile identified the reserved identifier `field`;
+the guest uses `field_admission` after that correction.

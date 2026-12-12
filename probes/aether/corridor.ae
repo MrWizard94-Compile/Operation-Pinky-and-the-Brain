@@ -1,0 +1,123 @@
+world corridor
+
+weave validate_corridors [borrow data: Bytes] -> Whole:
+  bind size <- extent borrow data
+  bind extra <- remainder size 27
+  bind mutable status <- 0
+  bind mutable offset <- 0
+  bind mutable cursor <- 0
+  bind mutable stop <- 0
+  bind mutable gate <- 0
+  bind mutable goal <- 0
+  bind mutable mode <- 0
+  bind mutable flag <- 0
+  choose less size 27:
+    revise status <- 60
+  choose less 243 size:
+    revise status <- 60
+  choose less 0 extra:
+    revise status <- 60
+  choose same status 0:
+    while less offset size:
+      revise gate <- octet borrow data offset
+      revise cursor <- sum offset 1
+      revise goal <- octet borrow data cursor
+      revise cursor <- sum cursor 1
+      revise mode <- octet borrow data cursor
+      choose less gate 1:
+        revise status <- 61
+      choose less gate goal:
+        choose less 8 goal:
+          revise status <- 61
+      otherwise:
+        revise status <- 61
+      choose less 1 mode:
+        revise status <- 61
+      revise cursor <- sum offset 3
+      revise stop <- sum offset 27
+      while less cursor stop:
+        revise flag <- octet borrow data cursor
+        choose less 1 flag:
+          revise status <- 62
+        revise cursor <- sum cursor 1
+      revise offset <- stop
+  yield status
+
+weave sense_gate [borrow data: Bytes, start: Whole, tick: Whole] -> Whole:
+  bind displacement <- product tick 3
+  bind first <- sum start displacement
+  bind second <- sum first 1
+  bind third <- sum first 2
+  bind memory <- octet borrow data first
+  bind neural <- octet borrow data second
+  bind field_admission <- octet borrow data third
+  bind memory_neural <- product memory neural
+  yield product memory_neural field_admission
+
+weave emit_tick [tick: Whole, cell: Whole, request: Whole, admission: Whole, next_cell: Whole, outcome: Whole] -> Whole:
+  speak render tick
+  speak " "
+  speak render cell
+  speak " "
+  speak render request
+  speak " "
+  speak render admission
+  speak " "
+  speak render next_cell
+  speak " "
+  speak render outcome
+  speak "\n"
+  yield 0
+
+weave run_corridor [borrow data: Bytes, offset: Whole] -> Whole:
+  bind goal_index <- sum offset 1
+  bind mode_index <- sum offset 2
+  bind start <- sum offset 3
+  bind gate <- octet borrow data offset
+  bind goal <- octet borrow data goal_index
+  bind mode <- octet borrow data mode_index
+  bind mutable cell <- 0
+  bind mutable tick <- 0
+  bind mutable admission <- -1
+  bind mutable request <- 1
+  bind mutable outcome <- 1
+  bind mutable next_cell <- 0
+  bind mutable emitted <- 0
+  bind mutable reached <- 0
+  speak "episode\n"
+  while less tick 8:
+    revise admission <- -1
+    revise request <- 1
+    revise outcome <- 1
+    revise next_cell <- sum cell 1
+    choose same cell gate:
+      revise admission <- call sense_gate borrow data start tick
+      choose same admission 0:
+        revise next_cell <- cell
+        choose same mode 0:
+          revise request <- 0
+          revise outcome <- 0
+        otherwise:
+          revise outcome <- 2
+    revise emitted <- call emit_tick tick cell request admission next_cell outcome
+    revise cell <- next_cell
+    revise tick <- sum tick 1
+    choose same cell goal:
+      revise reached <- 1
+      revise tick <- 8
+  speak "done "
+  speak render reached
+  speak "\n"
+  yield emitted
+
+weave run_corridors [borrow data: Bytes] -> Whole:
+  bind status <- call validate_corridors borrow data
+  bind size <- extent borrow data
+  bind mutable offset <- 0
+  bind mutable emitted <- 0
+  choose same status 0:
+    speak "corridor-v1\n"
+    while less offset size:
+      revise emitted <- call run_corridor borrow data offset
+      revise offset <- sum offset 27
+  yield sum status emitted

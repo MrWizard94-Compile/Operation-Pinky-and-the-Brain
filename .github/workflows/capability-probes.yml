@@ -169,6 +169,16 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 python3 -B -W error reference/native_composition.py --cli "$cli"
+      - name: M7 native Aether embodiment parity and refusal controls
+        run: |
+          set -euo pipefail
+          cli="$PWD/upstream-aether/target/debug/aether"
+          report="$(mktemp)"
+          peak="$(mktemp)"
+          trap 'rm -f "$report" "$peak"' EXIT
+          /usr/bin/time -f '%M' -o "$peak" timeout 120 python3 -B -W error reference/native_embodiment.py --cli "$cli" | tee "$report"
+          test "$(cat "$peak")" -le 262144
+          cmp docs/M7-NATIVE-RESULTS.jsonl "$report"
       - name: Data-driven native scalar DAG parity (bounded CPU)
         run: |
           set -euo pipefail
