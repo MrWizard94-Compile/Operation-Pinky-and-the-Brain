@@ -1,0 +1,323 @@
+world scaled_neural
+
+host weave read_bytes [borrow path: Text] -> Bytes
+host weave write_bytes [borrow path: Text, borrow body: Bytes] -> Whole
+
+weave read_signed [borrow cells: Bytes, pos: Whole] -> Whole:
+  bind mutable answer <- unpack32 borrow cells pos
+  choose less 2147483647 answer:
+    revise answer <- difference answer 4294967296
+  yield answer
+
+weave unsigned_cell [value: Whole] -> Whole:
+  bind mutable word <- value
+  choose less word 0:
+    revise word <- sum word 4294967296
+  choose less value -2147483648:
+    revise word <- -1
+  choose less 2147483647 value:
+    revise word <- -1
+  yield word
+
+weave scaled [left: Whole, right: Whole] -> Whole:
+  bind raw <- product left right
+  yield quotient raw 4096
+
+weave zeros [size: Whole] -> Bytes:
+  bind mutable data <- bytes ""
+  bind mutable i <- 0
+  bind zero <- pack32 0
+  while less i size:
+    revise data <- fuse borrow data borrow zero
+    revise i <- sum i 1
+  yield move data
+
+weave forward_values [borrow cfg: Bytes, borrow net: Bytes, borrow weights: Bytes, borrow x: Bytes] -> Bytes:
+  bind in_size <- unpack32 borrow cfg 0
+  bind neurons <- unpack32 borrow cfg 4
+  bind edge_base <- product neurons 16
+  bind zero <- call zeros neurons
+  bind mutable values <- fuse borrow x move zero
+  bind mutable i <- 0
+  bind mutable row <- 0
+  bind mutable pos <- 0
+  bind mutable start <- 0
+  bind mutable stop <- 0
+  bind mutable parameter <- 0
+  bind mutable activation <- 0
+  bind mutable total <- 0
+  bind mutable input_pos <- 0
+  bind mutable input_value <- 0
+  bind mutable weight_value <- 0
+  bind mutable contribution <- 0
+  bind mutable word <- 0
+  while less i neurons:
+    revise row <- product i 16
+    revise start <- unpack32 borrow net row
+    revise pos <- sum row 4
+    revise stop <- unpack32 borrow net pos
+    revise pos <- sum row 8
+    revise parameter <- unpack32 borrow net pos
+    revise total <- call read_signed borrow weights parameter
+    revise pos <- sum row 12
+    revise activation <- unpack32 borrow net pos
+    while less start stop:
+      revise pos <- sum edge_base start
+      revise input_pos <- unpack32 borrow net pos
+      revise pos <- sum pos 4
+      revise parameter <- unpack32 borrow net pos
+      revise input_value <- call read_signed borrow values input_pos
+      revise weight_value <- call read_signed borrow weights parameter
+      revise contribution <- call scaled input_value weight_value
+      revise total <- sum total contribution
+      revise start <- sum start 8
+    choose same activation 1:
+      choose less total 0:
+        revise total <- 0
+    revise pos <- product i 4
+    revise pos <- sum pos in_size
+    revise word <- call unsigned_cell total
+    revise values <- poke32 borrow values pos word
+    revise i <- sum i 1
+  yield move values
+
+weave seed_adjoint [borrow cfg: Bytes, borrow net: Bytes, borrow values: Bytes, borrow target: Bytes] -> Bytes:
+  bind in_size <- unpack32 borrow cfg 0
+  bind neurons <- unpack32 borrow cfg 4
+  bind edge_size <- unpack32 borrow cfg 8
+  bind out_size <- unpack32 borrow cfg 16
+  bind loss <- unpack32 borrow cfg 24
+  bind row_size <- product neurons 16
+  bind output_base <- sum row_size edge_size
+  bind inputs <- quotient in_size 4
+  bind count <- sum inputs neurons
+  bind mutable adj <- call zeros count
+  bind mutable i <- 0
+  bind mutable pos <- 0
+  bind mutable output_pos <- 0
+  bind mutable y <- 0
+  bind mutable expected <- 0
+  bind mutable residual <- 0
+  bind mutable word <- 0
+  while less i out_size:
+    revise pos <- sum output_base i
+    revise output_pos <- unpack32 borrow net pos
+    revise y <- call read_signed borrow values output_pos
+    revise expected <- call read_signed borrow target i
+    revise residual <- difference y expected
+    choose same loss 1:
+      choose less residual -4096:
+        revise residual <- -4096
+      choose less 4096 residual:
+        revise residual <- 4096
+    revise word <- call unsigned_cell residual
+    revise adj <- poke32 borrow adj output_pos word
+    revise i <- sum i 4
+  yield move adj
+
+weave backward_values [borrow cfg: Bytes, borrow net: Bytes, borrow weights: Bytes, borrow values: Bytes, borrow adj: Bytes, borrow grad: Bytes] -> Bytes:
+  bind neurons <- unpack32 borrow cfg 4
+  bind in_size <- unpack32 borrow cfg 0
+  bind edge_base <- product neurons 16
+  bind adj_size <- extent borrow adj
+  bind mutable derivatives <- slice borrow adj 0 adj_size
+  bind grad_size <- extent borrow grad
+  bind mutable gradients <- slice borrow grad 0 grad_size
+  bind mutable i <- difference neurons 1
+  bind mutable row <- 0
+  bind mutable pos <- 0
+  bind mutable start <- 0
+  bind mutable stop <- 0
+  bind mutable parameter <- 0
+  bind mutable delta <- 0
+  bind mutable activation <- 0
+  bind mutable output_value <- 0
+  bind mutable output_pos <- 0
+  bind mutable input_pos <- 0
+  bind mutable input_value <- 0
+  bind mutable weight_value <- 0
+  bind mutable contribution <- 0
+  bind mutable prior <- 0
+  bind mutable word <- 0
+  while less -1 i:
+    revise row <- product i 16
+    revise output_pos <- product i 4
+    revise output_pos <- sum output_pos in_size
+    revise delta <- call read_signed borrow derivatives output_pos
+    revise pos <- sum row 12
+    revise activation <- unpack32 borrow net pos
+    choose same activation 1:
+      revise output_value <- call read_signed borrow values output_pos
+      choose same output_value 0:
+        revise delta <- 0
+    revise pos <- sum row 8
+    revise parameter <- unpack32 borrow net pos
+    revise prior <- call read_signed borrow gradients parameter
+    revise word <- sum prior delta
+    revise word <- call unsigned_cell word
+    revise gradients <- poke32 borrow gradients parameter word
+    revise start <- unpack32 borrow net row
+    revise pos <- sum row 4
+    revise stop <- unpack32 borrow net pos
+    while less start stop:
+      revise pos <- sum edge_base start
+      revise input_pos <- unpack32 borrow net pos
+      revise pos <- sum pos 4
+      revise parameter <- unpack32 borrow net pos
+      revise input_value <- call read_signed borrow values input_pos
+      revise contribution <- call scaled delta input_value
+      revise prior <- call read_signed borrow gradients parameter
+      revise word <- sum prior contribution
+      revise word <- call unsigned_cell word
+      revise gradients <- poke32 borrow gradients parameter word
+      choose less input_pos in_size:
+        revise word <- 0
+      otherwise:
+        revise weight_value <- call read_signed borrow weights parameter
+        revise contribution <- call scaled delta weight_value
+        revise prior <- call read_signed borrow derivatives input_pos
+        revise word <- sum prior contribution
+        revise word <- call unsigned_cell word
+        revise derivatives <- poke32 borrow derivatives input_pos word
+      revise start <- sum start 8
+    revise i <- difference i 1
+  yield move gradients
+
+weave batch_gradients [borrow cfg: Bytes, borrow net: Bytes, borrow samples: Bytes, borrow weights: Bytes] -> Bytes:
+  bind in_size <- unpack32 borrow cfg 0
+  bind parameters <- unpack32 borrow cfg 12
+  bind out_size <- unpack32 borrow cfg 16
+  bind sample_size <- sum in_size out_size
+  bind size <- extent borrow samples
+  bind mutable gradients <- call zeros parameters
+  bind mutable pos <- 0
+  bind mutable middle <- 0
+  bind mutable stop <- 0
+  bind mutable x <- bytes ""
+  bind mutable targets <- bytes ""
+  bind mutable values <- bytes ""
+  bind mutable adj <- bytes ""
+  while less pos size:
+    revise middle <- sum pos in_size
+    revise stop <- sum pos sample_size
+    revise x <- slice borrow samples pos middle
+    revise targets <- slice borrow samples middle stop
+    revise values <- call forward_values borrow cfg borrow net borrow weights borrow x
+    revise adj <- call seed_adjoint borrow cfg borrow net borrow values borrow targets
+    revise gradients <- call backward_values borrow cfg borrow net borrow weights borrow values borrow adj borrow gradients
+    revise pos <- stop
+  yield move gradients
+
+weave train_epoch [borrow cfg: Bytes, borrow net: Bytes, borrow samples: Bytes, borrow state: Bytes] -> Bytes:
+  bind parameters <- unpack32 borrow cfg 12
+  bind batch <- unpack32 borrow cfg 20
+  bind rate <- unpack32 borrow cfg 32
+  bind parameter_size <- product parameters 4
+  bind weights <- slice borrow state 0 parameter_size
+  bind gradients <- call batch_gradients borrow cfg borrow net borrow samples borrow weights
+  bind state_size <- extent borrow state
+  bind mutable updated <- slice borrow state 0 state_size
+  bind mutable i <- 0
+  bind mutable momentum_pos <- 0
+  bind mutable velocity <- 0
+  bind mutable gradient <- 0
+  bind mutable weight_value <- 0
+  bind mutable change <- 0
+  bind mutable word <- 0
+  while less i parameter_size:
+    revise momentum_pos <- sum i parameter_size
+    revise velocity <- call read_signed borrow updated momentum_pos
+    revise velocity <- quotient velocity 2
+    revise gradient <- call read_signed borrow gradients i
+    revise gradient <- quotient gradient batch
+    revise velocity <- sum velocity gradient
+    revise weight_value <- call read_signed borrow updated i
+    revise change <- call scaled rate velocity
+    revise weight_value <- difference weight_value change
+    revise word <- call unsigned_cell weight_value
+    revise updated <- poke32 borrow updated i word
+    revise word <- call unsigned_cell velocity
+    revise updated <- poke32 borrow updated momentum_pos word
+    revise i <- sum i 4
+  yield move updated
+
+weave train_module [borrow cfg: Bytes, borrow net: Bytes, borrow samples: Bytes, borrow state: Bytes] -> Bytes:
+  bind epochs <- unpack32 borrow cfg 28
+  bind state_size <- extent borrow state
+  bind mutable learned <- slice borrow state 0 state_size
+  bind mutable epoch <- 0
+  while less epoch epochs:
+    revise learned <- call train_epoch borrow cfg borrow net borrow samples borrow learned
+    revise epoch <- sum epoch 1
+  yield move learned
+
+weave predict_module [borrow cfg: Bytes, borrow net: Bytes, borrow samples: Bytes, borrow weights: Bytes] -> Bytes:
+  bind in_size <- unpack32 borrow cfg 0
+  bind neurons <- unpack32 borrow cfg 4
+  bind edge_size <- unpack32 borrow cfg 8
+  bind out_size <- unpack32 borrow cfg 16
+  bind row_size <- product neurons 16
+  bind output_base <- sum row_size edge_size
+  bind sample_size <- sum in_size out_size
+  bind size <- extent borrow samples
+  bind mutable predictions <- bytes ""
+  bind mutable encoded <- bytes ""
+  bind mutable x <- bytes ""
+  bind mutable values <- bytes ""
+  bind mutable i <- 0
+  bind mutable middle <- 0
+  bind mutable cursor <- 0
+  bind mutable pos <- 0
+  bind mutable output_pos <- 0
+  bind mutable value <- 0
+  while less i size:
+    revise middle <- sum i in_size
+    revise x <- slice borrow samples i middle
+    revise values <- call forward_values borrow cfg borrow net borrow weights borrow x
+    revise cursor <- 0
+    while less cursor out_size:
+      revise pos <- sum output_base cursor
+      revise output_pos <- unpack32 borrow net pos
+      revise value <- unpack32 borrow values output_pos
+      revise encoded <- pack32 value
+      revise predictions <- fuse borrow predictions borrow encoded
+      revise cursor <- sum cursor 4
+    revise i <- sum i sample_size
+  yield move predictions
+
+weave main [] -> Whole:
+  bind config_name <- "cfg.bin"
+  bind net_name <- "net.bin"
+  bind train_name <- "train.bin"
+  bind eval_name <- "eval.bin"
+  bind state_name <- "state.bin"
+  bind learned_name <- "learned.bin"
+  bind predictions_name <- "predictions.bin"
+  bind cfg <- call read_bytes borrow config_name
+  bind net <- call read_bytes borrow net_name
+  bind samples <- call read_bytes borrow train_name
+  bind evaluate <- call read_bytes borrow eval_name
+  bind state <- call read_bytes borrow state_name
+  bind parameters <- unpack32 borrow cfg 12
+  bind parameter_size <- product parameters 4
+  bind row_size <- product parameters 8
+  bind size <- extent borrow state
+  bind mutable learned <- bytes ""
+  bind mutable predictions <- bytes ""
+  bind mutable row <- bytes ""
+  bind mutable predicted <- bytes ""
+  bind mutable weights <- bytes ""
+  bind mutable offset <- 0
+  bind mutable stop <- 0
+  while less offset size:
+    revise stop <- sum offset row_size
+    revise row <- slice borrow state offset stop
+    revise row <- call train_module borrow cfg borrow net borrow samples borrow row
+    revise weights <- slice borrow row 0 parameter_size
+    revise predicted <- call predict_module borrow cfg borrow net borrow evaluate borrow weights
+    revise learned <- fuse borrow learned borrow row
+    revise predictions <- fuse borrow predictions borrow predicted
+    revise offset <- stop
+  bind written <- call write_bytes borrow learned_name borrow learned
+  bind seen <- call write_bytes borrow predictions_name borrow predictions
+  yield sum written seen

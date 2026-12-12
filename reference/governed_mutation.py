@@ -162,11 +162,14 @@ def validate_candidate(candidate, parent_nodes=None, parent_output=None):
 class MutationGovernor:
     """Authorize publication using evaluators selected by the trusted host."""
 
-    def __init__(self, evaluate_select, evaluate_held_out, parent_nodes=None, parent_output=None):
+    def __init__(self, evaluate_select, evaluate_held_out, parent_nodes=None, parent_output=None,
+                 *, validate=None, restore=HeterogeneousGraph):
         if parent_nodes is None or parent_output is None:
             parent_nodes, parent_output = parent_graph()
         self._parent_nodes = parent_nodes
         self._parent_output = parent_output
+        self._validate = validate or validate_candidate
+        self._restore = restore
         self._evaluate_select = evaluate_select
         self._evaluate_held_out = evaluate_held_out
         self._candidates = {}
@@ -186,7 +189,7 @@ class MutationGovernor:
 
     def validate(self, name):
         state = self._require(name, "propose")
-        result = validate_candidate(
+        result = self._validate(
             self._candidates[name], self._parent_nodes, self._parent_output,
         )
         if result.ok:
@@ -228,7 +231,7 @@ class MutationGovernor:
     def validated_graph(self, name):
         if name not in self._validated:
             raise ValueError("not validated")
-        return HeterogeneousGraph(*self._validated[name])
+        return self._restore(*self._validated[name])
 
     def _require(self, name, expected_stage):
         state = self._states.get(name)

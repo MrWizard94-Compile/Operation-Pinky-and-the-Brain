@@ -225,6 +225,11 @@ jobs:
           set -euo pipefail
           cli="$PWD/upstream-aether/target/debug/aether"
           /usr/bin/time -v timeout 600 python3 -B -W error reference/native_checkpoint.py --cli "$cli"
+      - name: Native neural scaling, checkpoint and M6 plasticity
+        run: |
+          set -euo pipefail
+          (cd upstream-aether && cargo +1.88.0 build --release --locked -p aether-cli)
+          timeout 420 python3 -B -W error reference/neural_scaling_experiment.py --cli "$PWD/upstream-aether/target/release/aether" --workers 4 --max-neurons 10000
   cgp-consumer:
     runs-on: ubuntu-latest
     timeout-minutes: 20
