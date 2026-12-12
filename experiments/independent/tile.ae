@@ -1,0 +1,177 @@
+world radial_tile
+
+host weave read_bytes [borrow path: Text] -> Bytes
+host weave write_bytes [borrow path: Text, borrow body: Bytes] -> Whole
+
+weave read_signed [borrow cells: Bytes, pos: Whole] -> Whole:
+  bind mutable answer <- unpack32 borrow cells pos
+  choose less 2147483647 answer:
+    revise answer <- difference answer 4294967296
+  yield answer
+
+weave unsigned_cell [value: Whole] -> Whole:
+  bind mutable word <- value
+  choose less word 0:
+    revise word <- sum word 4294967296
+  choose less value -2147483648:
+    revise word <- -1
+  choose less 2147483647 value:
+    revise word <- -1
+  yield word
+
+weave scaled [left: Whole, right: Whole] -> Whole:
+  bind raw <- product left right
+  yield quotient raw 4096
+
+weave activate [wx: Whole, wy: Whole, bias: Whole, x: Whole, y: Whole] -> Whole:
+  bind a <- call scaled wx x
+  bind b <- call scaled wy y
+  bind mutable value <- sum a b
+  revise value <- sum value bias
+  choose less value 0:
+    revise value <- 0
+  yield value
+
+weave update [borrow row: Bytes, pos: Whole, gradient: Whole, batch: Whole] -> Bytes:
+  bind momentum <- sum pos 1540
+  bind old <- call read_signed borrow row momentum
+  bind half <- quotient old 2
+  bind avg <- quotient gradient batch
+  bind speed <- sum half avg
+  bind w <- call read_signed borrow row pos
+  bind delta <- quotient speed 4
+  bind next_weight <- difference w delta
+  bind a <- call unsigned_cell next_weight
+  bind b <- call unsigned_cell speed
+  bind mutable changed <- poke32 borrow row pos a
+  revise changed <- poke32 borrow changed momentum b
+  yield move changed
+
+weave learn [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
+  bind size <- extent borrow samples
+  bind batch <- quotient size 12
+  bind mutable learned <- slice borrow row 0 3080
+  bind mutable i <- 0
+  bind mutable j <- 1152
+  bind mutable pos <- 0
+  bind mutable wx <- 0
+  bind mutable wy <- 0
+  bind mutable bias <- 0
+  bind mutable head <- 0
+  bind mutable x <- 0
+  bind mutable y <- 0
+  bind mutable err <- 0
+  bind mutable h <- 0
+  bind mutable d <- 0
+  bind mutable g <- 0
+  bind mutable gx <- 0
+  bind mutable gy <- 0
+  bind mutable gb <- 0
+  bind mutable go <- 0
+  bind mutable total <- 0
+  while less i 1152:
+    revise wx <- call read_signed borrow row i
+    revise pos <- sum i 4
+    revise wy <- call read_signed borrow row pos
+    revise pos <- sum i 8
+    revise bias <- call read_signed borrow row pos
+    revise head <- call read_signed borrow row j
+    revise gx <- 0
+    revise gy <- 0
+    revise gb <- 0
+    revise go <- 0
+    revise total <- 0
+    revise pos <- 0
+    while less pos size:
+      revise x <- call read_signed borrow samples pos
+      revise pos <- sum pos 4
+      revise y <- call read_signed borrow samples pos
+      revise pos <- sum pos 4
+      revise err <- call read_signed borrow samples pos
+      revise pos <- sum pos 4
+      revise total <- sum total err
+      revise h <- call activate wx wy bias x y
+      choose less 0 h:
+        revise g <- call scaled err h
+        revise go <- sum go g
+        revise d <- call scaled err head
+        revise gb <- sum gb d
+        revise g <- call scaled d x
+        revise gx <- sum gx g
+        revise g <- call scaled d y
+        revise gy <- sum gy g
+    revise learned <- call update borrow learned i gx batch
+    revise i <- sum i 4
+    revise learned <- call update borrow learned i gy batch
+    revise i <- sum i 4
+    revise learned <- call update borrow learned i gb batch
+    revise i <- sum i 4
+    revise learned <- call update borrow learned j go batch
+    revise j <- sum j 4
+  revise learned <- call update borrow learned 1536 total batch
+  yield move learned
+
+weave predict [borrow row: Bytes, borrow samples: Bytes] -> Bytes:
+  bind size <- extent borrow samples
+  bind mutable i <- 0
+  bind mutable j <- 0
+  bind mutable pos <- 0
+  bind mutable wx <- 0
+  bind mutable wy <- 0
+  bind mutable bias <- 0
+  bind mutable head <- 0
+  bind mutable x <- 0
+  bind mutable y <- 0
+  bind mutable h <- 0
+  bind mutable total <- 0
+  bind mutable word <- bytes ""
+  bind mutable result <- bytes ""
+  while less pos size:
+    revise x <- call read_signed borrow samples pos
+    revise pos <- sum pos 4
+    revise y <- call read_signed borrow samples pos
+    revise pos <- sum pos 4
+    revise total <- call read_signed borrow row 1536
+    revise i <- 0
+    revise j <- 1152
+    while less i 1152:
+      revise wx <- call read_signed borrow row i
+      revise i <- sum i 4
+      revise wy <- call read_signed borrow row i
+      revise i <- sum i 4
+      revise bias <- call read_signed borrow row i
+      revise i <- sum i 4
+      revise head <- call read_signed borrow row j
+      revise j <- sum j 4
+      revise h <- call activate wx wy bias x y
+      revise h <- call scaled head h
+      revise total <- sum total h
+    revise total <- call unsigned_cell total
+    revise word <- pack32 total
+    revise result <- fuse borrow result borrow word
+  yield move result
+
+weave main [] -> Whole:
+  bind name <- "input.bin"
+  bind destination <- "output.bin"
+  bind data <- call read_bytes borrow name
+  bind size <- extent borrow data
+  bind boundary <- unpack32 borrow data 0
+  bind start <- unpack32 borrow data 4
+  bind train <- slice borrow data 8 boundary
+  bind eval <- slice borrow data boundary start
+  bind mutable pos <- start
+  bind mutable stop <- 0
+  bind mutable row <- bytes ""
+  bind mutable scores <- bytes ""
+  bind mutable result <- bytes ""
+  while less pos size:
+    revise stop <- sum pos 3080
+    revise row <- slice borrow data pos stop
+    choose less 8 boundary:
+      revise row <- call learn borrow row borrow train
+    revise scores <- call predict borrow row borrow eval
+    revise result <- fuse borrow result borrow row
+    revise result <- fuse borrow result borrow scores
+    revise pos <- stop
+  yield call write_bytes borrow destination borrow result

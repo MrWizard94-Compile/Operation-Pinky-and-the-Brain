@@ -65,3 +65,7 @@ jobs:
           timeout 240 python3 -B -W error experiments/independent/convergence.py --cli "$cli" --directory "$dir" --workers 4 | tee "$results"
           test "$(wc -l < "$results")" = 12
           timeout 240 python3 -B -W error experiments/independent/recover.py --cli "$cli" --directory "$dir" --records "$results" --workers 2 --replay
+      - name: Cross-check packed tiles against generic Aether and resume training
+        run: |
+          export PYTHONPATH=reference:experiments
+          timeout 180 python3 -B -W error experiments/independent/check_tiles.py --cli "$PWD/upstream-aether/target/release/aether"
