@@ -1,0 +1,40 @@
+# M7 native memory and neural sensing
+
+## Preregistered contract
+
+Project baseline `88c11bd421450d6dc921593427a7c4392a1cf77a`, Aether
+`a8ce09e46d1bcfec0347fb5538ee69edb408bc80` (0.37.0), Constitution v7.18.0
+`0b9c52ee9026bee33aa4a01c5e61c6c2723455d6`.
+
+Can one grant-free Aether guest derive memory and neural admission from raw
+inputs and feed its existing corridor loop? The host provides a conventional
+field verdict, per-tick cues, an episode's memory rows and geometry/mode.
+It also owns M6 publication. Native perception projects the eight input frames
+before the existing native tick loop consumes them.
+
+- **S1. Native sensor boundary.** Accept 1–9 fixed-width episodes. Each holds
+  at most two binary 32-byte memory keys and signed 32-bit values, and eight
+  frames with a 32-byte ternary cue and a field bit. The guest admits memory
+  only for a complete cue with one exact key and value zero. It computes
+  the published parent's fixed four-input sigmoid with weights
+  `(3, -3, 3, -3)`, bias `-1`, scale `10⁸` and threshold `0.9`.
+  The guest reuses the M2 distance and M1 sigmoid and passes projected flags
+  directly to the existing native corridor.
+- **S2. Exact verification.** All 432 projected sensor frames and all 396
+  ticks of the 54 original episode/mode cases must agree with the shipped
+  reference, and terminal results must agree with the closed-form oracle.
+  Verify individually reported flags even when the combined verdict is false.
+- **S3. Controls.** Match admission on all 81 ternary neural inputs against
+  the model's Python floating-point evaluator. Independently exercise empty
+  memory, negative value, and one exact key beside a near key. Validate the
+  complete batch before emitting any output. Cover empty, misaligned,
+  over-capacity, row count, malformed key/padding, invalid cue, invalid
+  field, and an invalid second episode after a valid first episode.
+- **S4. Reproducibility.** Execute real pinned seed → AETH → VM with no grants.
+  Repeat positive artifacts and byte-compare the retained report. Cap each
+  subprocess at 60 s and the full experiment at 120 s and 256 MiB peak child
+  RSS on Linux. Retain all five inherited CI jobs.
+
+Scope is the fixed published model and bounded in-memory fixture transport.
+The Python host retains conventional field feature extraction, persistent
+storage and publication. Stop after the four gates. Rollback uses Git revert.
