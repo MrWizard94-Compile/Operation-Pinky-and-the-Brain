@@ -49,3 +49,31 @@ Native Aether, CGP and SEF remain inherited CI checks. This contract
 covers no physical device, learned control policy, external actions,
 renderer, autonomous deployment, or generalized architecture advantage.
 Stop once E1–E5 are assessed. Rollback is a Git revert in this repository.
+
+## Reproduction and local evidence
+
+Run from the repository root.
+
+```sh
+python -B -W error -m unittest discover -s reference -p test_embodiment.py -v
+python -B -W error reference/embodiment_experiment.py > m7-result.jsonl
+cmp docs/M7-EMPIRICAL-RESULTS.jsonl m7-result.jsonl
+```
+
+The [result log](M7-EMPIRICAL-RESULTS.jsonl) contains one row per episode and
+a final summary with the tick field order. Each controller matched the
+independent trajectory oracle and its own exact replay on 27/27 episodes.
+Six episodes reached the goal. All 21 persistent refusals ended at the barrier.
+The three recovery cases resumed on the first valid reading after two waits.
+Both feedback controllers had zero blocked requests and identical traces.
+Repeated advance had 132 requests blocked by the same actuator. All three
+controllers recorded zero unauthorized crossings.
+
+The M6 parent scored 16/16 on selection and 11/11 on held-out cases before
+the governed entry point loaded its graph. The raised threshold scored
+16/16 and 8/11 and publication was refused. The local deterministic report
+reproduced byte for byte; the run took 0.344 s with 14,208 KiB peak child RSS
+on Linux with Python 3.12.16.
+
+The comparison establishes finite feedback behavior under a simulated
+actuator. Direct conjunction matched Horn/CNF for this task.

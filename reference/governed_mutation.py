@@ -218,6 +218,10 @@ class MutationGovernor:
         self._states[name] = replace(state, stage="publish", published=True)
         return self._states[name]
 
+    def published_graph(self, name):
+        self._require(name, "publish")
+        return self.validated_graph(name)
+
     def state(self, name):
         return self._states[name]
 

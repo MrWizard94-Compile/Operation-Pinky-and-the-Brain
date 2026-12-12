@@ -119,6 +119,14 @@ def score_on(graph, tagged_cases):
     return ScoreCard(len(tagged_cases), correct, tuple(mismatches))
 
 
+def fixture_governor(select, held_out):
+    """Bind the independent M6 fixture splits to their host scoring stages."""
+    return MutationGovernor(
+        partial(score_on, tagged_cases=select),
+        partial(score_on, tagged_cases=held_out),
+    )
+
+
 def experiment():
     start = time.perf_counter()
     select = selection_cases()
@@ -128,10 +136,7 @@ def experiment():
     if not any(c[2] == "marginal-neural" for c in held):
         raise AssertionError("missing marginal-neural held-out cases")
 
-    governor = MutationGovernor(
-        partial(score_on, tagged_cases=select),
-        partial(score_on, tagged_cases=held),
-    )
+    governor = fixture_governor(select, held)
     rows = []
     validated_exact_select = []
     published = []
