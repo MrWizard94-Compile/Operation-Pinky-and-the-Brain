@@ -1,0 +1,198 @@
+world corridor_sensors
+
+weave empty_padding [borrow data: Bytes, start: Whole, stop: Whole] -> Whole:
+  bind mutable i <- start
+  bind mutable clear <- 1
+  bind mutable digit <- 0
+  while less i stop:
+    revise digit <- octet borrow data i
+    choose less 0 digit:
+      revise clear <- 0
+    revise i <- sum i 1
+  yield clear
+
+weave validate_input_frame [borrow data: Bytes, borrow keys: Bytes, cursor: Whole] -> Whole:
+  bind cue_end <- sum cursor 32
+  bind cue <- slice borrow data cursor cue_end
+  bind checked <- call validate_memory borrow keys borrow cue 1 0
+  bind winding <- octet borrow data cue_end
+  bind mutable status <- 0
+  choose same checked 33:
+    revise status <- 71
+  choose same checked 31:
+    revise status <- 72
+  choose same checked 0:
+    choose less 1 winding:
+      revise status <- 73
+  yield status
+
+weave validate_sensor_shape [borrow data: Bytes, offset: Whole, count: Whole] -> Whole:
+  bind key_start <- sum offset 4
+  bind value_start <- sum offset 68
+  bind frame_start <- sum offset 76
+  bind frame_stop <- sum offset 340
+  bind key_size <- product count 32
+  bind key_end <- sum key_start key_size
+  bind value_size <- product count 4
+  bind value_end <- sum value_start value_size
+  bind key_pad <- call empty_padding borrow data key_end value_start
+  bind value_pad <- call empty_padding borrow data value_end frame_start
+  bind padding <- product key_pad value_pad
+  bind keys <- slice borrow data key_start key_end
+  bind mutable cursor <- frame_start
+  bind mutable status <- 0
+  choose same padding 0:
+    revise status <- 71
+  otherwise:
+    while less cursor frame_stop:
+      choose same status 0:
+        revise status <- call validate_input_frame borrow data borrow keys cursor
+      revise cursor <- sum cursor 33
+  yield status
+
+weave validate_sensor_row [borrow data: Bytes, offset: Whole] -> Whole:
+  bind count_index <- sum offset 3
+  bind count <- octet borrow data count_index
+  bind mutable status <- 71
+  choose less count 3:
+    revise status <- call validate_sensor_shape borrow data offset count
+  yield status
+
+weave validate_sensors [borrow data: Bytes] -> Whole:
+  bind size <- extent borrow data
+  bind remainder_size <- remainder size 340
+  bind mutable offset <- 0
+  bind mutable status <- 0
+  choose less size 340:
+    revise status <- 70
+  choose less 3060 size:
+    revise status <- 70
+  choose less 0 remainder_size:
+    revise status <- 70
+  choose same status 0:
+    while less offset size:
+      choose same status 0:
+        revise status <- call validate_sensor_row borrow data offset
+      revise offset <- sum offset 340
+  yield status
+
+weave exact_memory_signal [borrow keys: Bytes, borrow values: Bytes, borrow cue: Bytes, count: Whole] -> Whole:
+  bind mutable cursor <- 0
+  bind mutable complete <- 1
+  bind mutable matches <- 0
+  bind mutable matched_value <- 0
+  bind mutable admitted <- 0
+  bind mutable digit <- 0
+  bind mutable errors <- 0
+  bind mutable value_index <- 0
+  while less cursor 32:
+    revise digit <- octet borrow cue cursor
+    choose same digit 2:
+      revise complete <- 0
+    revise cursor <- sum cursor 1
+  choose same complete 1:
+    revise cursor <- 0
+    while less cursor count:
+      revise errors <- call distance borrow keys borrow cue cursor
+      choose same errors 0:
+        revise matches <- sum matches 1
+        revise value_index <- product cursor 4
+        revise matched_value <- unpack32 borrow values value_index
+      revise cursor <- sum cursor 1
+    choose same matches 1:
+      choose same matched_value 0:
+        revise admitted <- 1
+  yield admitted
+
+weave neural_signal [borrow cue: Bytes] -> Whole:
+  bind a <- octet borrow cue 0
+  bind b <- octet borrow cue 1
+  bind c <- octet borrow cue 2
+  bind d <- octet borrow cue 3
+  bind positive <- sum a c
+  bind negative <- sum b d
+  bind net <- difference positive negative
+  bind weighted <- product net 300000000
+  bind logit <- difference weighted 100000000
+  bind score <- call sigmoid logit
+  bind mutable admitted <- 1
+  choose less score 90000000:
+    revise admitted <- 0
+  yield admitted
+
+weave project_sensor_frame [borrow data: Bytes, borrow keys: Bytes, borrow values: Bytes, cursor: Whole, count: Whole] -> Bytes:
+  bind end <- sum cursor 32
+  bind cue <- slice borrow data cursor end
+  bind remembered <- call exact_memory_signal borrow keys borrow values borrow cue count
+  bind neural <- call neural_signal borrow cue
+  bind remembered_word <- pack64 remembered
+  bind neural_word <- pack64 neural
+  bind memory_bit <- slice borrow remembered_word 0 1
+  bind neural_bit <- slice borrow neural_word 0 1
+  bind next <- sum end 1
+  bind field_bit <- slice borrow data end next
+  bind left <- fuse move memory_bit move neural_bit
+  yield fuse move left move field_bit
+
+weave project_sensor_row [borrow data: Bytes, offset: Whole] -> Bytes:
+  bind headers_end <- sum offset 3
+  bind count <- octet borrow data headers_end
+  bind key_start <- sum offset 4
+  bind key_size <- product count 32
+  bind key_end <- sum key_start key_size
+  bind keys <- slice borrow data key_start key_end
+  bind value_start <- sum offset 68
+  bind frame_start <- sum offset 76
+  bind frame_stop <- sum offset 340
+  bind values <- slice borrow data value_start frame_start
+  bind mutable cursor <- frame_start
+  bind mutable frame <- bytes ""
+  bind mutable projected <- slice borrow data offset headers_end
+  while less cursor frame_stop:
+    revise frame <- call project_sensor_frame borrow data borrow keys borrow values cursor count
+    revise projected <- fuse borrow projected borrow frame
+    revise cursor <- sum cursor 33
+  yield move projected
+
+weave project_sensors [borrow data: Bytes] -> Bytes:
+  bind size <- extent borrow data
+  bind mutable offset <- 0
+  bind mutable projected <- bytes ""
+  bind mutable row <- bytes ""
+  while less offset size:
+    revise row <- call project_sensor_row borrow data offset
+    revise projected <- fuse borrow projected borrow row
+    revise offset <- sum offset 340
+  yield move projected
+
+weave emit_signals [borrow data: Bytes] -> Whole:
+  bind size <- extent borrow data
+  bind mutable offset <- 0
+  bind mutable cursor <- 0
+  bind mutable stop <- 0
+  bind mutable signal <- 0
+  speak "sensor-v1\n"
+  while less offset size:
+    revise cursor <- sum offset 3
+    revise stop <- sum offset 27
+    while less cursor stop:
+      revise signal <- octet borrow data cursor
+      speak render signal
+      revise cursor <- sum cursor 1
+    speak "\n"
+    revise offset <- stop
+  yield 0
+
+weave run_sensor_corridors [borrow data: Bytes] -> Whole:
+  bind mutable status <- call validate_sensors borrow data
+  bind mutable projected <- bytes ""
+  bind mutable emitted <- 0
+  bind mutable motion <- 0
+  choose same status 0:
+    revise projected <- call project_sensors borrow data
+    revise status <- call validate_corridors borrow projected
+    choose same status 0:
+      revise emitted <- call emit_signals borrow projected
+      revise motion <- call run_corridors borrow projected
+      revise status <- sum emitted motion
+  yield status

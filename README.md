@@ -38,6 +38,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [M6 governed mutation with held-out evaluation](docs/M6-GOVERNED-MUTATION.md)
 - [M7 bounded simulated embodiment](docs/M7-SIMULATED-EMBODIMENT.md)
 - [M7 native Aether embodiment follow-up](docs/M7-NATIVE-EMBODIMENT.md)
+- [M7 native memory and neural sensing](docs/M7-NATIVE-SENSING.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
 ## Run the first executable reference

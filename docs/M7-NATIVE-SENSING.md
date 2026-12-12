@@ -38,3 +38,31 @@ before the existing native tick loop consumes them.
 Scope is the fixed published model and bounded in-memory fixture transport.
 The Python host retains conventional field feature extraction, persistent
 storage and publication. Stop after the four gates. Rollback uses Git revert.
+
+## Reproduction and local evidence
+
+From the project root, use the CLI built with Rust 1.88.0 from the pinned
+Aether source.
+
+```sh
+python -B -W error -m unittest discover -s reference -q
+python -B -W error reference/native_sensing.py --cli /path/to/aether > native-sensing.jsonl
+cmp docs/M7-NATIVE-SENSING-RESULTS.jsonl native-sensing.jsonl
+```
+
+Pending release evidence is tracked independently of local results. The
+[local results](M7-NATIVE-SENSING-RESULTS.jsonl) matched all 432 input frames
+and 396 ticks. The fixed sigmoid agreed with the floating-point reference
+on all 81 inputs, including 15 admissions. All three memory controls
+matched and all nine malformed requests were refused before any trace.
+A second run reproduced identical report bytes in 24.682 s with
+17,784 KiB peak child RSS on Linux. All 92 host tests passed. The earlier
+bits-only native runner also reproduced its existing report byte for byte.
+
+Each 340-byte episode stores four header bytes (gate, goal, mode, memory
+count), two 32-byte key slots, two little-endian signed 32-bit values,
+and eight 33-byte cue/field frames. Unused key and value slots are zero.
+This transport uses key/value pairs because exact unique admission is
+independent of record IDs. The guest emits the three flags per frame
+and reuses the established corridor trace format. Detailed position
+and outcome traces in the reference are verified against guest output.

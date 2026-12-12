@@ -37,9 +37,13 @@ def source(data):
 
 
 def compile_batch(cli, directory, name, data):
+    return compile_seed(cli, directory, name, source(data))
+
+
+def compile_seed(cli, directory, name, seed_source):
     seed = directory / f"{name}.ae"
     artifact = directory / f"{name}.aeth"
-    seed.write_text(source(data), encoding="utf-8")
+    seed.write_text(seed_source, encoding="utf-8")
     compiled = subprocess.run(
         [str(cli), "compile", str(seed), "--output", str(artifact)],
         capture_output=True, text=True, timeout=60, env=child_env(),
@@ -57,7 +61,10 @@ def run_batch(cli, artifact):
 
 
 def parse_batch(result, count):
-    lines = success_lines(result)
+    return parse_corridor_lines(success_lines(result), count)
+
+
+def parse_corridor_lines(lines, count):
     if not 1 <= count <= MAX_ROWS or lines[:1] != ["corridor-v1"]:
         raise ValueError("native corridor report header")
     episodes = []
@@ -105,14 +112,28 @@ def encode_corridor(corridor, sensor_graph, *, unguided):
 
 def replay_batch(cli, directory, name, payload, count):
     artifact = compile_batch(cli, directory, name, payload)
+    first = replay_output(cli, artifact, name)
+    return parse_batch(first, count), sha256(first.stdout.encode()).hexdigest()
+
+
+def replay_output(cli, artifact, name):
     first = run_batch(cli, artifact)
     second = run_batch(cli, artifact)
     if (first.returncode, first.stdout, first.stderr) != (second.returncode, second.stdout, second.stderr):
         raise ValueError(f"{name}: native replay mismatch")
-    return parse_batch(first, count), sha256(first.stdout.encode()).hexdigest()
+    return first
 
 
-def verify_episodes(cli, directory):
+def run_fixture_batch(cli, directory, name, batch, sensor_graph, *, unguided):
+    payload = b"".join(
+        encode_corridor(fixture.corridor, sensor_graph, unguided=unguided)
+        for fixture in batch
+    )
+    reports, digest = replay_batch(cli, directory, name, payload, len(batch))
+    return reports, digest, sha256(payload).hexdigest()
+
+
+def verify_episodes(cli, directory, execute=run_fixture_batch):
     governor, name, _ = publish_controller()
     published = governor.published_graph(name)
     direct = direct_conjunction_graph()
@@ -126,8 +147,9 @@ def verify_episodes(cli, directory):
         batch = [fixture for fixture in fixtures if fixture.seed == seed]
         for mode, metrics in totals.items():
             unguided = mode == "repeated_advance"
-            payload = b"".join(encode_corridor(f.corridor, sensor_graph, unguided=unguided) for f in batch)
-            reports, digest = replay_batch(cli, directory, f"{seed}-{mode}", payload, len(batch))
+            reports, digest, request_digest = execute(
+                cli, directory, f"{seed}-{mode}", batch, sensor_graph, unguided=unguided,
+            )
             rows = []
             for fixture, (trace, reached) in zip(batch, reports):
                 corridor = fixture.corridor
@@ -153,7 +175,7 @@ def verify_episodes(cli, directory):
                 )
                 rows.append(dict(case=fixture.name, ticks=len(trace), goal=reached, blocked=blocked,
                                  trace_sha256=sha256(json.dumps(trace, separators=(",", ":")).encode()).hexdigest()))
-            emit(dict(seed=seed, mode=mode, request_sha256=sha256(payload).hexdigest(),
+            emit(dict(seed=seed, mode=mode, request_sha256=request_digest,
                       native_stdout_sha256=digest, cases=rows))
     return totals
 
