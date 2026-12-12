@@ -4,7 +4,7 @@
   "invocation": "pinky-scaling-2026-12-12",
   "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
   "scope": "Dedicated neural scaling and structural plasticity with experiential learning suspended.",
-  "candidate": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+  "candidate": "d17417084224d99ffde44b117a2f5db4f515d0ae",
   "claim": "partial",
   "stages": [
     {
@@ -36,7 +36,7 @@
     {
       "stage": 4,
       "status": "done",
-      "reason": "Published the independent-bank ladder before testing. The later shared-loss trials are explicitly exploratory. Published both pooled protocols before their respective trials. Independent blocks registered before testing.",
+      "reason": "Published the independent-bank ladder before testing. The later shared-loss trials are explicitly exploratory. Published both pooled protocols before their respective trials. Independent blocks registered before testing. Registered longer S3 training and paired initializers on staging.",
       "evidence": [
         "contract"
       ]
@@ -44,7 +44,7 @@
     {
       "stage": 5,
       "status": "done",
-      "reason": "Added native sparse training, packed state, shared-loss partitioning, M6 edits and a tested offline viewer. Added native shared and frozen learning plus separate checkpoint inference. Added native mean residuals and independently parameterized training.",
+      "reason": "Added native sparse training, packed state, shared-loss partitioning, M6 edits and a tested offline viewer. Added native shared and frozen learning plus separate checkpoint inference. Added native mean residuals and independently parameterized training. Added radial initialization and cold optimizer replay.",
       "evidence": [
         "source"
       ]
@@ -52,7 +52,7 @@
     {
       "stage": 6,
       "status": "done",
-      "reason": "Checked deterministic replays, all 98 host tests, inherited jobs and the partition parity job. Verified pooled parity and the extended coupled workflow on both branches. Verified nine restored models and the independent workflow on both branches.",
+      "reason": "Checked deterministic replays, all 98 host tests, inherited jobs and the partition parity job. Verified pooled parity and the extended coupled workflow on both branches. Verified nine restored models and the independent workflow on both branches. Verified resumed training and fresh inference. Unchanged M1\u2013M7 sources and Aether kernels retain earlier evidence.",
       "evidence": [
         "local",
         "replay",
@@ -63,7 +63,7 @@
     {
       "stage": 7,
       "status": "done",
-      "reason": "Compared independent Q12, floating-point differences, monolithic graphs, held-out controls and memory before and after packing.",
+      "reason": "Compared independent Q12, floating-point differences, monolithic graphs, held-out controls and memory before and after packing. Separated seed 331 exploratory transfer from registered trials.",
       "evidence": [
         "local",
         "main"
@@ -193,6 +193,19 @@
     {
       "id": "NS-8",
       "criterion": "Three independent widths on three seeds with exact recovery and governed 128-block changes.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-9",
+      "criterion": "Reproduce S3 state and reduce held-out error by 25% or more after eight additional steps. Negative median paired radial minus default MSE in smaller trials.",
       "status": "pass",
       "required_evidence": [
         "runtime"
@@ -339,67 +352,67 @@
     {
       "id": "authority",
       "kind": "authorization",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
       "reference": "Director authorized neural scaling and publication with no open pull requests."
     },
     {
       "id": "baseline",
       "kind": "source",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c838be4c486837faf81b01bb0cd5121aee65a187 and frozen Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6."
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c838be4c486837faf81b01bb0cd5121aee65a187 and frozen Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6. Rechecked 26 frozen mirror files and continued from 5efdf497ea6564bb8b2c134b7109d8a0c8dece11."
     },
     {
       "id": "contract",
       "kind": "review",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3255d5fdc33d086acb3c9b804063f9a2b739bb3d and pooled registrations f90788d7c9385ae812dd8ae1af2615cb40686569 and 18bd7daaafad90d378df79285a724c0723cb6f41. Independent registration d78d55aba333a04c324f60dead2cdaeedf5294a6."
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3255d5fdc33d086acb3c9b804063f9a2b739bb3d and pooled registrations f90788d7c9385ae812dd8ae1af2615cb40686569 and 18bd7daaafad90d378df79285a724c0723cb6f41. Independent registration d78d55aba333a04c324f60dead2cdaeedf5294a6. Convergence registration 0e283dd35e74f198c8ede9cef0a1109a0e5c0240."
     },
     {
       "id": "source",
       "kind": "source",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c adds independent block learning to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/93c473ae4ccc6d240f3e3be1829cc4c7981c717e adds pooled training to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be includes the viewer and coupled experiment 1d7313cf366779745ac6e94db5f8bba60ac9b09b on top of aad34371f30af45bad5f0c944e6cfde26082a694. Existing runtime paths unchanged. Gate integrity screen passed."
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d17417084224d99ffde44b117a2f5db4f515d0ae adds convergence and recovery to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c adds independent block learning to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/93c473ae4ccc6d240f3e3be1829cc4c7981c717e adds pooled training to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be includes the viewer and coupled experiment 1d7313cf366779745ac6e94db5f8bba60ac9b09b on top of aad34371f30af45bad5f0c944e6cfde26082a694. Existing runtime paths unchanged. Gate integrity screen passed."
     },
     {
       "id": "local",
       "kind": "runtime",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "docs/NEURAL-SCALING-RESULTS.json, 98 host tests and Aether release VM. Full coupled ladder, all updated and frozen slots checked. POOLED-RESULTS.json records all 18 primary trials. Four additional tests passed. INDEPENDENT-RESULTS.json records all nine trials, M6 changes and exploratory S3."
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "docs/NEURAL-SCALING-RESULTS.json, 98 host tests and Aether release VM. Full coupled ladder, all updated and frozen slots checked. POOLED-RESULTS.json records all 18 primary trials. Four additional tests passed. INDEPENDENT-RESULTS.json records all nine trials, M6 changes and exploratory S3. BLOCK-CONVERGENCE.json records seed 331 and six initialization pairs. Reference suite passed 98 tests."
     },
     {
       "id": "replay",
       "kind": "runtime",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "Clean archive at aad34371f30af45bad5f0c944e6cfde26082a694 reproduced every bank checkpoint and all three seed scores. Coupled trials matched hashes before and after the added oracle. Clean archive reproduced nine frozen final and midpoint hashes. Nine shared checkpoints restored in new processes. Clean archive reproduced six smaller checkpoint pairs. Nine final checks passed in a fresh process."
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "Clean archive at aad34371f30af45bad5f0c944e6cfde26082a694 reproduced every bank checkpoint and all three seed scores. Coupled trials matched hashes before and after the added oracle. Clean archive reproduced nine frozen final and midpoint hashes. Nine shared checkpoints restored in new processes. Clean archive reproduced six smaller checkpoint pairs. Nine final checks passed in a fresh process. Twelve smaller runs resumed in new processes across worker counts. S3 matched the historical checkpoint and passed fresh inference."
     },
     {
       "id": "staging",
       "kind": "runtime",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990826134 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986855246 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985318063 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984711249 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48983931509"
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48995332626 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990826134 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986855246 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985318063 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984711249 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48983931509"
     },
     {
       "id": "main",
       "kind": "runtime",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990987486 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986999086 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985361140 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984903040 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984723589"
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48995714056 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990987486 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986999086 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985361140 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984903040 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984723589"
     },
     {
       "id": "publication",
       "kind": "publication",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c"
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d17417084224d99ffde44b117a2f5db4f515d0ae"
     },
     {
       "id": "branches",
       "kind": "review",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
       "reference": "Remote main verified at tested tree. Integrated staging retired. Zero open pull requests."
     },
     {
       "id": "evolution",
       "kind": "review",
-      "subject": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+      "subject": "d17417084224d99ffde44b117a2f5db4f515d0ae",
       "reference": "docs/NEURAL-SCALING-Keeper.patch proposes evidence requirements for coupled scale claims. Source and evolution guard passed against the frozen version. Pending Keeper review."
     }
   ],
@@ -414,7 +427,8 @@
     "Verified every coupled prediction and optimizer lane against a blockwise oracle and flattened smaller graphs.",
     "Retained overshoot, memory refusal, initializer sensitivity and weaker affine comparisons.",
     "Verified pooled state parity and fresh inference. Width conferred no consistent advantage on this fixture.",
-    "Independent S3 run improved over initialization but lost to both controls. No autonomous growth advantage."
+    "Independent S3 run improved over initialization but lost to both controls. No autonomous growth advantage.",
+    "Default S3 lost to the smaller control after twelve updates. Radial changes radius and coverage jointly. Seed 353 lost to affine. No general width or task transfer claim."
   ],
   "remaining": [
     "Continuous experiential learning remains suspended.",
@@ -423,10 +437,10 @@
   ],
   "publication": {
     "initial_sha": "c838be4c486837faf81b01bb0cd5121aee65a187",
-    "remote_sha": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
-    "commit_sha": "b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+    "remote_sha": "d17417084224d99ffde44b117a2f5db4f515d0ae",
+    "commit_sha": "d17417084224d99ffde44b117a2f5db4f515d0ae",
     "branch": "main",
-    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d17417084224d99ffde44b117a2f5db4f515d0ae",
     "open_pull_requests": 0,
     "changed_files": [
       ".github/workflows/capability-probes.yml",
@@ -434,7 +448,9 @@
       ".github/workflows/neural-coupling.yml",
       ".github/workflows/neural-report.yml",
       "README.md",
+      "docs/BLOCK-CONVERGENCE.md",
       "docs/INDEPENDENT-BLOCKS.md",
+      "docs/INDEPENDENT-RESULTS.json",
       "docs/NEURAL-SCALING-CONTROLS.md",
       "docs/NEURAL-SCALING-Keeper.patch",
       "docs/NEURAL-SCALING-RESULTS.json",
@@ -444,8 +460,11 @@
       "docs/POOLED-CHECKPOINTS.json",
       "docs/POOLED-RESULTS.json",
       "docs/POOLED-TRAINING.md",
+      "docs/independent-checkpoints.zip",
       "experiments/coupled.py",
+      "experiments/independent/convergence.py",
       "experiments/independent/plasticity.py",
+      "experiments/independent/recover.py",
       "experiments/independent/reduce.ae",
       "experiments/independent/train.py",
       "experiments/independent/verify.py",

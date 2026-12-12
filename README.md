@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+[Twelve-update convergence study](docs/BLOCK-CONVERGENCE.md) · [Offline inspector](docs/BLOCK-CONVERGENCE.html) · [16 final checkpoints](docs/convergence-final.zip). Better initialization decreased error across six paired trials. In a one-seed follow-up, 100,007 neurons reached 0.007594 held-out MSE while 97 reached 0.006687.
+
 **Neural scaling in progress.** [Independent block training](docs/INDEPENDENT-BLOCKS.md) reached 49,280 trainable slots over eight epochs on three seeds. A separate 100,007-neuron trial updated 276,133 of 396,935 slots over four epochs and scored worse than its small control. [Download nine verified checkpoints](docs/independent-checkpoints.zip).
 
 [Pooled training and restorable models](docs/POOLED-TRAINING.md) demonstrate eight epochs at one million neurons with 385 shared trainable parameters. The 1,000-neuron control performed similarly. Experiential learning remains paused. [Native measurements and limits](docs/NEURAL-SCALING.md) cover three-seed learning and a verified single update on one million connected neurons. The original independent-weight graph overshot on a two-point probe. A separate experiment exercised one million neurons across independent models. [Raw results](docs/NEURAL-SCALING-RESULTS.json) retain the memory failure and unsuccessful comparisons.
