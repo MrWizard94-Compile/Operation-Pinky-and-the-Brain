@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**[Directional growth under M6](docs/S4-DIRECTIONS.md)** · [Offline inspector](docs/S4-DIRECTIONS.html) · [Resumed checkpoint](docs/s4-ranked-6.bin.xz). Training-guided growth beat uniform growth on six small trials and shuffled ranking on three. At 1,010,380 neurons, all 10,310 new readout weights learned. Fixed-point truncation erased the new input gradients on the next update.
+
 **[Governed S4 growth](docs/S4-PLASTICITY.md)** · [Decision inspector](docs/S4-PLASTICITY.html) · [Expanded checkpoint](docs/s4-expanded-5.bin.xz). Manual growth reached 1,010,380 neurons and preserved all original parameter and optimizer pairs. The static and expanded models traded small advantages across evaluation sets.
 
 **[Independent million-neuron training](docs/S4-INDEPENDENT.md)** · [Offline inspector](docs/S4-INSPECTOR.html) · [Trained checkpoint](docs/s4-10310-4.bin.xz). Four updates changed 3,017,908 of 3,969,350 parameters. A cold restart reproduced the final checkpoint. This single-seed capacity result leaves broader learning and structural adaptation open.
