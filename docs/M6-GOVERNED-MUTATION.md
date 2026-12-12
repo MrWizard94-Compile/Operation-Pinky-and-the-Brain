@@ -55,3 +55,24 @@ Reference suite: 76/76 unittest cases including new M6 tests. Mutation experimen
 ## Technical acceptance and research disposition
 
 Pending serial `staging` CI and fast-forward promotion to `main`. No AGI, open-ended self-modification, THCE privilege, or scientific superiority claimed.
+
+## Independent candidate review
+
+A green reference run on the initial staging tip preceded this review. The
+review reproduced two acceptance failures. A caller could advance the governor
+with fabricated perfect scorecards, and a byte-valued output passed validation.
+Keep C1–C6 and the original fixtures, budgets and tie-break. Verify separately
+that the governor evaluates the validated graph with evaluators fixed by the
+trusted host, that callers cannot supply scorecards or swap the graph after
+validation, and that the selection decision precedes held-out scoring. Require
+static rejection of incompatible ports and malformed or out-of-budget edits.
+The Python host is trusted and controls these evaluators and in-memory state.
+
+The candidate review retained the original fixture outcomes. The parent
+earned **16/16** on selection and **11/11** on held-out cases. The select-only
+rule still preferred `raise_threshold`, which earned **16/16** on selection
+and **8/11** on held-out cases. The governor refused publication. The
+`omit_field` candidate missed four selection cases. The two validation
+refusals remained in the [per-candidate results](M6-EMPIRICAL-RESULTS.json).
+New regressions exercise typed validation, the scorecard injection refusal,
+snapshot isolation and scoring order.

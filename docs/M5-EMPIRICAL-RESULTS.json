@@ -8,6 +8,7 @@
         "symbolic_only": true
       },
       "case": "valid",
+      "direct_conjunction": true,
       "expected": true,
       "hetero": true,
       "refused": [],
@@ -31,6 +32,7 @@
         "symbolic_only": true
       },
       "case": "partial-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -59,6 +61,7 @@
         "symbolic_only": true
       },
       "case": "corrupt-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -87,6 +90,7 @@
         "symbolic_only": true
       },
       "case": "ambiguous-memory",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -114,6 +118,7 @@
         "symbolic_only": true
       },
       "case": "wrong-memory-value",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -141,6 +146,7 @@
         "symbolic_only": true
       },
       "case": "low-neural",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -168,6 +174,7 @@
         "symbolic_only": true
       },
       "case": "zero-field",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -195,6 +202,7 @@
         "symbolic_only": true
       },
       "case": "wrong-charge",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -222,6 +230,7 @@
         "symbolic_only": true
       },
       "case": "valid",
+      "direct_conjunction": true,
       "expected": true,
       "hetero": true,
       "refused": [],
@@ -245,6 +254,7 @@
         "symbolic_only": true
       },
       "case": "partial-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -273,6 +283,7 @@
         "symbolic_only": true
       },
       "case": "corrupt-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -301,6 +312,7 @@
         "symbolic_only": true
       },
       "case": "ambiguous-memory",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -328,6 +340,7 @@
         "symbolic_only": true
       },
       "case": "wrong-memory-value",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -355,6 +368,7 @@
         "symbolic_only": true
       },
       "case": "low-neural",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -382,6 +396,7 @@
         "symbolic_only": true
       },
       "case": "zero-field",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -409,6 +424,7 @@
         "symbolic_only": true
       },
       "case": "wrong-charge",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -436,6 +452,7 @@
         "symbolic_only": true
       },
       "case": "valid",
+      "direct_conjunction": true,
       "expected": true,
       "hetero": true,
       "refused": [],
@@ -459,6 +476,7 @@
         "symbolic_only": true
       },
       "case": "partial-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -487,6 +505,7 @@
         "symbolic_only": true
       },
       "case": "corrupt-cue",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -515,6 +534,7 @@
         "symbolic_only": true
       },
       "case": "ambiguous-memory",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -542,6 +562,7 @@
         "symbolic_only": true
       },
       "case": "wrong-memory-value",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -569,6 +590,7 @@
         "symbolic_only": true
       },
       "case": "low-neural",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -596,6 +618,7 @@
         "symbolic_only": true
       },
       "case": "zero-field",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -623,6 +646,7 @@
         "symbolic_only": true
       },
       "case": "wrong-charge",
+      "direct_conjunction": false,
       "expected": false,
       "hetero": false,
       "refused": [
@@ -651,7 +675,8 @@
       "symbolic_only": 21
     },
     "cases": 24,
-    "claim": "technical composition necessity on finite table; not scientific superiority",
+    "claim": "finite eligibility comparison with an information-matched conjunction control",
+    "direct_conjunction_correct": 24,
     "hetero_correct": 24,
     "seeds": [
       11,
@@ -659,6 +684,6 @@
       47
     ],
     "thce_in_composition": false,
-    "wall_seconds": 0.010671
+    "wall_seconds": 0.017761
   }
 }

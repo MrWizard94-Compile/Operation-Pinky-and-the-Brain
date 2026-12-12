@@ -7,8 +7,9 @@ from __future__ import annotations
 import json
 import math
 import time
+from functools import partial
 
-from composition_experiment import fixtures
+from composition_experiment import case_bindings, fixtures
 from conventional_field import analytic_phase_field
 from governed_mutation import (
     Edit,
@@ -20,7 +21,6 @@ from governed_mutation import (
 )
 from heterogeneous_graph import (
     default_neural_graph,
-    high_score_parameters,
 )
 from memory_ledger import Record
 
@@ -92,26 +92,13 @@ def catalog():
     )
 
 
-def bind_case(tagged_case):
-    """Build evaluation bindings for a tagged (split, seed, ...fixture) case."""
-    split, seed, label, cue, records, field, neural, expected = tagged_case
-    del split, seed, label, expected
-    bindings = {
-        "cue": cue,
-        "neural_bundle": neural,
-        "field_bundle": field,
-        "_records": records,
-    }
-    return bindings
-
-
 def bind_case_for_graph(graph, tagged_case):
     """Supply constant-true for omitted field when fld became input_bool.
 
     The parent still retains the unused field_bundle input node; keep its
     binding so validation/evaluation stay closed over declared inputs.
     """
-    bindings = bind_case(tagged_case)
+    bindings = case_bindings(tagged_case[2:])
     for node in graph.nodes:
         if node.name == "fld" and node.kind == "input_bool":
             bindings["fld"] = True
@@ -141,14 +128,17 @@ def experiment():
     if not any(c[2] == "marginal-neural" for c in held):
         raise AssertionError("missing marginal-neural held-out cases")
 
-    governor = MutationGovernor()
+    governor = MutationGovernor(
+        partial(score_on, tagged_cases=select),
+        partial(score_on, tagged_cases=held),
+    )
     rows = []
     validated_exact_select = []
     published = []
     refused_validate = []
 
     for candidate in catalog():
-        proposed = governor.propose(candidate)
+        governor.propose(candidate)
         result, after_validate = governor.validate(candidate.name)
         row = dict(
             candidate=candidate.name,
@@ -158,43 +148,40 @@ def experiment():
             validate_reason=result.reason,
             stage=after_validate.stage,
         )
+        rows.append(row)
         if not result.ok:
             refused_validate.append(candidate.name)
-            rows.append(row)
-            print(json.dumps(row, sort_keys=True), flush=True)
             continue
-        graph = result.graph
-        select_score = score_on(graph, select)
-        governor.score_select(candidate.name, select_score)
-        held_score = score_on(graph, held)
-        governor.score_held_out(candidate.name, held_score)
+        select_score = governor.score_select(candidate.name).select
         row.update(
             select_correct=select_score.correct,
             select_total=select_score.total,
             select_exact=select_score.exact,
             select_mismatches=list(select_score.mismatches),
-            held_out_correct=held_score.correct,
-            held_out_total=held_score.total,
-            held_out_exact=held_score.exact,
-            held_out_mismatches=list(held_score.mismatches),
         )
         if select_score.exact:
-            validated_exact_select.append((candidate.name, graph))
-        publish_ok = False
-        publish_error = None
-        if select_score.exact and held_score.exact:
-            governor.publish(candidate.name)
-            publish_ok = True
-            published.append(candidate.name)
-        else:
+            validated_exact_select.append((candidate.name, governor.validated_graph(candidate.name)))
+
+    # Make the select-only contrast decision before any held-out scoring.
+    ungoverned = ungoverned_select_only(validated_exact_select)
+    for row in rows:
+        name = row["candidate"]
+        if row["validate_ok"]:
+            held_score = governor.score_held_out(name).held_out
             try:
-                governor.publish(candidate.name)
-                publish_error = "publish unexpectedly succeeded"
+                state = governor.publish(name)
             except ValueError as exc:
-                publish_error = str(exc)
-        row.update(publish_ok=publish_ok, publish_error=publish_error)
-        row["stage"] = governor.state(candidate.name).stage
-        rows.append(row)
+                row.update(publish_ok=False, publish_error=str(exc))
+            else:
+                row.update(publish_ok=state.published, publish_error=None)
+                published.append(name)
+            row.update(
+                held_out_correct=held_score.correct,
+                held_out_total=held_score.total,
+                held_out_exact=held_score.exact,
+                held_out_mismatches=list(held_score.mismatches),
+                stage=governor.state(name).stage,
+            )
         print(json.dumps(row, sort_keys=True), flush=True)
 
     # C4 expected catalog shape.
@@ -217,31 +204,10 @@ def experiment():
         raise AssertionError(f"published catalog mismatch: {published}")
 
     # C5 ungoverned contrast: select-only prefers higher threshold.
-    ungoverned = ungoverned_select_only(validated_exact_select)
     if ungoverned != "raise_threshold":
         raise AssertionError(f"ungoverned should prefer raise_threshold, got {ungoverned}")
     if ungoverned in published:
         raise AssertionError("governed published the ungoverned choice")
-
-    # Authority skip refusals.
-    skip = MutationGovernor()
-    skip.propose(MutationCandidate("skip", ()))
-    try:
-        skip.score_select("skip", ScoreCard(1, 1, ()))
-        raise AssertionError("score_select skipped validate")
-    except ValueError:
-        pass
-    skip2 = MutationGovernor()
-    skip2.propose(MutationCandidate("parent2", ()))
-    ok, _ = skip2.validate("parent2")
-    if not ok.ok:
-        raise AssertionError("parent2 validate")
-    skip2.score_select("parent2", ScoreCard(1, 1, ()))
-    try:
-        skip2.publish("parent2")
-        raise AssertionError("publish skipped held-out")
-    except ValueError:
-        pass
 
     # Direct validate of forbidden kind remains refused.
     forbidden = validate_candidate(MutationCandidate(

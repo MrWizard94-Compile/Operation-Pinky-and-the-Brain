@@ -106,6 +106,6 @@
     ],
     "select_cases": 16,
     "ungoverned_choice": "raise_threshold",
-    "wall_seconds": 0.014046
+    "wall_seconds": 0.016854
   }
 }

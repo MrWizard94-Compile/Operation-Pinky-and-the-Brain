@@ -18,9 +18,9 @@ from dataclasses import dataclass
 import math
 
 from conventional_field import FieldFeature, field_feature
-from memory_ledger import choose
+from memory_ledger import choose, validate_query
 from reference_graph import Graph, Node
-from symbolic_reasoning import CNF, Horn, infer, solve
+from symbolic_reasoning import CNF, Horn, MAX_VARIABLES, infer, solve
 
 
 ADMITTED_KINDS = frozenset({
@@ -28,6 +28,16 @@ ADMITTED_KINDS = frozenset({
     "memory_admit", "neural_score", "field_admit", "horn", "cnf", "and",
 })
 FORBIDDEN_PREFIXES = ("thce",)
+INPUT_PORTS = {
+    "input_bool": "bool", "input_bytes": "bytes",
+    "input_field": "field", "input_graph": "graph",
+}
+OPERATOR_INPUTS = {
+    "memory_admit": ("bytes",),
+    "neural_score": ("graph", "bytes"),
+    "field_admit": ("field",),
+    "horn": ("bool", "bool", "bool"),
+}
 
 
 @dataclass(frozen=True)
@@ -63,6 +73,17 @@ def _require_bool(port, name):
     return port.value
 
 
+def exact_memory_admission(hits, cue, require_value):
+    """The ranked prefix must include at least two hits whenever available."""
+    return (
+        cue.count(2) == 0
+        and bool(hits)
+        and hits[0].distance == 0
+        and hits[0].value == require_value
+        and (len(hits) == 1 or hits[1].distance != 0)
+    )
+
+
 class HeterogeneousGraph:
     """Ordered typed DAG. Nodes may only consume earlier ports."""
 
@@ -71,7 +92,7 @@ class HeterogeneousGraph:
             raise ValueError("nodes")
         if type(output) is not str or not output:
             raise ValueError("output")
-        seen = set()
+        seen = {}
         for node in nodes:
             if type(node) is not HeteroNode or not node.name or node.name in seen:
                 raise ValueError("invalid or duplicate node")
@@ -81,9 +102,19 @@ class HeterogeneousGraph:
                 raise ValueError(f"forbidden kind: {node.kind}")
             if any(arg not in seen for arg in node.args):
                 raise ValueError("dependency must precede consumer")
-            seen.add(node.name)
+            inputs = tuple(seen[arg] for arg in node.args)
+            expected = OPERATOR_INPUTS.get(node.kind, ())
+            if node.kind in ("and", "cnf"):
+                expected = ("bool",) * len(inputs)
+            if node.kind == "cnf" and not 1 <= len(inputs) <= MAX_VARIABLES:
+                raise ValueError(f"{node.name}: CNF input count outside solver bounds")
+            if inputs != expected:
+                raise ValueError(f"{node.name}: incompatible inputs for {node.kind}")
+            seen[node.name] = INPUT_PORTS.get(node.kind, "bool")
         if output not in seen:
             raise ValueError("unknown output")
+        if seen[output] != "bool":
+            raise ValueError("output must be bool")
         self.nodes = nodes
         self.output = output
 
@@ -129,21 +160,17 @@ class HeterogeneousGraph:
                 k = int(cfg.get("k", 2))
                 max_errors = int(cfg.get("max_errors", 0))
                 require_value = int(cfg.get("require_value", 0))
-                ranked = choose(records, cue, k, max_errors)
+                validate_query(cue, k, max_errors)
+                # Retain the runner-up for admission even when the caller requests one hit.
+                ranked = choose(records, cue, max(2, k), max_errors)
                 hits = tuple(ranked["hits"])
-                # Exact unique full-key hit only; partial/ambiguous never become truth.
-                admitted = (
-                    cue.count(2) == 0
-                    and len(hits) == 1
-                    and hits[0].distance == 0
-                    and hits[0].value == require_value
-                )
+                admitted = exact_memory_admission(hits, cue, require_value)
                 if not admitted:
                     refused.append(node.name)
                 ports[node.name] = PortValue(
                     node.name, "bool", admitted)
                 ports[node.name + ".hits"] = PortValue(
-                    node.name + ".hits", "hits", hits)
+                    node.name + ".hits", "hits", hits[:k])
                 trace.append(f"{node.name}:memory_admit={admitted}")
             elif node.kind == "neural_score":
                 graph_port = ports[node.args[0]]
@@ -195,22 +222,9 @@ class HeterogeneousGraph:
                 trace.append(f"{node.name}:and={value}")
             elif node.kind == "horn":
                 flags = [_require_bool(ports[arg], arg) for arg in node.args]
-                n = len(flags)
                 facts = tuple(i for i, flag in enumerate(flags) if flag)
-                # Chain: each consecutive pair derives the next atom; final atom = n.
-                rules = tuple(
-                    ((i, i + 1), i + 2) if i + 1 < n else ((i,), i + 1)
-                    for i in range(0, n, 2)
-                )
-                # Explicit closed rule set for three admission ports → eligibility atom 3.
-                if n == 3:
-                    rules = (((0, 1), 3), ((2, 3), 4))
-                    problem = Horn(5, facts, rules)
-                    target = 4
-                else:
-                    raise ValueError("horn arity for this composition must be 3")
-                result = infer(problem)
-                eligible = target in result.known
+                result = infer(Horn(5, facts, (((0, 1), 3), ((2, 3), 4))))
+                eligible = 4 in result.known
                 if not eligible:
                     refused.append(node.name)
                 ports[node.name] = PortValue(node.name, "bool", eligible)

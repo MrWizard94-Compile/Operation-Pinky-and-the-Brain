@@ -6,21 +6,33 @@ No unrestricted self-modification, shell, network or THCE privilege.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from conventional_field import MAX_POINTS, MIN_POINTS
 from heterogeneous_graph import (
     ADMITTED_KINDS,
     FORBIDDEN_PREFIXES,
     HeterogeneousGraph,
+    INPUT_PORTS,
     HeteroNode,
     composition_template,
 )
+from memory_ledger import DIMENSION, MAX_K
+from symbolic_reasoning import MAX_ASSIGNMENTS
 
 
 ALLOWED_OPS = frozenset({"set_config", "replace_kind", "set_output"})
 MAX_EDITS = 3
 MAX_NODES = 16
-STAGES = ("propose", "validate", "score_select", "score_held_out", "publish")
+INTEGER_CONFIG = {
+    "memory_admit": {
+        "k": (1, MAX_K),
+        "max_errors": (0, DIMENSION),
+        "require_value": (-(2**31), 2**31 - 1),
+    },
+    "field_admit": {"n_points": (MIN_POINTS, MAX_POINTS)},
+    "cnf": {"budget": (1, MAX_ASSIGNMENTS)},
+}
 
 
 @dataclass(frozen=True)
@@ -73,74 +85,72 @@ def parent_graph():
     return graph.nodes, graph.output
 
 
+def _validate_config(kind, key, value):
+    """Validate configuration before it reaches an operator."""
+    bounds = INTEGER_CONFIG.get(kind, {}).get(key)
+    if bounds is not None:
+        if type(value) is int and bounds[0] <= value <= bounds[1]:
+            return
+    elif kind == "neural_score" and key == "threshold":
+        if type(value) in (int, float) and 0 <= value <= 1:
+            return
+    elif kind == "field_admit":
+        if key == "direction" and type(value) is str and value in ("CW", "CCW"):
+            return
+        if key == "expected_sign" and (value is None or type(value) is int and value in (-1, 1)):
+            return
+    raise ValueError(f"invalid configuration for {kind}: {key}")
+
+
 def apply_edits(nodes, output, edits):
-    """Apply declarative edits. Does not enforce admission; caller validates."""
+    """Apply bounded declarative edits to a trusted parent definition."""
     if type(edits) is not tuple:
-        raise ValueError("edits")
+        raise ValueError("edits must be a tuple")
     if len(edits) > MAX_EDITS:
         raise ValueError("edit budget exceeded")
-    current = list(nodes)
-    current_output = output
-    for edit in edits:
-        if type(edit) is not Edit or edit.op not in ALLOWED_OPS:
-            raise ValueError(f"unknown edit op: {getattr(edit, 'op', edit)}")
-        if edit.op == "set_config":
-            if len(edit.payload) != 2:
-                raise ValueError("set_config payload")
-            key, value = edit.payload
-            found = False
-            for i, node in enumerate(current):
-                if node.name != edit.target:
-                    continue
-                cfg = dict(node.config)
-                cfg[key] = value
-                current[i] = HeteroNode(
-                    node.name, node.kind, node.args, tuple(sorted(cfg.items())))
-                found = True
-                break
-            if not found:
-                raise ValueError(f"missing target {edit.target}")
-        elif edit.op == "replace_kind":
-            if len(edit.payload) != 1:
-                raise ValueError("replace_kind payload")
-            new_kind = edit.payload[0]
-            found = False
-            for i, node in enumerate(current):
-                if node.name != edit.target:
-                    continue
-                current[i] = HeteroNode(node.name, new_kind, node.args, node.config)
-                found = True
-                break
-            if not found:
-                raise ValueError(f"missing target {edit.target}")
-        elif edit.op == "set_output":
-            if edit.payload:
-                raise ValueError("set_output payload")
-            current_output = edit.target
-        else:
-            raise ValueError(f"unhandled op {edit.op}")
-    if len(current) > MAX_NODES:
+    if len(nodes) > MAX_NODES:
         raise ValueError("node budget exceeded")
-    return tuple(current), current_output
+    current = {node.name: node for node in nodes}
+    for edit in edits:
+        if type(edit) is not Edit or type(edit.op) is not str or edit.op not in ALLOWED_OPS:
+            raise ValueError("unknown edit op")
+        if type(edit.target) is not str or edit.target not in current:
+            raise ValueError("missing edit target")
+        payload_size = {"set_config": 2, "replace_kind": 1, "set_output": 0}[edit.op]
+        if type(edit.payload) is not tuple or len(edit.payload) != payload_size:
+            raise ValueError(f"{edit.op} payload")
+        node = current[edit.target]
+        if edit.op == "set_config":
+            key, value = edit.payload
+            if type(key) is not str:
+                raise ValueError("config key must be text")
+            _validate_config(node.kind, key, value)
+            config = dict(node.config)
+            config[key] = value
+            current[edit.target] = replace(node, config=tuple(sorted(config.items())))
+        elif edit.op == "replace_kind":
+            kind = edit.payload[0]
+            if type(kind) is not str:
+                raise ValueError("kind must be text")
+            if kind.startswith(FORBIDDEN_PREFIXES):
+                raise ValueError(f"forbidden kind: {kind}")
+            if kind not in ADMITTED_KINDS:
+                raise ValueError(f"kind not admitted: {kind}")
+            if kind != node.kind:
+                args = () if kind in INPUT_PORTS else node.args
+                current[edit.target] = HeteroNode(node.name, kind, args)
+        else:
+            output = edit.target
+    return tuple(current.values()), output
 
 
 def validate_candidate(candidate, parent_nodes=None, parent_output=None):
-    """Validate a mutation candidate without executing mechanism I/O."""
-    if type(candidate) is not MutationCandidate or not candidate.name:
+    """Validate a mutation candidate without evaluating graph operators."""
+    if (type(candidate) is not MutationCandidate or type(candidate.name) is not str
+            or not candidate.name):
         return ValidationResult(False, "invalid candidate", None, None, None)
     if parent_nodes is None or parent_output is None:
         parent_nodes, parent_output = parent_graph()
-    if len(candidate.edits) > MAX_EDITS:
-        return ValidationResult(False, "edit budget exceeded", None, None, None)
-    for edit in candidate.edits:
-        if type(edit) is not Edit or edit.op not in ALLOWED_OPS:
-            return ValidationResult(False, f"unknown edit op: {edit}", None, None, None)
-        if edit.op == "replace_kind":
-            kind = edit.payload[0] if edit.payload else ""
-            if any(str(kind).startswith(p) for p in FORBIDDEN_PREFIXES):
-                return ValidationResult(False, f"forbidden kind: {kind}", None, None, None)
-            if kind not in ADMITTED_KINDS:
-                return ValidationResult(False, f"kind not admitted: {kind}", None, None, None)
     try:
         nodes, output = apply_edits(parent_nodes, parent_output, candidate.edits)
         graph = HeterogeneousGraph(nodes, output)
@@ -150,143 +160,80 @@ def validate_candidate(candidate, parent_nodes=None, parent_output=None):
 
 
 class MutationGovernor:
-    """Enforces propose→validate→score_select→score_held_out→publish."""
+    """Authorize publication using evaluators selected by the trusted host."""
 
-    def __init__(self, parent_nodes=None, parent_output=None):
+    def __init__(self, evaluate_select, evaluate_held_out, parent_nodes=None, parent_output=None):
         if parent_nodes is None or parent_output is None:
             parent_nodes, parent_output = parent_graph()
-        self.parent_nodes = parent_nodes
-        self.parent_output = parent_output
+        self._parent_nodes = parent_nodes
+        self._parent_output = parent_output
+        self._evaluate_select = evaluate_select
+        self._evaluate_held_out = evaluate_held_out
+        self._candidates = {}
         self._states = {}
+        self._validated = {}
 
     def propose(self, candidate):
-        if type(candidate) is not MutationCandidate:
-            raise ValueError("candidate")
-        state = AuthorityState(
-            stage="propose",
-            candidate=candidate.name,
-            validated=False,
-            select=None,
-            held_out=None,
-            published=False,
-            refusals=(),
-        )
-        self._states[candidate.name] = (candidate, state)
+        if (type(candidate) is not MutationCandidate or type(candidate.name) is not str
+                or not candidate.name):
+            raise ValueError("invalid candidate")
+        if candidate.name in self._states:
+            raise ValueError("candidate name already proposed")
+        state = AuthorityState("propose", candidate.name, False, None, None, False, ())
+        self._candidates[candidate.name] = candidate
+        self._states[candidate.name] = state
         return state
 
     def validate(self, name):
-        candidate, state = self._require(name, "propose")
-        result = validate_candidate(candidate, self.parent_nodes, self.parent_output)
-        if not result.ok:
-            refused = AuthorityState(
-                stage="propose",
-                candidate=name,
-                validated=False,
-                select=None,
-                held_out=None,
-                published=False,
-                refusals=state.refusals + (result.reason,),
-            )
-            self._states[name] = (candidate, refused)
-            return result, refused
-        advanced = AuthorityState(
-            stage="validate",
-            candidate=name,
-            validated=True,
-            select=None,
-            held_out=None,
-            published=False,
-            refusals=state.refusals,
+        state = self._require(name, "propose")
+        result = validate_candidate(
+            self._candidates[name], self._parent_nodes, self._parent_output,
         )
-        self._states[name] = (candidate, advanced)
-        return result, advanced
+        if result.ok:
+            self._validated[name] = (result.nodes, result.output)
+            state = replace(state, stage="validate", validated=True)
+        else:
+            state = replace(state, refusals=state.refusals + (result.reason,))
+        self._states[name] = state
+        return result, state
 
-    def score_select(self, name, score):
-        candidate, state = self._require(name, "validate")
-        if type(score) is not ScoreCard:
-            raise ValueError("score")
-        advanced = AuthorityState(
-            stage="score_select",
-            candidate=name,
-            validated=True,
-            select=score,
-            held_out=None,
-            published=False,
-            refusals=state.refusals,
-        )
-        self._states[name] = (candidate, advanced)
-        return advanced
+    def score_select(self, name):
+        state = self._require(name, "validate")
+        score = self._evaluate_select(self.validated_graph(name))
+        self._states[name] = replace(state, stage="score_select", select=score)
+        return self._states[name]
 
-    def score_held_out(self, name, score):
-        candidate, state = self._require(name, "score_select")
-        if type(score) is not ScoreCard:
-            raise ValueError("score")
-        advanced = AuthorityState(
-            stage="score_held_out",
-            candidate=name,
-            validated=True,
-            select=state.select,
-            held_out=score,
-            published=False,
-            refusals=state.refusals,
-        )
-        self._states[name] = (candidate, advanced)
-        return advanced
+    def score_held_out(self, name):
+        state = self._require(name, "score_select")
+        score = self._evaluate_held_out(self.validated_graph(name))
+        self._states[name] = replace(state, stage="score_held_out", held_out=score)
+        return self._states[name]
 
     def publish(self, name):
-        candidate, state = self._require(name, "score_held_out")
-        if not state.select or not state.select.exact:
+        state = self._require(name, "score_held_out")
+        if not state.select.exact:
             raise ValueError("publish requires exact select score")
-        if not state.held_out or not state.held_out.exact:
+        if not state.held_out.exact:
             raise ValueError("publish requires exact held-out score")
-        advanced = AuthorityState(
-            stage="publish",
-            candidate=name,
-            validated=True,
-            select=state.select,
-            held_out=state.held_out,
-            published=True,
-            refusals=state.refusals,
-        )
-        self._states[name] = (candidate, advanced)
-        return advanced
+        self._states[name] = replace(state, stage="publish", published=True)
+        return self._states[name]
 
     def state(self, name):
-        return self._states[name][1]
+        return self._states[name]
 
     def validated_graph(self, name):
-        candidate, state = self._states[name]
-        if not state.validated:
+        if name not in self._validated:
             raise ValueError("not validated")
-        result = validate_candidate(candidate, self.parent_nodes, self.parent_output)
-        if not result.ok or result.graph is None:
-            raise ValueError(result.reason)
-        return result.graph
+        return HeterogeneousGraph(*self._validated[name])
 
     def _require(self, name, expected_stage):
-        if name not in self._states:
+        state = self._states.get(name)
+        if state is None:
             raise ValueError("unknown candidate")
-        candidate, state = self._states[name]
         if state.stage != expected_stage:
             raise ValueError(
                 f"authority: expected stage {expected_stage}, have {state.stage}")
-        return candidate, state
-
-
-def score_graph(graph, cases, bind_case):
-    """Score a validated graph on a finite case list. bind_case(case)->bindings."""
-    mismatches = []
-    correct = 0
-    for case in cases:
-        label = case[0]
-        expected = case[-1]
-        bindings = bind_case(case)
-        result = graph.evaluate(bindings)
-        if result.eligible == expected:
-            correct += 1
-        else:
-            mismatches.append(label)
-    return ScoreCard(len(cases), correct, tuple(mismatches))
+        return state
 
 
 def ungoverned_select_only(candidates_exact_on_select, prefer_higher_threshold=True):

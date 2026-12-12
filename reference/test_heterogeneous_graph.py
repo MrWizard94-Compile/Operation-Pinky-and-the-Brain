@@ -106,9 +106,33 @@ class HeterogeneousGraphTests(unittest.TestCase):
         })
         self.assertFalse(result.eligible)
 
+    def test_memory_admission_checks_uniqueness_beyond_reported_hits(self):
+        graph = HeterogeneousGraph((
+            HeteroNode("cue", "input_bytes"),
+            HeteroNode("mem", "memory_admit", ("cue",), (("k", 1), ("max_errors", 1))),
+        ), "mem")
+        close_key = bytes([0]) + PATTERN[1:]
+        first = Record(1, PATTERN, 0)
+        for second, expected in ((Record(2, PATTERN, 0), False),
+                                 (Record(2, close_key, 0), True)):
+            with self.subTest(expected=expected):
+                result = graph.evaluate({"cue": PATTERN, "_records": (first, second)})
+                self.assertEqual(result.eligible, expected)
+                self.assertEqual(len(result.ports["mem.hits"].value), 1)
+
+    def test_malformed_key_cannot_admit(self):
+        graph = HeterogeneousGraph((
+            HeteroNode("cue", "input_bytes"),
+            HeteroNode("mem", "memory_admit", ("cue",)),
+        ), "mem")
+        with self.assertRaisesRegex(ValueError, "32 binary coordinates"):
+            graph.evaluate({"cue": PATTERN, "_records": (Record(1, b"", 0),)})
+
     def test_homogeneous_baselines_err_on_table(self):
         rows, summary = experiment()
         self.assertEqual(summary["hetero_correct"], summary["cases"])
+        self.assertEqual(summary["direct_conjunction_correct"], summary["cases"])
+        self.assertTrue(all(row["direct_conjunction"] == row["hetero"] for row in rows))
         self.assertFalse(summary["thce_in_composition"])
         for name in BASELINES:
             self.assertGreaterEqual(summary["baseline_mistakes"][name], 1)

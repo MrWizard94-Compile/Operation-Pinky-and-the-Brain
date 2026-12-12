@@ -74,7 +74,8 @@ def choose(records, cue, k, max_errors):
     hits = []
     count = 0
     for record in records:
-        distance = sum(a != b for a, b in zip(record.key, cue) if b != 2)
+        key = validate_key(record.key)
+        distance = sum(a != b for a, b in zip(key, cue) if b != 2)
         count += 1
         if distance <= max_errors:
             insort(hits, Hit(distance, record.id, record.value))

@@ -12,21 +12,12 @@ import tempfile
 import time
 
 from composition_experiment import fixtures
-from heterogeneous_graph import default_neural_graph, high_score_parameters
+from heterogeneous_graph import default_neural_graph, exact_memory_admission, high_score_parameters
 from memory_ledger import Ledger
 from native_memory import persist_child, retrieve
 from native_symbolic import native_cnf, native_horn
 from reference_graph import Graph
 from symbolic_reasoning import CNF, Horn, closure_oracle, cnf_oracle, infer, replay, solve
-
-
-def memory_admit(hits, cue, require_value=0):
-    return (
-        cue.count(2) == 0
-        and len(hits) == 1
-        and hits[0].distance == 0
-        and hits[0].value == require_value
-    )
 
 
 def neural_admit(cue, threshold=0.9):
@@ -60,7 +51,7 @@ def compose_native(cli, directory, label, cue, records, field_bundle):
     hits, batches = retrieve(cli, directory, label + "-memory", restored, cue, 2, 0)
     if hits != ledger.recall(cue, 2, 0)["hits"]:
         raise ValueError("native memory admission parity")
-    mem_ok = memory_admit(hits, cue)
+    mem_ok = exact_memory_admission(hits, cue, require_value=0)
     neu_ok, score = neural_admit(cue)
     fld_ok, feature = field_admit(field_bundle)
     flags = (mem_ok, neu_ok, fld_ok)

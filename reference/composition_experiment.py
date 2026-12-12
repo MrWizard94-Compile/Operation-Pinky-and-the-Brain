@@ -6,11 +6,9 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import asdict
 
 from conventional_field import analytic_phase_field, zero_amplitude_field
 from heterogeneous_graph import (
-    CompositionResult,
     HeterogeneousGraph,
     HeteroNode,
     composition_template,
@@ -57,15 +55,19 @@ def fixtures(seed):
     return cases
 
 
-def run_hetero(case):
-    label, cue, records, field, neural, expected = case
-    graph = composition_template()
-    result = graph.evaluate({
+def case_bindings(case):
+    _, cue, records, field, neural, _ = case
+    return {
         "cue": cue,
         "neural_bundle": neural,
         "field_bundle": field,
         "_records": records,
-    })
+    }
+
+
+def run_hetero(case):
+    label, *_, expected = case
+    result = composition_template().evaluate(case_bindings(case))
     if result.eligible != expected:
         raise AssertionError(f"{label}: hetero eligible={result.eligible} expected={expected}")
     return result
@@ -112,7 +114,7 @@ def baseline_symbolic_only(case):
         HeteroNode("c", "input_bool"),
         HeteroNode("gate", "horn", ("a", "b", "c")),
     ), "gate")
-    # Always feeds true facts — strong homogeneous symbolic that ignores evidence.
+    # This baseline receives constant facts and does not consult the mechanisms.
     return graph.evaluate({"a": True, "b": True, "c": True, "_records": records}).eligible
 
 
@@ -124,10 +126,18 @@ BASELINES = {
 }
 
 
+def direct_conjunction_graph():
+    parent = composition_template()
+    inputs = parent.nodes[-2].args
+    return HeterogeneousGraph(parent.nodes[:-2] + (HeteroNode("gate", "and", inputs),), "gate")
+
+
 def experiment():
     start = time.perf_counter()
     rows = []
     baseline_mistakes = {name: 0 for name in BASELINES}
+    control = direct_conjunction_graph()
+    direct_correct = 0
     hetero_correct = 0
     total = 0
     for seed in SEEDS:
@@ -137,6 +147,8 @@ def experiment():
             expected = case[5]
             result = run_hetero(case)
             hetero_correct += int(result.eligible == expected)
+            direct_vote = control.evaluate(case_bindings(case)).eligible
+            direct_correct += int(direct_vote == expected)
             baseline_votes = {}
             for name, fn in BASELINES.items():
                 vote = fn(case)
@@ -148,6 +160,7 @@ def experiment():
                 case=label,
                 expected=expected,
                 hetero=result.eligible,
+                direct_conjunction=direct_vote,
                 refused=list(result.refused),
                 baselines=baseline_votes,
                 trace=list(result.trace),
@@ -167,16 +180,17 @@ def experiment():
     summary = dict(
         cases=total,
         hetero_correct=hetero_correct,
+        direct_conjunction_correct=direct_correct,
         baseline_mistakes=baseline_mistakes,
         wall_seconds=round(time.perf_counter() - start, 6),
         seeds=list(SEEDS),
         thce_in_composition=False,
-        claim="technical composition necessity on finite table; not scientific superiority",
+        claim="finite eligibility comparison with an information-matched conjunction control",
     )
     print(json.dumps(summary, sort_keys=True), flush=True)
     print(
         f"PASS M5 composition: {hetero_correct}/{total} hetero exact; "
-        f"baseline mistakes {baseline_mistakes}",
+        f"direct conjunction {direct_correct}/{total}; baseline mistakes {baseline_mistakes}",
         flush=True,
     )
     return rows, summary
@@ -196,5 +210,3 @@ def reject_thce_kind():
 if __name__ == "__main__":
     reject_thce_kind()
     experiment()
-
-# M5 composition entry (CI path trigger)

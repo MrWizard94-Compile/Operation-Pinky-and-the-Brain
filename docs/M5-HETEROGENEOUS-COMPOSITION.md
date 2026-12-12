@@ -27,13 +27,13 @@ python -B -W error composition_experiment.py
 python -B -W error native_composition.py --cli /absolute/path/to/aether
 ```
 
-## Honesty boundaries
+## Original acceptance claim boundaries
 
 | Claim class | Status under this contract |
 |---|---|
 | Typed hetero graph executes admitted kinds and refuses THCE kinds | **Technical pass** on accepted tip |
 | Exact eligibility on the 24-case table | **Technical pass** (24/24) |
-| Each homogeneous baseline errs ≥1 time on that table | **Technical necessity on this table only** |
+| Each homogeneous baseline errs ≥1 time on that table | **Technical pass** against the original baseline set |
 | Native memory+Horn+CNF parity for seed-11 | **Technical pass** (8/8) |
 | Heterogeneous architectures are generally superior | **Not claimed** |
 | THCE belongs in the default composition path | **Rejected** by M4 disposition and this contract |
@@ -80,6 +80,27 @@ Exact tip [`f494f334728a1a13d351b7167ac6dc43c8ce54a0`](https://github.com/MrWiza
 - C5 PASS: native memory+Horn/CNF seed-11 8/8; host neural/field explicit.
 - C6 PASS: all inherited M1–M4 jobs green with M5 steps on tip.
 
-**Technical acceptance of the bounded composition study is distinct from scientific acceptance of a general superiority claim.** Necessity holds for this finite table only. THCE remains experimental with no privileged status; conventional field operators stay preferred where semantics match. No AGI, production runtime, unrestricted editor, or sister-repo mutation claimed. Full Constitution adoption, installed mirror certification, enforceable branch-budget ruleset proof, and independent steward review remain open as for M1–M4.
+The original run established bounded technical composition and accuracy against the four declared baselines. The subsequent matched control addresses whether the same admission signals need Horn/CNF orchestration. THCE remains experimental with no privileged status; conventional field operators stay preferred where semantics match. No AGI, production runtime, unrestricted editor, or sister-repo mutation claimed. Full Constitution adoption, installed mirror certification, enforceable branch-budget ruleset proof, and independent steward review remain open as for M1–M4.
 
 [Workflow record](M5-WORKFLOW-RECORD.json) is structurally consistent **partial** (governance stages open), not a full constitutional completion certificate. Documentation-only closeout preserves the accepted runtime tip: workflow path filters do not trigger merely from README/docs edits. M6 governed mutation is not started here.
+
+## Follow-up control and admission checks
+
+The original run remains the historical record for C1–C6. A follow-up
+compares a direct Boolean conjunction against the Horn/CNF graph on the same
+24 fixtures. Both paths receive the same bindings and evaluate the same
+memory, neural and field admission operators. Record accuracy and per-case
+decisions for both paths. Treat a tie as evidence that this table does not
+demonstrate a need for Horn/CNF orchestration.
+
+The follow-up also requires two negative controls outside the original
+fixture table. Two identical full keys must be refused with a one-result
+retrieval limit. An empty record key must be rejected as malformed.
+
+On the follow-up run, direct conjunction and Horn/CNF each scored **24/24**.
+The original baseline mistake counts remained 12, 9, 15 and 21. The
+[per-case results](M5-EMPIRICAL-RESULTS.json) contain both decisions.
+The two memory controls passed at the runtime entry point: duplicate exact
+keys stayed ineligible with one reported hit, and an empty key raised a
+validation error. A single exact hit still admits when a near match also
+exists.
