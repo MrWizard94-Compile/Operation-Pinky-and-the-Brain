@@ -1,0 +1,79 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..3848748 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-12
++
++- RND-DOC-001 requires scale evidence to distinguish aggregate work from connected capacity and describe how much work was independently checked.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..8ba8feb 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,10 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-12 — Scale and coupling (RND-DOC-001)
++
++**Observed gap** — A million exercised neurons across independent four-neuron models can be mistaken for one model trained across a million neurons.
++
++**Meaningful change** — Report aggregate size, dependency boundaries, the largest jointly evaluated unit and the independent verification denominator.
++
++**Falsification** — Ask whether a reviewer can tell a million independent operations from a million participants in a single computation and distinguish three checks from exhaustive verification. If either answer is unclear the report fails.
++
++**Boundary** — Proposed against frozen 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 for Keeper reconciliation with other pending amendments.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/SPECIALIST.md b/law/SPECIALIST.md
+index d7bfa25..bfbd6ca 100644
+--- a/law/SPECIALIST.md
++++ b/law/SPECIALIST.md
+@@ -25,0 +26,8 @@ feasible.
++For scale claims report allocated and exercised counts, the largest unit
++that exchanged information or shared a decision during the measured run,
++and the number of independent units. Name the operation demonstrated at
++each scale. Give the checked count and population for sampled verification.
++A total across independent runs supports an aggregate throughput claim
++only to the extent that elapsed time and completed work were measured.
++It cannot establish capacity for a single coupled problem.
++

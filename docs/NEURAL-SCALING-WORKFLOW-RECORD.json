@@ -1,0 +1,421 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-scaling-2026-12-12",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Dedicated neural scaling and structural plasticity with experiential learning suspended.",
+  "candidate": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director prioritized a dedicated scaling milestone and paused subsequent cognition.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified accepted M7, the frozen Constitution and an isolated distribution. The default Grok client mirror was absent.",
+      "evidence": [
+        "baseline"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed scalar graph, optimizer, VM file services, M6 authorization and M7 dependency boundaries.",
+      "evidence": [
+        "baseline",
+        "source"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Published the independent-bank ladder before testing. The later shared-loss trials are explicitly exploratory.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Added native sparse training, packed state, shared-loss partitioning, M6 edits and a tested offline viewer.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Checked deterministic replays, all 98 host tests, inherited jobs and the partition parity job.",
+      "evidence": [
+        "local",
+        "replay",
+        "staging",
+        "main"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Compared independent Q12, floating-point differences, monolithic graphs, held-out controls and memory before and after packing.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "The full milestone remains open for sustained large-width quality, wider integration, observability and governance.",
+      "evidence": [
+        "main",
+        "source"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified both tested pushes on main, no open pull requests and retirement of the integrated branch.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Keeper integration, default installed mirrors and independent review remain open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "NS-1",
+      "criterion": "Preregistered independent banks pass the four capacity trials under the resource ceilings after packing.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-2",
+      "criterion": "S1 banks improve held-out MSE by at least 20 percent on three seeds and seed 11 resumes exactly.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-3",
+      "criterion": "Manual growth preserves compatible state, pruning restores the parent and M6 refuses damage.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-4",
+      "criterion": "One logical shared-loss update and checkpoint verified at each rung, with monolithic oracle through 10,000.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-5",
+      "criterion": "Inherited checks, native training and coupling jobs pass on both branches.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-6",
+      "criterion": "Demonstrate sustained quality at large widths, broad controls and the remaining Director criteria.",
+      "status": "open",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Partial milestone. Sustained wide learning, general partitioning and scaled integration remain open.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned compiler, CPU runtime and reference dependencies verified.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Warning-strict local and CI acceptance suites completed successfully.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Coverage includes tied gradients, sparse parity, corruption, governance refusals and restoration.",
+      "evidence": [
+        "local",
+        "replay"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Research logs separate registered and exploratory trials and preserve negative results.",
+      "evidence": [
+        "contract",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Trusted layout inputs, private scoped directories, output frames and mutation admission reviewed.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Reruns document host and child high-water marks and the initial memory failure.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Pinned Rust 1.88.0 and Aether 0.37.0 with standard-library Python.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Published trees match reviewed source. Additional integration work is identified.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "CPU only, fixed experiment limits, local execution, no paid inference.",
+      "evidence": [
+        "contract",
+        "main"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Clean archive reproduced four hashes. Coupled runs reproduced four further hashes. Timing variance recorded.",
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "na",
+      "reason": "Existing project code and original tests only. No third-party assets or novel IP claim.",
+      "evidence": []
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "One integrator and one serial staging branch.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Report includes commands, counts, edge cases, numerical limits and follow-up work.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self-audit separates one-step capacity and learning.",
+      "evidence": [
+        "local",
+        "main"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "Director authorized neural scaling and publication with no open pull requests."
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c838be4c486837faf81b01bb0cd5121aee65a187 and frozen Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6."
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3255d5fdc33d086acb3c9b804063f9a2b739bb3d"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be includes the viewer and coupled experiment 1d7313cf366779745ac6e94db5f8bba60ac9b09b on top of aad34371f30af45bad5f0c944e6cfde26082a694. Existing runtime paths unchanged. Gate integrity screen passed."
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "docs/NEURAL-SCALING-RESULTS.json, 98 host tests and Aether release VM. Full coupled ladder, all updated and frozen slots checked."
+    },
+    {
+      "id": "replay",
+      "kind": "runtime",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "Clean archive at aad34371f30af45bad5f0c944e6cfde26082a694 reproduced every bank checkpoint and all three seed scores. Coupled trials matched hashes before and after the added oracle."
+    },
+    {
+      "id": "staging",
+      "kind": "runtime",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985318063 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984711249 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48983931509"
+    },
+    {
+      "id": "main",
+      "kind": "runtime",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985361140 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984903040 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984723589"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "Remote main verified at tested tree. Integrated staging retired. Zero open pull requests."
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "subject": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+      "reference": "docs/NEURAL-SCALING-Keeper.patch proposes evidence requirements for coupled scale claims. Source and evolution guard passed against the frozen version. Pending Keeper review."
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Checked the pinned source and isolated mirror. Default cross-client verification is incomplete.",
+    "Verified every coupled prediction and optimizer lane against a blockwise oracle and flattened smaller graphs.",
+    "Retained overshoot, memory refusal, initializer sensitivity and weaker affine comparisons.",
+    "Verified the three linked candidate pushes and the documented partition boundary."
+  ],
+  "remaining": [
+    "Continuous experiential learning remains suspended.",
+    "Sustained S3 and S4 learning, numerical stability, broader tasks, scaled visualization, CGP and SEF adoption, and automatic structural proposals remain open.",
+    "Cross-client mirrors, branch policy enforcement, independent review and Keeper propagation remain open."
+  ],
+  "publication": {
+    "initial_sha": "c838be4c486837faf81b01bb0cd5121aee65a187",
+    "remote_sha": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+    "commit_sha": "71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      ".github/workflows/neural-coupling.yml",
+      ".github/workflows/neural-report.yml",
+      "docs/NEURAL-SCALING-RESULTS.json",
+      "docs/NEURAL-SCALING.html",
+      "docs/NEURAL-SCALING.md",
+      "experiments/coupled.py",
+      "probes/aether/scaled_neural.ae",
+      "reference/governed_mutation.py",
+      "reference/neural_plasticity.py",
+      "reference/neural_scaling_experiment.py",
+      "reference/scaled_neural.py",
+      "reference/scaling_oracle.py",
+      "reference/test_scaled_neural.py"
+    ]
+  }
+}

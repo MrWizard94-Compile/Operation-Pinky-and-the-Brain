@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**Neural scaling in progress.** Experiential learning remains paused. [Native measurements and limits](docs/NEURAL-SCALING.md) cover three-seed learning and a verified single update on one million connected neurons. The large graph overshot on a two-point probe. A separate experiment exercised one million neurons across independent models. [Raw results](docs/NEURAL-SCALING-RESULTS.json) retain the memory failure and unsuccessful comparisons.
+
 Status: CPU research prototype. **All six bounded M1 technical gates passed** at [accepted implementation `3646900a5659`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7), [run 48695549119](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48695549119): native scalar graph, generalized training and checkpoint restoration, local CGP browser lab, and private Windows SEF execution pilot. Full constitutional adoption and independent steward review remain open; no general production runtime, unrestricted graph editor or desktop installation claimed.
 
 **M2 bounded technical gates passed** at [accepted implementation `3ee5dd1b3127`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739), [run 48804685661](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661). Durable SQLite associative ledger, incomplete/corrupted cue exact ranking, native Aether restoration and all M1 regressions verified; see the M2 closeout.
