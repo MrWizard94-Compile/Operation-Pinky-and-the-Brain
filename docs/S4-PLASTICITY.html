@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WPAI · Structural decisions at S4</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;background:#0d1b24;color:#edf5f7;font:16px/1.52 system-ui;padding:4vw;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.12;letter-spacing:-.035em;margin:16px 0}h2{font-size:21px;margin:0 0 16px}
+header{margin-bottom:30px}section{background:#142a38;border:1px solid #254255;border-radius:14px;padding:22px;margin:18px 0}
+p,small,label,th{color:#bfd0dc}strong,b{color:#6fe6c8}em{font-style:normal;color:#ffbe86}
+strong{font-size:1.35rem}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}small{display:block}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:10px 7px;border-bottom:1px solid #345064}th{font-weight:500}td:first-child,th:first-child{text-align:left}
+select{font:inherit;color:inherit;background:#10212d;padding:8px;border:1px solid #7093a8;border-radius:6px}
+label{display:inline-block;margin:4px 18px 8px 0}input{accent-color:#7de4d1}summary{cursor:pointer;color:#81e2cf}code{overflow-wrap:anywhere}svg{display:block;width:100%}
+</style>
+<header><b>WPAI &nbsp; / &nbsp; M6 × S4 &nbsp; / &nbsp; STRUCTURAL PLASTICITY</b>
+<h1>What changed after growth?</h1>
+<p>One manually proposed rectifier per block. All original weights and optimizer values retained. Compare each proposal with its own parent, then compare learning with the unchanged architecture.</p>
+<label>Experiment <select id="size"><option>10,310 blocks</option><option>17 blocks</option></select></label></header>
+<section><article id="metrics"></article>
+<h2 style="margin-top:24px">M6 decisions</h2>
+<p>Each split counts predictions that differed from the parent. A single mismatch prevents publication. The last row tests removal after one training update.</p>
+<div id="decisions" class="scroll"></div>
+<details><summary>Checkpoint integrity</summary><div id="hashes"></div></details></section>
+<section><h2>Did adding neurons improve accuracy?</h2>
+<p>Lower mean squared error is better. Both models trained on the same 16 examples. Differences compare expanded and static models at update five.</p>
+<div id="scores" class="scroll"></div>
+<p id="outcome"></p></section>
+<section id="fresh"><h2>Fresh examples at full scale</h2>
+<p>The same expanded checkpoint is evaluated on five additional groups. Each mark shows the change in squared error for one example. <b>Below zero favors growth.</b> <em>Above zero favors the static model.</em></p>
+<label>Evaluation seed <select id="seed"></select></label>
+<label><input type="checkbox" id="changed"> Only changed predictions</label>
+<p id="score"></p>
+<svg viewBox="0 0 720 188" role="img" aria-label="Difference in squared error, expanded minus static" id="plot"></svg>
+<details><summary>Inspect individual examples in Q12 units</summary><p>Divide each target and prediction by 4,096 to recover its value.</p>
+<div class="scroll" id="examples"></div></details>
+</section>
+<footer><small>One training seed and one manual growth pattern. The new connections can acquire identical values. These results do not establish learned structural adaptation.</small></footer>
+<script>
+const data={"large":{"blocks":10310,"changed_new_edges":10310,"checkpoint_bytes":32085042,"checkpoint_sha256":"dbbab93ceca5dac33e6a302a16519ed07ab2eb8a03c6e00c32562c5360f038d6","child_cpu_equivalent":2.984,"child_cpu_s":1082.8602,"decisions":[{"accepted":true,"heldout_misses":0,"proposal":"expand","reason":"exact on both splits","validation_misses":0},{"accepted":true,"heldout_misses":0,"proposal":"undo","reason":"exact on both splits","validation_misses":0},{"accepted":false,"heldout_misses":32,"proposal":"damage","reason":"publish requires exact select score","validation_misses":16},{"accepted":false,"heldout_misses":14,"proposal":"prune-learned","reason":"publish requires exact select score","validation_misses":11}],"expanded":{"heldout":0.01966741494834423,"train":0.017988696694374084,"validation":0.02073482796549797},"expanded_connections":3000210,"expanded_neurons":1010380,"expanded_parameters":4010590,"matching_static_after_step":3969350,"original":{"heldout":0.030249668285250664,"train":0.031370848417282104,"validation":0.03704288229346275},"passed":true,"peak_child_rss_kib":236920,"peak_host_rss_kib":287544,"preserved":3969350,"rollback_sha256":"f440a9185168ea8af1f83a1c35f7e1d61676b35f1fdabeb9220f453bda760850","seed":331,"static":{"heldout":0.019649334251880646,"train":0.018026001751422882,"validation":0.020812004804611206},"wall_s":362.8857},"small":{"blocks":17,"changed_new_edges":17,"checkpoint_bytes":53223,"checkpoint_sha256":"c1d2bf8f8b9bff164412d266cad4824d2b87f52097e92cc816000c09d19eedb0","decisions":[{"accepted":true,"heldout_misses":0,"proposal":"expand","reason":"exact on both splits","validation_misses":0},{"accepted":true,"heldout_misses":0,"proposal":"undo","reason":"exact on both splits","validation_misses":0},{"accepted":false,"heldout_misses":32,"proposal":"damage","reason":"publish requires exact select score","validation_misses":16},{"accepted":false,"heldout_misses":14,"proposal":"prune-learned","reason":"publish requires exact select score","validation_misses":11}],"expanded":{"heldout":0.019267937168478966,"train":0.017677582800388336,"validation":0.020734068006277084},"expanded_connections":4947,"expanded_neurons":1666,"expanded_parameters":6613,"matching_static_after_step":6545,"original":{"heldout":0.030939185991883278,"train":0.032083068042993546,"validation":0.038032546639442444},"preserved":6545,"rollback_sha256":"0dbcc57d0ee38de009f044a92ebdcd1cb06f1f9401a9b8f96d584d85ac70ae3d","seed":331,"static":{"heldout":0.019250638782978058,"train":0.01771605759859085,"validation":0.020814232528209686}},"cold":{"extra_q12":{"extra.bias":[0],"extra.out":[-13],"extra.x":[2048],"extra.y":[0]},"native_seed":383,"results":[{"different":11,"expanded":0.018166884779930115,"labels":[3958,598,3705,-1311,3502,3416,19,4961,2561,3162,1079,-1022,1424,2530,-4486,-1633,3925,-3368,94,199,-4540,1104,955,-1229,-582,4411,-163,2298,1700,-3446,-238,1206],"raw_expanded":[4024,576,3675,-1912,3857,2651,131,4060,2508,2724,266,-923,1899,2577,-3705,-996,3710,-3188,-760,387,-3461,225,568,-1553,-1369,4241,-464,2509,1623,-2800,-193,-18],"raw_static":[4024,582,3675,-1912,3857,2651,137,4063,2509,2724,266,-923,1899,2578,-3701,-992,3710,-3186,-760,387,-3456,225,568,-1553,-1369,4241,-464,2509,1627,-2797,-193,-18],"seed":383,"static":0.018207760527729988},{"different":13,"expanded":0.0258173868060112,"labels":[2583,206,-631,-1039,-1668,283,1511,-3838,-2930,-3544,2814,-3779,-1439,3901,-82,79,-2400,3781,4726,1342,4792,2951,2606,3712,-1569,-3318,-2030,-3175,2249,-82,3921,-1604],"raw_expanded":[1891,-1147,-1345,-1897,-2271,-321,718,-3049,-2148,-2436,3294,-3171,-2188,3384,152,-523,-2432,3730,4460,404,4716,2697,1650,4011,-896,-3142,-1666,-2137,2288,621,3998,-2250],"raw_static":[1891,-1147,-1345,-1897,-2271,-321,718,-3045,-2145,-2431,3294,-3168,-2188,3384,157,-523,-2431,3730,4460,404,4716,2699,1650,4011,-894,-3140,-1664,-2133,2289,622,3998,-2250],"seed":389,"static":0.02589515410363674},{"different":9,"expanded":0.0228525772690773,"labels":[-1592,-3483,-815,395,3842,2823,1280,2237,734,809,3858,1214,5425,916,914,3371,1207,-1470,-202,4308,-2797,2949,-389,-713,3700,1213,1372,3039,-278,110,1094,-250],"raw_expanded":[-2089,-2409,-376,843,3978,3107,390,2538,1198,117,4133,1171,4230,825,-548,3134,397,-1805,-1194,3431,-2141,3182,-489,-1298,3696,1582,1262,3123,193,-301,55,-578],"raw_static":[-2089,-2404,-371,845,3978,3107,390,2538,1200,117,4133,1171,4234,825,-548,3135,397,-1805,-1194,3436,-2138,3182,-489,-1298,3696,1582,1262,3123,196,-301,55,-578],"seed":397,"static":0.02286534383893013},{"different":15,"expanded":0.023787248879671097,"labels":[-400,957,476,1333,5010,-3450,-2664,-2784,4376,2906,4411,4477,1625,161,2252,-2119,-2448,768,1294,140,-2100,234,1664,-3016,-809,1527,3013,1577,162,-1478,-3021,2453],"raw_expanded":[302,461,829,1965,4078,-2493,-2339,-2952,3441,1953,3576,3679,786,718,1908,-1344,-1934,1135,1644,246,-1526,-806,1117,-2795,-1417,563,2728,1847,-782,-1696,-3132,2243],"raw_static":[304,461,829,1965,4081,-2489,-2337,-2952,3446,1953,3580,3682,786,720,1913,-1340,-1932,1135,1644,252,-1524,-806,1117,-2793,-1417,563,2728,1847,-782,-1696,-3131,2243],"seed":401,"static":0.023781297728419304},{"different":17,"expanded":0.03352069668471813,"labels":[-4010,-1283,-2121,348,-3160,1581,-428,-1593,-1409,5277,-4023,-1092,-2586,3617,1615,5356,3930,870,-2000,-4648,-2323,257,442,-3357,2255,2161,2403,414,1829,3312,-2744,160],"raw_expanded":[-2759,-1598,-1185,-803,-2176,1588,-61,-1547,-621,4176,-3520,-521,-1637,2944,1587,4307,3979,-233,-1150,-3433,-2636,-344,1126,-2248,2026,1318,2798,382,1538,2884,-1941,-707],"raw_static":[-2754,-1598,-1182,-803,-2171,1588,-61,-1546,-619,4180,-3517,-517,-1633,2949,1587,4310,3979,-233,-1147,-3427,-2636,-344,1126,-2244,2026,1318,2798,382,1544,2888,-1935,-707],"seed":409,"static":0.033625250682234764}],"sha256":"dbbab93ceca5dac33e6a302a16519ed07ab2eb8a03c6e00c32562c5360f038d6","wall_s":92.46550289200013}};
+const el=id=>document.getElementById(id),fmt=x=>x.toFixed(8),n=x=>x.toLocaleString('en-US');
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function show(){
+ const r=el('size').selectedIndex?data.small:data.large;
+ el('fresh').hidden=r===data.small;
+ el('metrics').innerHTML=[['Neurons after growth',r.expanded_neurons],['Retained pairs',r.preserved],['New parameters',r.expanded_parameters-r.preserved],['New edges trained',r.changed_new_edges]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+n(v)+'</strong></div>').join('');
+ const proposal={'expand':'Add units','undo':'Undo immediately','damage':'Overwrite output bias','prune-learned':'Prune after training'};
+ el('decisions').innerHTML=table(['Edit','Validation / 16','Held out / 32','Decision'],r.decisions.map(d=>[proposal[d.proposal],d.validation_misses,d.heldout_misses,d.accepted?'<b>Accepted</b>':'<em>Rejected</em>']));
+ el('hashes').innerHTML='<p>Rollback SHA-256</p><code>'+r.rollback_sha256+'</code><p>Expanded SHA-256 · '+n(r.checkpoint_bytes)+' bytes</p><code>'+r.checkpoint_sha256+'</code>';
+ el('scores').innerHTML=table(['Split','Original · 4','Static · 5','Expanded · 5','Difference'],['train','validation','heldout'].map(s=>[s,...[r.original,r.static,r.expanded].map(m=>fmt(m[s])),fmt(r.expanded[s]-r.static[s])]));
+ const d=r.expanded.heldout-r.static.heldout;
+ el('outcome').textContent='Held-out error '+(d===0?'was identical.':(d<0?'decreased':'increased')+' by '+Math.abs(d/r.static.heldout*100).toFixed(3)+'% relative to the static model.')+' All '+n(r.matching_static_after_step)+' original parameter and momentum pairs still matched the static model after training.';
+}
+const samples=data.cold.results;
+el('seed').innerHTML=samples.map(r=>'<option>'+r.seed+'</option>').join('');
+function draw(){
+ const r=samples[el('seed').selectedIndex];
+ const rows=r.labels.map((t,i)=>{const a=r.raw_static[i],b=r.raw_expanded[i];return [i+1,t,a,b,((b-t)**2-(a-t)**2)/4096**2]});
+ const scale=Math.max(1e-10,...rows.map(a=>Math.abs(a[4])));
+ const shown=rows.filter(a=>!el('changed').checked||a[2]!==a[3]);
+ el('score').textContent=r.different+' of 32 predictions changed. Group MSE was '+fmt(r.static)+' for static and '+fmt(r.expanded)+' for expanded.';
+ el('examples').innerHTML=table(['Example','Target','Static','Expanded','Error change'],shown.map(a=>[...a.slice(0,4),fmt(a[4])]));
+ const label=(x,y,v)=>'<text text-anchor="middle" fill="#bfd0dc" x="'+x+'" y="'+y+'" font-size="12">'+v+'</text>';
+ el('plot').innerHTML='<path stroke="#69828f" d="M85 82H712"/>'+label(41,20,fmt(scale))+label(41,86,'0')+label(41,157,fmt(-scale))+shown.map(([id,t,a,b,d])=>{let x=78+id*19.5,y=82-68*d/scale;return '<line x1="'+x+'" x2="'+x+'" y1="82" y2="'+y+'" stroke="#95aebb"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(d<0?'#6fe6c8':d>0?'#ffbe86':'#95aebb')+'"><title>Example '+id+' · '+fmt(d)+'</title></circle>'+label(x,178,id)}).join('');
+}
+el('size').onchange=show;el('seed').onchange=el('changed').onchange=draw;show();draw();
+</script></html>

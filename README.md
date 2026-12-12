@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**[Governed S4 growth](docs/S4-PLASTICITY.md)** · [Decision inspector](docs/S4-PLASTICITY.html) · [Expanded checkpoint](docs/s4-expanded-5.bin.xz). Manual growth reached 1,010,380 neurons and preserved all original parameter and optimizer pairs. The static and expanded models traded small advantages across evaluation sets.
+
 **[Independent million-neuron training](docs/S4-INDEPENDENT.md)** · [Offline inspector](docs/S4-INSPECTOR.html) · [Trained checkpoint](docs/s4-10310-4.bin.xz). Four updates changed 3,017,908 of 3,969,350 parameters. A cold restart reproduced the final checkpoint. This single-seed capacity result leaves broader learning and structural adaptation open.
 
 [Twelve-update convergence study](docs/BLOCK-CONVERGENCE.md) · [Offline inspector](docs/BLOCK-CONVERGENCE.html) · [16 final checkpoints](docs/convergence-final.zip). Better initialization decreased error across six paired trials. In a one-seed follow-up, 100,007 neurons reached 0.007594 held-out MSE while 97 reached 0.006687.
