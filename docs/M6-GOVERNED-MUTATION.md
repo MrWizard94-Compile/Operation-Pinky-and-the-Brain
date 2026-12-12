@@ -79,5 +79,4 @@ snapshot isolation and scoring order.
 
 The [workflow record](M6-WORKFLOW-RECORD.json) identifies the tested candidate
 and separates its technical acceptance from broader project adoption,
-installed mirror verification and independent steward review. M7 remains the
-next charter milestone.
+installed mirror verification and independent steward review. The next charter milestone is tracked in the [M7 closeout](M7-SIMULATED-EMBODIMENT.md).

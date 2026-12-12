@@ -1,0 +1,401 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "pinky-M7-2026-12-12",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Continue the Pinky research work with M7 bounded simulated embodiment under E1\u2013E5. CPU-only synthetic corridor with no external actions.",
+  "candidate": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Moved from M6 closeout to the next charter milestone under the Director's continuation.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Inspected the exact accepted M6 baseline and verified the frozen law source.",
+      "evidence": [
+        "baseline",
+        "law"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed the M6 governor, M5 controls and project charter before choosing the bounded host simulation.",
+      "evidence": [
+        "baseline",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Published E1\u2013E5, fixed fixtures, limits and independent oracle before implementation.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Implemented the governed episode entry, actuator, experiment and reference workflow step.",
+      "evidence": [
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Passed the local suite, a clean GitHub checkout reproduction and all five GitHub jobs on each branch.",
+      "evidence": [
+        "source",
+        "local",
+        "staging-ci",
+        "main-ci"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Audited the control tie, 132 blocked requests, zero unauthorized crossings and exact replay.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "open",
+      "reason": "Technical evidence packaged. Project-wide adoption and independent steward review remain open.",
+      "evidence": [
+        "source",
+        "main-ci",
+        "law"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified fast-forward publication of the exact tested implementation on main.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Keeper review of the staged continuation amendment and installed mirror certification remain open.",
+      "evidence": [
+        "evolution",
+        "branches",
+        "law"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "E1",
+      "criterion": "M6 publishes the exact parent and refuses the raised threshold on held-out evaluation.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "E2",
+      "criterion": "Fresh per-tick admission and bounded host actuation enforce request, barrier and terminal rules.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "E3",
+      "criterion": "Each of 27 trajectories per controller matches the independent oracle and exact replay.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "E4",
+      "criterion": "Information-matched and repeated-action controls are recorded with zero unauthorized crossings.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "id": "E5",
+      "criterion": "Report matches byte for byte within 120 s and 128 MiB RSS; all five inherited CI jobs pass.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "All five scoped acceptance items passed.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned runtime dependencies exercised by inherited CI jobs.",
+      "evidence": [
+        "main-ci",
+        "law"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Warnings were treated as errors locally and required CI jobs passed.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Boundary, authority, recovery, oracle and malformed-input regressions passed.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Project contract, report and closeout reflect the verified results.",
+      "evidence": [
+        "contract",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Trusted host owns publication and actuator; motion requests are closed and validated.",
+      "evidence": [
+        "source",
+        "local"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Time and peak memory observed within the declared limits.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Standard-library Python and inherited pinned toolchains exercised.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Observed published tree matched the reviewed candidate.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Finite CPU work performed within declared resource and cost limits.",
+      "evidence": [
+        "contract",
+        "local"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Independent clean replay and CI both regenerated equivalent report bytes.",
+      "evidence": [
+        "source",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "na",
+      "reason": "No new third-party files, dependency, asset or invention claim.",
+      "evidence": []
+    },
+    {
+      "item": 13,
+      "status": "na",
+      "reason": "One integrator performed the work with an unoccupied staging slot.",
+      "evidence": []
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Commands, limits, exact run links and path inventory are recorded.",
+      "evidence": [
+        "source",
+        "publication",
+        "main-ci"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "The audit identifies the evidence actually observed and its limits.",
+      "evidence": [
+        "local",
+        "main-ci"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "Director requested continuation from the M6 closeout. Standing repository publication scope applies."
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/159f367c227371cfce157f4eeb5c3fa117c9a5a3; published before implementation and observations."
+    },
+    {
+      "id": "law",
+      "kind": "source",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "validate-source.py and check-frozen-load.py --sha 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 passed on all 26 binding files."
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d9c6e4aa23d7fc701a6b2ad020cff23b7ce3f95b"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee46e86c4c778f56c8b662898feb2124ea1cf387; clean GitHub staging worktree matched the reviewed tree and regenerated the results byte for byte. diff --check and check-gate-integrity.py passed."
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "CPython 3.12.16 on Linux. python -B -W error -m unittest discover -s reference -q passed 86 tests. The embodiment experiment took 0.344 s at 14208 KiB peak child RSS. docs/M7-EMPIRICAL-RESULTS.jsonl retained all traces."
+    },
+    {
+      "id": "staging-ci",
+      "kind": "runtime",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48955886079"
+    },
+    {
+      "id": "main-ci",
+      "kind": "runtime",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48956463564"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee46e86c4c778f56c8b662898feb2124ea1cf387"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "Hosting API verified main only and zero open PRs. Installed mirror certification and a branch-creation ruleset remain open."
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "subject": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+      "reference": "Continuing v7.18.0 invocation retains the previously validated v7.18.1 verification-backed authorization proposal for Keeper. Patch SHA-256 6481750602137a4e524466e6eb9fa2bba144cd6f860b294f8304bab0cdcc2244."
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "The exact baseline and canonical law were verified.",
+    "The fixed contract was published before execution.",
+    "The independent oracle and retained controls reproduce the finite result.",
+    "The exact candidate passed both CI runs. The measured loop is Python simulation."
+  ],
+  "remaining": [
+    "Keeper review and propagation of the staged Constitution proposal.",
+    "Project-wide governance adoption and enforceable branch-budget configuration.",
+    "Installed mirror certification and independent steward review."
+  ],
+  "publication": {
+    "initial_sha": "d9c6e4aa23d7fc701a6b2ad020cff23b7ce3f95b",
+    "remote_sha": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+    "commit_sha": "ee46e86c4c778f56c8b662898feb2124ea1cf387",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee46e86c4c778f56c8b662898feb2124ea1cf387",
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      "README.md",
+      "docs/M7-EMPIRICAL-RESULTS.jsonl",
+      "docs/M7-SIMULATED-EMBODIMENT.md",
+      "reference/embodiment.py",
+      "reference/embodiment_experiment.py",
+      "reference/governed_mutation.py",
+      "reference/mutation_experiment.py",
+      "reference/test_embodiment.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

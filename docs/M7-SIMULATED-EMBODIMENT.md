@@ -65,7 +65,7 @@ a final summary with the tick field order. Each controller matched the
 independent trajectory oracle and its own exact replay on 27/27 episodes.
 Six episodes reached the goal. All 21 persistent refusals ended at the barrier.
 The three recovery cases resumed on the first valid reading after two waits.
-Both feedback controllers had zero blocked requests and identical traces.
+Both feedback controllers had zero blocked requests and identical motion and admission traces.
 Repeated advance had 132 requests blocked by the same actuator. All three
 controllers recorded zero unauthorized crossings.
 
@@ -77,3 +77,13 @@ on Linux with Python 3.12.16.
 
 The comparison establishes finite feedback behavior under a simulated
 actuator. Direct conjunction matched Horn/CNF for this task.
+
+## Technical acceptance
+
+[Preregistration](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/159f367c227371cfce157f4eeb5c3fa117c9a5a3) preceded implementation.
+[Candidate `ee46e86c4c77`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee46e86c4c778f56c8b662898feb2124ea1cf387) passed all five jobs on
+[staging](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48955886079) and [main](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48956463564). The reference job also
+verified the report byte for byte and checked the 120 s and 128 MiB
+limits. The other jobs cover the inherited pinned Aether, THCE, CGP and
+SEF paths. See the [workflow record](M7-WORKFLOW-RECORD.json) for evidence
+and outstanding project-wide governance items.
