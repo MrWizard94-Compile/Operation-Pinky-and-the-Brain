@@ -94,3 +94,16 @@ jobs:
               raise ValueError('graph windows')
           print('cases',len(cases),'calls',d['calls'],'rss',d['rss'],'seconds',d['seconds'])
           PY
+      - name: Compare G1 identities, receipts and acknowledged states with published observations
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/binding.json" <<'PY'
+          import json, pathlib, sys
+          def outcomes(path):
+              data = json.loads(pathlib.Path(path).read_text())
+              return (data['build'], data['controls'], data['calls'],
+                      [{k:v for k,v in r.items() if k not in ('metrics','exit_ns','cold_ns')}
+                       for r in data['cases']])
+          if outcomes(sys.argv[1]) != outcomes('docs/convergence/results.json'):
+              raise ValueError('G1 published state mismatch')
+          PY

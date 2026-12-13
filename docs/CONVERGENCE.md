@@ -130,3 +130,127 @@ failed with the same join diagnostic when a conditional consumed values
 using move on one path. Borrowing those inputs on both paths verified.
 Preserve this ownership check. No legacy transport limit changed. The
 two new entry points alone admit up to 768 bytes for paired proofs.
+
+## G1 results
+
+[Implementation and registration](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b3f087a812d444bd9aed5d43ab9545cac97feaf7)
+· [CI](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49143809769)
+· [Primary evidence](convergence/results.json)
+
+All six M8 workflows passed on the implementation. The clean export
+completed 48 exits, 96 cold starts and nine adversarial controls.
+Each row covers eight private executions. Times are local medians in
+milliseconds including process launch. The first column of times spans
+initialization through exit and includes different amounts of work.
+
+| Exit boundary | Recovery | To exit | First restart | Second restart |
+|---|---|---:|---:|---:|
+| Before intent | Empty | 83.7 | 86.7 | 95.9 |
+| After intent | Unresolved | 94.4 | 88.4 | 86.3 |
+| Before commit | Unresolved | 128.2 | 91.8 | 99.5 |
+| After commit | Acknowledge and retire | 125.6 | 140.9 | 102.6 |
+| After acknowledgement | Retire | 148.0 | 140.6 | 96.9 |
+| After retirement | Preserve | 181.4 | 107.5 | 106.1 |
+
+The 24 committed traces (9 retry, 9 branch, 6 solve) matched the
+conventional graph and independent digest calculation exactly. Thirteen
+returned valid configurations and eleven exhausted the search. The
+remaining 24 requests had no committed trace. No duplicate effect or
+worker file change was observed. Substitution before dispatch, duplicate
+dispatch, changed graph, execution and grant, altered seal, modified
+trace with a recomputed seal, damaged acknowledged proof and worker
+rollback all refused without changing the two files.
+
+18.148 s total. Peak host and child RSS 16,128 and 46,276 KiB, separate
+high-water marks including build. 253 guest calls including controls
+(185 bound transitions, 35 graph issues and 33 fixed calls). VM payload
+105,654 bytes in and 17,608 out, excluding filesystem and process costs.
+The harness additionally launched 144 supervisor processes and five
+build commands. Timings do not establish a speed advantage. Cases vary
+by boundary and graph, so they cannot rank strategies. Direct enumeration
+still solved all feasible requests in [M8-EXEC](M8-EXEC.md).
+
+### Storage and authority
+
+[Native binding](../orchestration/binding.ae) uses SHA-256 over ASCII G1
+and a canonical scope. The first 140 bytes are the existing supervisor
+identity and goal. The rest are the graph header (v1, explicit search,
+no cancellation, 12 tasks maximum, count), 24 constraint bytes and the
+ordered versioned descriptors. IDs are local to a private execution
+directory. Authority is supplied separately from the worker. The host
+stores the initial digest, then Aether recomputes it before preparing
+intent, issuing a graph or accepting recovery. The graph receipt holds
+digest, terminal trace and SHA-256 over both. The native verifier reruns
+the pure graph and checks the entire receipt, including the saved copy
+when acknowledged. The Python oracle checks execution evidence outside
+the guest. It never selects a task or supplies a missing result.
+
+[Storage adapter](../orchestration/binding.py) reads both worker rows
+in one read transaction. runtime.commit adds the receipt in the same
+transaction as a real generation-one M8 witness. That witness preserves
+the existing supervisor protocol at the cost of one extra fixed call.
+The graph executes as one bounded unit. Per-task external effects and
+recovery mid-graph are outside this protocol. The original supervisor
+still owns prepare, acknowledged prefix validation and retirement.
+Supervisor snapshots retain the graph digest and the entire acknowledged
+attachment. Existing legacy databases are not upgraded in place. Run
+only in a new private directory with one trusted writer. Revert by using
+the old entry points and retaining the G1 files separately.
+
+A checksum cannot establish freshness. Recovery trusts the independently
+retained supervisor and caller authority. Missing work with pending
+intent stays unresolved. Never infer safe reissue from that state.
+No simultaneous trusted-store rollback, adversarial filesystem,
+multi-writer, power-loss or distributed exactly-once guarantee. This
+is controlled local execution, without a managed Linux SEF claim.
+
+### Reproduce
+
+From the OPB root on Linux with Python 3.11+, SQLite and cc, use the
+pinned Aether main above in a sibling checkout named m8-aether.
+
+```sh
+python3 -B -W error orchestration/convergence.py --aether ../m8-aether > /tmp/g1.json
+(cd reference && python3 -B -W error -m unittest discover)
+python3 -B -W error -m experiments
+```
+
+The workflow compares the saved deterministic fields to a fresh run.
+Use --dev for seed 103. Metrics tuples are entry, input bytes, output
+bytes, seconds, host KiB and child KiB. Hex fields expose actual scope,
+pre-restart snapshot, worker payload and recovered response. The response
+starts with disposition, phase, acknowledgement and pending generation.
+The worker field starts with the 43-byte M8 witness when present.
+
+### Governance and handoff
+
+[Workflow evidence](convergence/workflow.json) covers the implementation
+freeze. Canonical main 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6, v7.18.0,
+matched all 26 isolated mirror files and manifest hashes. Aether's pin
+and frozen loader hash agree. Historical CGP and SEF pointers do not
+establish current installations. The CLI branch scripts returned gh
+exit 4. Remote inventory is separate from enforcement. All six prior
+M8 records validated structurally as partial. The historical delayed
+gate disclosure remains recorded. No independent maintainer acceptance.
+
+Keeper review queue at this pin, with no upstream action taken
+
+- Group M8, ACK and EXEC as complementary freshness, interruption and
+  owner-restart tests under TEST-DOMAIN-001. Preserve each falsifier.
+- Keep COST, DISK and SEAL distinct for output matching, backing-store
+  evidence and historical reader compatibility.
+- [New isolated proposal](convergence/Keeper.patch) covers OS-specific
+  cleanup claims. All seven patches apply independently with
+  --unidiff-zero and conflict in version metadata. Keeper must reconcile
+  content and assign one accepted version before propagation. The new
+  isolated candidate passed source and evolution checks and the 224-test
+  suite with one platform skip. Canonical check-proposals verified 51
+  entries with one pending cross-OS determinism source, unrelated to
+  this queue. No staged text is accepted law.
+
+**Next OPB implementation** is C1, a read-only CGP replay of these 48
+records with digest mismatch refusal, correct unresolved labels and zero
+worker execution. S1 is prerequisite only for managed Linux execution.
+For later usefulness research, compare retrieval-guided search with
+direct search on naturally recurring constraint families, holding
+verification, search budget and unseen families fixed. No learning enabled.

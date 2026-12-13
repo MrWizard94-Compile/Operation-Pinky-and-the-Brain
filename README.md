@@ -53,6 +53,11 @@ readback left every journal unchanged.
 Three Aether graphs matched independent checks on 48 configuration requests.
 Enumeration alone also solved every feasible request.
 
+[Platform ownership and graph recovery](docs/CONVERGENCE.md) · The supervisor
+now checks a graph and its terminal trace across a restart. In 48 exits,
+24 results survived, 16 intents remained unresolved and eight runs stayed
+empty. No restart changed a worker journal.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run

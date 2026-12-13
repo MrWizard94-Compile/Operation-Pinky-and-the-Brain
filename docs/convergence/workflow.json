@@ -1,0 +1,404 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-g1-2026-12-13",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Consumer audit and G1 terminal attachment through frozen implementation.",
+  "candidate": "b3f087a812d444bd9aed5d43ab9545cac97feaf7",
+  "claim": "partial",
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "reference": "Director consumer convergence directive, OPB only.",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/4f1f87988026cd342945eb5c3eb816a15eba5d8d",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/blob/b3f087a812d444bd9aed5d43ab9545cac97feaf7/docs/CONVERGENCE.md",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/tree/b3f087a812d444bd9aed5d43ab9545cac97feaf7/orchestration",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "reference": "docs/convergence/results.json SHA-256 9ccf575e0ed438e7eb64a1472135785ac94d5b599f06d36622915e71211ffcd2",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "ci",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49143809769",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "pilot",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49143809742",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "cost",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49143809802",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "reference": "docs/CONVERGENCE.md",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b3f087a812d444bd9aed5d43ab9545cac97feaf7",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "reference": "Remote main only, no open PRs. Authenticated branch scripts unavailable.",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "reference": "docs/convergence/Keeper.patch applied in isolation.",
+      "subject": "b3f087a812d444bd9aed5d43ab9545cac97feaf7"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director-authorized consumer audit and bounded graph binding.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified six source heads, mirror and prior evidence.",
+      "evidence": [
+        "baseline",
+        "review"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reproduced Aether and SEF issues and identified existing platform support.",
+      "evidence": [
+        "source",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Registered 48 fresh cases, budgets and six exits before primary.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Published native attachment protocol, adapters and CI.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Clean archive, repeated local run and six CI workflows passed.",
+      "evidence": [
+        "local",
+        "ci",
+        "cost",
+        "pilot"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Reviewed substitution, replay, trust and operational gaps.",
+      "evidence": [
+        "local",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Partial assessment across 15 items.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified remote tree 53378a49bcb67cfbecc61eb60584c7b5bd9ab432.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Keeper, wider installations and branch enforcement open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "G1-1",
+      "criterion": "48 exits and 96 cold starts with 16 unresolved, 8 empty, 24 acknowledged",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "G1-2",
+      "criterion": "Nine refusal controls preserve worker and supervisor",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "G1-3",
+      "criterion": "24 committed traces match conventional reference and independent seals",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "G1-4",
+      "criterion": "All resource budgets, frozen regressions and prior workflows",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Bounded integration passed, governance partial.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned guest hashes recorded.",
+      "evidence": [
+        "source",
+        "local"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Branch enforcement unverified.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Independent graph, mask and receipt parity plus recovery.",
+      "evidence": [
+        "local",
+        "pilot"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Storage assumptions and process lifetimes documented.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Private synthetic data and fixed commands only.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Measured launch, time, RSS and wire budgets.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Linux trusted CPU only, no SEF route enabled.",
+      "evidence": [
+        "local",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Clean implementation export passed.",
+      "evidence": [
+        "publication",
+        "local"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No external model calls or purchases.",
+      "evidence": [
+        "local",
+        "authority"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Repeat matched deterministic fields.",
+      "evidence": [
+        "local",
+        "ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Existing Aether supervisor, registry and storage reused.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Expected-parent publication with no sibling writes.",
+      "evidence": [
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Matrix, experiments, commands and next consumer published.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Reviewed negative controls and open obligations.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Verified 26-file isolated mirror.",
+    "Independent reference and second run matched.",
+    "Direct enumeration finding retained."
+  ],
+  "remaining": [
+    "Branch enforcement, wider mirrors and independent Keeper acceptance.",
+    "Single generation and private trusted stores only.",
+    "Managed Linux qualification remains open."
+  ],
+  "publication": {
+    "initial_sha": "4f1f87988026cd342945eb5c3eb816a15eba5d8d",
+    "remote_sha": "b3f087a812d444bd9aed5d43ab9545cac97feaf7",
+    "commit_sha": "b3f087a812d444bd9aed5d43ab9545cac97feaf7",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b3f087a812d444bd9aed5d43ab9545cac97feaf7",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/m8-exec.yml",
+      "docs/CONVERGENCE.md",
+      "docs/convergence/branch.ae.txt",
+      "docs/convergence/development.json",
+      "orchestration/binding.ae",
+      "orchestration/binding.py",
+      "orchestration/convergence.py",
+      "orchestration/persistent.py",
+      "orchestration/runtime.py"
+    ]
+  }
+}
