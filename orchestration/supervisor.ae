@@ -1,0 +1,185 @@
+# Identity: protocol, supervisor, execution, capability version, policy ID,
+# six controls and 129-byte goal. Two copies: external authority and saved.
+# Commands: 1 prepare, 2 inspect/reconcile, 3 retire.
+weave supervise [borrow packet: Bytes] -> Bytes:
+  bind mutable empty <- bytes ""
+  bind mutable status <- 0
+  bind mutable both <- 0
+  bind mutable b <- 0
+  bind mutable a <- 0
+  bind mutable prefix <- bytes ""
+  bind mutable worker <- bytes ""
+  bind mutable old <- bytes ""
+  bind mutable end <- 0
+  bind mutable total <- 0
+  bind mutable n <- 0
+  bind mutable past <- 0
+  bind mutable tick <- 0
+  bind mutable receipt <- bytes ""
+  bind mutable history <- bytes ""
+  bind mutable events <- bytes ""
+  bind mutable max_tick <- 0
+  bind mutable next <- 0
+  bind mutable count <- 0
+  bind mutable intent <- 0
+  bind mutable ack <- 0
+  bind mutable phase <- 0
+  bind mutable id <- 0
+  bind mutable valid <- 0
+  bind mutable goal <- bytes ""
+  bind mutable auth <- 0
+  bind mutable limits <- bytes ""
+  bind mutable suffix <- bytes ""
+  bind mutable grants <- bytes ""
+  bind mutable policy <- 0
+  bind mutable cap <- 0
+  bind mutable run <- 0
+  bind mutable owner <- 0
+  bind mutable version <- 0
+  bind mutable equal <- 0
+  bind mutable saved <- bytes ""
+  bind mutable current <- bytes ""
+  bind mutable op <- 0
+  bind size <- extent borrow packet
+  bind mutable error <- 0
+  bind mutable result <- bytes ""
+  choose less size 285:
+    revise error <- 40
+  choose less 579 size:
+    revise error <- 40
+  choose same error 0:
+    revise op <- octet borrow packet 0
+    revise current <- slice borrow packet 1 141
+    revise saved <- slice borrow packet 141 281
+    revise equal <- call identical borrow current borrow saved
+    revise version <- octet borrow current 0
+    revise owner <- octet borrow current 1
+    revise run <- octet borrow current 2
+    revise cap <- octet borrow current 3
+    revise policy <- octet borrow current 4
+    revise grants <- slice borrow current 5 11
+    revise suffix <- bytes "0300"
+    revise limits <- fuse borrow grants borrow suffix
+    revise auth <- call authorize borrow limits
+    revise goal <- slice borrow current 11 140
+    revise valid <- call admit borrow goal
+    revise id <- octet borrow goal 1
+    revise phase <- octet borrow packet 281
+    revise ack <- octet borrow packet 282
+    revise intent <- octet borrow packet 283
+    revise count <- octet borrow packet 284
+    choose same equal 0:
+      revise error <- 41
+    choose same version 1:
+      choose same cap 1:
+        choose same run id:
+          choose same owner 0:
+            revise error <- 41
+        otherwise:
+          revise error <- 41
+      otherwise:
+        revise error <- 41
+    otherwise:
+      revise error <- 41
+    choose same policy 1:
+      choose less 0 auth:
+        revise error <- 41
+    otherwise:
+      revise error <- 41
+    choose less 0 valid:
+      revise error <- 41
+    choose less 3 ack:
+      revise error <- 42
+    choose less 3 count:
+      revise error <- 42
+    revise next <- sum ack 1
+    revise max_tick <- ack
+    choose same phase 0:
+      choose less 0 intent:
+        revise error <- 42
+    otherwise:
+      choose same phase 1:
+        revise max_tick <- next
+        choose same next intent:
+          choose less 3 next:
+            revise error <- 42
+        otherwise:
+          revise error <- 42
+      otherwise:
+        choose same phase 2:
+          choose same intent ack:
+            choose same ack 0:
+              revise error <- 42
+          otherwise:
+            revise error <- 42
+        otherwise:
+          revise error <- 42
+    choose less count ack:
+      revise error <- 43
+    choose less max_tick count:
+      revise error <- 43
+    revise events <- bytes ""
+    revise history <- bytes ""
+    revise receipt <- bytes ""
+    revise tick <- 0
+    revise past <- 285
+    revise n <- 0
+    choose same error 0:
+      while less tick count:
+        revise events <- call advance borrow goal borrow events
+        revise tick <- sum tick 1
+        revise receipt <- call seal borrow goal borrow events tick
+        revise history <- fuse borrow history borrow receipt
+        choose same tick ack:
+          revise n <- extent borrow history
+          revise past <- sum past n
+      revise total <- extent borrow history
+      revise end <- sum past total
+      choose same end size:
+        revise old <- slice borrow packet 285 past
+        revise worker <- slice borrow packet past end
+        revise prefix <- slice borrow history 0 n
+        revise a <- call identical borrow old borrow prefix
+        revise b <- call identical borrow worker borrow history
+        revise both <- product a b
+        choose same both 0:
+          revise error <- 44
+      otherwise:
+        revise error <- 44
+    revise status <- 0
+    choose same error 0:
+      choose same op 1:
+        choose same phase 0:
+          choose less ack 3:
+            revise phase <- 1
+            revise intent <- next
+          otherwise:
+            revise error <- 45
+        otherwise:
+          revise error <- 45
+      otherwise:
+        choose same op 2:
+          choose same phase 1:
+            choose same count intent:
+              revise ack <- count
+              revise phase <- 2
+            otherwise:
+              revise status <- 1
+        otherwise:
+          choose same op 3:
+            choose same phase 2:
+              revise phase <- 0
+              revise intent <- 0
+            otherwise:
+              revise error <- 45
+          otherwise:
+            revise error <- 45
+      revise result <- append borrow result status
+      revise result <- append borrow result phase
+      revise result <- append borrow result ack
+      revise result <- append borrow result intent
+      revise result <- fuse borrow result borrow history
+  choose less 0 error:
+    revise empty <- bytes ""
+    revise result <- append borrow empty error
+  yield move result

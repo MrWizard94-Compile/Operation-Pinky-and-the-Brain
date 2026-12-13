@@ -1,0 +1,40 @@
+name: M8 supervisor and graphs
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'orchestration/**'
+      - 'probes/aether/**'
+      - '.github/workflows/m8-exec.yml'
+      - 'docs/M8-results.json'
+      - 'docs/M8-EXEC.md'
+      - 'docs/M8-exec*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  executive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8d9ec541bdff26c697c367536490dfbc7afc8b2
+          path: upstream-aether
+          persist-credentials: false
+      - name: Kill and cold-start the supervisor
+        run: |
+          set -euo pipefail
+          timeout 680 python3 -B -W error orchestration/restart.py --aether upstream-aether > "$RUNNER_TEMP/restart.json"
+          python3 - "$RUNNER_TEMP/restart.json" <<'PY'
+          import json, pathlib, sys
+          d = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          if len(d['cases']) != 24 or d['calls'] != 210:
+              raise ValueError('restart coverage')
+          PY
