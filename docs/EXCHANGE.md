@@ -52,3 +52,32 @@ Use the pinned CPU VM, 60 seconds per guest, 600 seconds per arm and
 schedule runs and verify arithmetic. Only Aether performs model execution
 for reported arms. Restore the prior checkout to roll back. No upstream
 or remote settings changes.
+
+## Follow-up registration after observing the small models
+
+The linked model beat isolation on the three product draws but missed
+the 25% effect threshold. Only 3, 3 and 0 of 32 cross weights moved.
+The shallow comparison also failed. Both full passes agreed exactly on
+all predictions, training histories, checkpoint hashes and decisions.
+Keep those failures and the original scoring code at
+92896202637500c1a8fe4df3522206ccf41c79d1. The archived trial is in
+[EXCHANGE-RESULTS.json](EXCHANGE-RESULTS.json).
+
+NS-25 tests a specific explanation for weak internal learning. Small
+gradients may vanish in Q12. Compare the original fully Q12 graph with
+fully Q20 arithmetic on the same 1,025 and 10,001 neuron linked graphs.
+Reuse the four signed capacity training examples, zero output weights,
+seed 2027, half momentum and one-eighth rate. Take three updates. Check
+every step against an independent integer calculation, count changed
+weights separately from nonzero velocities, and restore between steps.
+Require more changed cross weights by step three at both widths for
+a precision benefit on movement. Record errors even if training diverges.
+
+Score the final state on four new magnitude pairs with all four signs
+per pair, shared by both widths and precisions. Use the new code commit
+as draw salt and reject any overlap with previous exclusions, the first
+exchange trial and the capacity training points. Use the same sampling
+range as before. Report lower test MSE at both widths separately from
+movement. Compare with the zero predictor. No general learning claim
+from one seed or from repeated training on four points. Same budgets.
+This follow-up is conditional on the first result.
