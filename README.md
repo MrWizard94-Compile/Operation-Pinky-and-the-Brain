@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**[Paged S4 training](docs/PAGED-S4.md)** · [Compare all three pairs](docs/PAGED-S4.html) · [Six trained checkpoints](docs/PAGED-S4.md#download-trained-models). Two replays of 1,010,380 neurons reproduced every checkpoint at under 70 MiB per process. With 1,000,070 neurons trained from scratch, held-out error fell on three seeds. Two beat the 1,552-neuron control. The median 1.01% reduction missed the registered size threshold.
+
 **[Standalone Aether execution](docs/AETHER-EXECUTION.md)** · [Training inspector](docs/AETHER-EXECUTION.html) · [Measurements](docs/AETHER-EXECUTION.json). A verified 96-block training step took 0.978 s versus 2.107 s on the release CLI. At 1,010,380 neurons, held-out MSE fell from 0.01720 at update six to 0.00841 at update ten on one seed. SEF and CGP inspected the added groups. One extended run exceeded its memory budget at update nine.
 
 **[Aether mixed precision](docs/S4-PRECISION.md)** · [Offline inspector](docs/S4-PRECISION.html) · [36 small checkpoints](docs/precision-small.tar.xz). Q20 retained all 24 previously lost gradient signals on the million-neuron model. The added input changes remained below the Q12 projection threshold after one update. Across six small trials, median held-out MSE fell 6.16% relative to Q12.
