@@ -77,3 +77,39 @@ jobs:
         run: |
           export PYTHONPATH=reference:experiments
           timeout 180 python3 -B -W error experiments/independent/check_precision.py --cli "$PWD/upstream-aether/target/release/aether"
+      - name: Compare standalone AETH-v11 kernels with the pinned release CLI
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=reference:experiments
+          vm="$RUNNER_TEMP/aether_vm"
+          cc -std=c99 -O2 -Wall -Wextra -Werror upstream-aether/runtime/aether_vm.c -o "$vm"
+          timeout 180 python3 -B -W error experiments/independent/check_standalone.py --cli "$PWD/upstream-aether/target/release/aether" --vm "$vm" --seed upstream-aether/seed/aether_seed.aeth
+  inspect-ranked-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/WPAI-Shared-Execution-Framework
+          ref: 586f3e060ed14c3e147a684bbbf3b72122bde106
+          path: upstream-sef
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Composable-Game-Platform
+          ref: 91a4c261cc5004dec520fe9eae9a295256b87f61
+          path: upstream-cgp
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - name: Verify ranked checkpoint through SEF and query all groups through CGP
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=reference:experiments
+          receipt="$RUNNER_TEMP/projection.json"
+          python3 -B -W error experiments/independent/check_inspection.py --sef upstream-sef > "$receipt"
+          node --experimental-strip-types experiments/independent/cgp_inspect.mjs upstream-cgp "$receipt" 4ad9cf74e44c0ac55b353ead8d619c3c58943132ab35c8fd9de9525c4bea7d9c

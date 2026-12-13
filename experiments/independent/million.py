@@ -115,6 +115,7 @@ class Tiles:
         return tuple(means), tuple(errors)
 
     def execute(self, state, rows, deadline, train=(), errors=()):
+        started = time.monotonic()
         fine = isinstance(state, Master)
         source = state.masters if fine else state.banks
         count = len(source)
@@ -140,6 +141,7 @@ class Tiles:
             data = source.data[i*bank_size:(i+n)*bank_size]
             return i, self.guest('tile', prefix+data, n*stride, deadline)
 
+        dispatched = time.monotonic()
         learned, parts = bytearray(), []
         starts = iter(range(0, count, self.tile))
         with ThreadPoolExecutor(max_workers=self.workers) as pool:
@@ -154,6 +156,21 @@ class Tiles:
         del learned
         if len(banks) != count or (not train and banks != source):
             raise AssertionError('inference or cardinality')
+        checked = time.monotonic()
+        self.check_banks(state, rows, train, errors, banks, parts)
+        reduced = time.monotonic()
+        means, residuals = self.reduce(parts, rows, deadline)
+        self.phases = dict(prepare_s=dispatched-started, dispatch_s=checked-dispatched,
+                           verify_s=reduced-checked, reduction_s=time.monotonic()-reduced,
+                           tile_calls=(count+self.tile-1)//self.tile,
+                           reduction_calls=math.ceil(len(rows)/max(1, 32768//(count+1))))
+        updated = replace(state, masters=banks) if fine else replace(state, banks=banks)
+        return replace(updated, epoch=state.epoch+int(bool(train))), means, residuals
+
+    def check_banks(self, state, rows, train, errors, banks, parts):
+        fine = isinstance(state, Master)
+        source = state.masters if fine else state.banks
+        count = len(source)
         for i, bank in enumerate(banks):
             if oracle_predictions(state.layout, visible(bank) if fine else bank, rows) != parts[i]:
                 raise AssertionError(('prediction', i))
@@ -167,9 +184,6 @@ class Tiles:
                 local = tuple(Sample(r.features, (s-e,)) for r, s, e in zip(train, scores, errors))
                 if oracle_update(state.layout, before, local, state.rate, 0) != bank:
                     raise AssertionError(('optimizer', i))
-        means, residuals = self.reduce(parts, rows, deadline)
-        updated = replace(state, masters=banks) if fine else replace(state, banks=banks)
-        return replace(updated, epoch=state.epoch+int(bool(train))), means, residuals
 
 
 def trial(vm, directory, count):

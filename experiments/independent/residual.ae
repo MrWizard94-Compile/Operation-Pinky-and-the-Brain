@@ -19,10 +19,7 @@ weave word_bytes [value: Whole] -> Bytes:
     revise word <- -1
   yield pack32 word
 
-weave main [] -> Whole:
-  bind name <- "input.bin"
-  bind destination <- "output.bin"
-  bind data <- call read_bytes borrow name
+weave evaluate [borrow data: Bytes] -> Bytes:
   bind size <- extent borrow data
   bind blocks <- unpack32 borrow data 0
   bind stride <- product blocks 4
@@ -52,4 +49,11 @@ weave main [] -> Whole:
     revise word <- call word_bytes residual
     revise result <- fuse borrow result borrow word
     revise pos <- stop
+  yield move result
+
+weave main [] -> Whole:
+  bind name <- "input.bin"
+  bind destination <- "output.bin"
+  bind data <- call read_bytes borrow name
+  bind result <- call evaluate borrow data
   yield call write_bytes borrow destination borrow result
