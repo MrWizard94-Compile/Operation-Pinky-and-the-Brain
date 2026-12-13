@@ -1,0 +1,41 @@
+name: M8 file-backed recovery
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'orchestration/**'
+      - 'probes/aether/**'
+      - '.github/workflows/m8-disk.yml'
+      - 'docs/M8-results.json'
+      - 'docs/M8-DISK.md'
+      - 'docs/M8-disk*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8d9ec541bdff26c697c367536490dfbc7afc8b2
+          path: upstream-aether
+          persist-credentials: false
+      - name: Check both SQLite schedules on fresh file-backed databases
+        run: |
+          set -euo pipefail
+          timeout 820 python3 -B -W error orchestration/disk.py --aether upstream-aether > "$RUNNER_TEMP/disk.json"
+          python3 - "$RUNNER_TEMP/disk.json" <<'PY'
+          import json, pathlib, sys
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          print(data['filesystem'], data['summary'])
+          if len(data['cases']) != 72 or sum(b[3] for b in data['calls']) != 2592:
+              raise ValueError('incomplete trial')
+          PY
