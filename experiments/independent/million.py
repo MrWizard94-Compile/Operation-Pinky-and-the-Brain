@@ -114,7 +114,8 @@ class Tiles:
                 errors.append(error)
         return tuple(means), tuple(errors)
 
-    def execute(self, state, rows, deadline, train=(), errors=()):
+    def compute_banks(self, state, rows, deadline, train=(), errors=()):
+        """Evaluate and verify independent banks before the global mean."""
         started = time.monotonic()
         fine = isinstance(state, Master)
         source = state.masters if fine else state.banks
@@ -158,12 +159,17 @@ class Tiles:
             raise AssertionError('inference or cardinality')
         checked = time.monotonic()
         self.check_banks(state, rows, train, errors, banks, parts)
+        phases = dict(prepare_s=dispatched-started, dispatch_s=checked-dispatched,
+                      verify_s=time.monotonic()-checked, tile_calls=(count+self.tile-1)//self.tile)
+        return banks, parts, phases
+
+    def execute(self, state, rows, deadline, train=(), errors=()):
+        banks, parts, phases = self.compute_banks(state, rows, deadline, train, errors)
+        fine = isinstance(state, Master)
         reduced = time.monotonic()
         means, residuals = self.reduce(parts, rows, deadline)
-        self.phases = dict(prepare_s=dispatched-started, dispatch_s=checked-dispatched,
-                           verify_s=reduced-checked, reduction_s=time.monotonic()-reduced,
-                           tile_calls=(count+self.tile-1)//self.tile,
-                           reduction_calls=math.ceil(len(rows)/max(1, 32768//(count+1))))
+        self.phases = dict(**phases, reduction_s=time.monotonic()-reduced,
+                           reduction_calls=math.ceil(len(rows)/max(1, 32768//(len(parts)+1))))
         updated = replace(state, masters=banks) if fine else replace(state, banks=banks)
         return replace(updated, epoch=state.epoch+int(bool(train))), means, residuals
 
