@@ -97,6 +97,7 @@ jobs:
           grep -Fx 'numpy==2.3.5' experiments/requirements.txt
           "$py" -m pip install --only-binary=:all: --no-deps numpy==2.3.5
           timeout 180 "$py" -B -W error experiments/independent/check_paged.py --vm "$RUNNER_TEMP/aether_vm" --seed upstream-aether/seed/aether_seed.aeth
+          timeout 90 "$py" -B -W error experiments/independent/check_links.py "$RUNNER_TEMP/aether_vm" upstream-aether/seed/aether_seed.aeth
   inspect-ranked-model:
     runs-on: ubuntu-latest
     timeout-minutes: 8

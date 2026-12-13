@@ -47,8 +47,10 @@ def quick(folder):
     print('Exhaustive routing', json.dumps(routing(),sort_keys=True))
 
 
-def full(folder, aether, salt, exchange=False):
-    if exchange:
+def full(folder, aether, salt, exchange=False, links=False):
+    if links:
+        from link_precision import evaluate
+    elif exchange:
         from exchange import evaluate
     else:
         from fresh import evaluate
@@ -71,17 +73,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--exchange',action='store_true',help='train matched cross-module networks')
+    mode.add_argument('--links',action='store_true',help='compare Q12 and Q20 internal learning')
     mode.add_argument('--full',action='store_true',help='run frozen S4 and capacity trials on Linux')
     parser.add_argument('--aether',type=Path,default=ROOT.parent/'Aether')
     parser.add_argument('--revision',help='original scoring commit, required before first publication')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        if args.full or args.exchange:
+        if args.full or args.exchange or args.links:
             report = 'EXCHANGE-RESULTS.json' if args.exchange else 'FRESH-RESULTS.json'
+            if args.links:
+                report = 'LINK-RESULTS.json'
             if not args.revision and not (ROOT/'docs'/report).is_file():
                 parser.error('supply the scoring commit with --revision before publication')
             salt = args.revision or json.loads((ROOT/'docs'/report).read_text())['revision']
-            full(Path(work), args.aether.resolve(), salt, args.exchange)
+            full(Path(work), args.aether.resolve(), salt, args.exchange, args.links)
         else:
             quick(Path(work))
 
