@@ -87,6 +87,7 @@ jobs:
           vm="$RUNNER_TEMP/aether_vm"
           cc -std=c99 -O2 -Wall -Wextra -Werror upstream-aether/runtime/aether_vm.c -o "$vm"
           timeout 180 python3 -B -W error experiments/independent/check_standalone.py --cli "$PWD/upstream-aether/target/release/aether" --vm "$vm" --seed upstream-aether/seed/aether_seed.aeth
+          timeout 90 python3 -B -W error experiments/independent/check_exchange.py "$vm" upstream-aether/seed/aether_seed.aeth
       - name: Exercise paged Q20 restoration, exact global reduction and rollback
         run: |
           set -euo pipefail

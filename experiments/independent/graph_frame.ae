@@ -1,0 +1,19 @@
+weave evaluate [borrow data: Bytes] -> Bytes:
+  bind cfg <- slice borrow data 0 36
+  bind net_end <- unpack32 borrow data 36
+  bind train_end <- unpack32 borrow data 40
+  bind eval_end <- unpack32 borrow data 44
+  bind size <- extent borrow data
+  bind net <- slice borrow data 48 net_end
+  bind samples <- slice borrow data net_end train_end
+  bind evaluate_rows <- slice borrow data train_end eval_end
+  bind state <- slice borrow data eval_end size
+  bind learned <- call train_module borrow cfg borrow net borrow samples borrow state
+  bind parameters <- unpack32 borrow cfg 12
+  bind parameter_size <- product parameters 4
+  bind weights <- slice borrow learned 0 parameter_size
+  bind predicted <- call predict_module borrow cfg borrow net borrow evaluate_rows borrow weights
+  yield fuse move learned move predicted
+
+weave main [] -> Whole:
+  yield 0

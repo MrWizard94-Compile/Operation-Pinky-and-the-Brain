@@ -47,8 +47,11 @@ def quick(folder):
     print('Exhaustive routing', json.dumps(routing(),sort_keys=True))
 
 
-def full(folder, aether, salt):
-    from fresh import evaluate
+def full(folder, aether, salt, exchange=False):
+    if exchange:
+        from exchange import evaluate
+    else:
+        from fresh import evaluate
     head = subprocess.check_output(['git','-C',str(aether),'rev-parse','HEAD'],text=True,timeout=10)
     if head.strip()!=AETHER:
         raise ValueError('use Aether at '+AETHER)
@@ -66,14 +69,19 @@ def full(folder, aether, salt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--full',action='store_true',help='run frozen S4 and capacity trials on Linux')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--exchange',action='store_true',help='train matched cross-module networks')
+    mode.add_argument('--full',action='store_true',help='run frozen S4 and capacity trials on Linux')
     parser.add_argument('--aether',type=Path,default=ROOT.parent/'Aether')
     parser.add_argument('--revision',help='original scoring commit, required before first publication')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        if args.full:
-            salt = args.revision or json.loads((ROOT/'docs/FRESH-RESULTS.json').read_text())['revision']
-            full(Path(work), args.aether.resolve(), salt)
+        if args.full or args.exchange:
+            report = 'EXCHANGE-RESULTS.json' if args.exchange else 'FRESH-RESULTS.json'
+            if not args.revision and not (ROOT/'docs'/report).is_file():
+                parser.error('supply the scoring commit with --revision before publication')
+            salt = args.revision or json.loads((ROOT/'docs'/report).read_text())['revision']
+            full(Path(work), args.aether.resolve(), salt, args.exchange)
         else:
             quick(Path(work))
 
