@@ -244,7 +244,8 @@ Continuous experiential learning remains suspended.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B -W error -  <<'PY'
-import json,lzma,tempfile
+import json,tempfile
+from bounded import read_xz
 from hashlib import sha256
 from pathlib import Path
 from fine_experiment import parent,promote,load_master,dataset,reference,mse
@@ -254,8 +255,7 @@ with tempfile.TemporaryDirectory() as tmp:
     folder=Path(tmp)
     base=parent(331,folder)
     path=folder/'epoch6.bin'
-    path.write_bytes(b''.join(lzma.decompress((docs/f's4-master-6-part{i}.xz').read_bytes())
-                              for i in (1,2)))
+    path.write_bytes(read_xz(*(docs/f's4-master-6-part{i}.xz' for i in (1,2))))
     assert sha256(path.read_bytes()).hexdigest()==record['digest']
     trained=load_master(path,promote(base))
     hold=dataset(331)[2]
@@ -273,12 +273,13 @@ PY
 OPENBLAS_NUM_THREADS=1 python3 -B -W error - "$cli" <<'PY'
 """Cold archive resume with 3 workers, 5 blocks/tile. Run from the repository root."""
 from pathlib import Path
-import sys, tarfile, tempfile, json, time
+from bounded import small_tar
+import sys, tempfile, json, time
 from hashlib import sha256
 from fine_experiment import parent, dataset, promote, load_master, save_master, Tiles, mse
 data=json.loads(Path('docs/S4-PRECISION.json').read_text())
 start=time.monotonic()
-with tempfile.TemporaryDirectory() as tmp,tarfile.open('docs/precision-small.tar.xz') as archive:
+with tempfile.TemporaryDirectory() as tmp,small_tar('docs/precision-small.tar.xz') as archive:
     folder=Path(tmp)
     vm=Tiles(Path(sys.argv[1]),folder,3,5)
     for trial in data['small']:
@@ -348,7 +349,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B -W error - "$cli" "$out/static" <<'PY'
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys, tarfile, tempfile, time
+from bounded import small_tar
+import sys, tempfile, time
 import numpy as np
 
 from fine_experiment import DOCS, SEEDS, Tiles, audit, reference
@@ -413,7 +415,7 @@ from fine_experiment import parent
 folder=Path(sys.argv[2])
 folder.mkdir(exist_ok=True)
 records=json.loads((DOCS/'S4-DIRECTIONS.json').read_text())
-with tempfile.TemporaryDirectory() as tmp, tarfile.open(DOCS/'direction-small.tar.xz') as archive:
+with tempfile.TemporaryDirectory() as tmp, small_tar(DOCS/'direction-small.tar.xz') as archive:
     vm=Tiles(Path(sys.argv[1]),Path(tmp),2,4)
     for seed in SEEDS:
         t=time.monotonic()

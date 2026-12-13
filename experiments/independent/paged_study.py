@@ -2,10 +2,9 @@
 import argparse
 from hashlib import sha256
 import json
-import lzma
+from bounded import restore
 from pathlib import Path
 import resource
-import shutil
 import tempfile
 import time
 
@@ -27,10 +26,7 @@ def start(folder, seed, count, splits):
         history = json.loads((DOCS/'AETHER-EXECUTION.json').read_text())['runs']
         expected = {x['epoch']: x for x in history}
         with staged(path) as stream:
-            for i in (1, 2):
-                with lzma.open(DOCS/f's4-master-6-part{i}.xz') as src:
-                    shutil.copyfileobj(src, stream, length=262144)
-            stream.flush()
+            restore((DOCS/f's4-master-6-part{i}.xz' for i in (1, 2)), stream)
             if digest_file(Path(stream.name)) != expected[6]['digest']:
                 raise ValueError('published source digest')
         return promote(mutate(one, ATTACH)), Checkpoint(path, expected[6]['digest'], 6), expected

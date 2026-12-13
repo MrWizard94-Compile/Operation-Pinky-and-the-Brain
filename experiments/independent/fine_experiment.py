@@ -3,11 +3,10 @@ import argparse
 from dataclasses import replace
 from hashlib import sha256
 import json
-import lzma
+from bounded import read_xz, small_tar
 from pathlib import Path
 import resource
 import sys
-import tarfile
 import tempfile
 import time
 
@@ -34,9 +33,9 @@ def parent(seed, folder):
     template = validate(change, base, base.layout.outputs).graph
     del base
     if seed == 331:
-        raw = lzma.decompress((DOCS/'s4-ranked-5.bin.xz').read_bytes())
+        raw = read_xz((DOCS/'s4-ranked-5.bin.xz'))
     else:
-        with tarfile.open(DOCS/'direction-small.tar.xz') as archive:
+        with small_tar(DOCS/'direction-small.tar.xz') as archive:
             raw = archive.extractfile(f'{seed}-ranked.bin').read()
     if sha256(raw).hexdigest() != arm['digest']:
         raise ValueError('source identity')
@@ -181,7 +180,7 @@ def trial(vm, alternate, seed, folder):
         control = records['large_continuation']
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/'old.bin'
-            path.write_bytes(lzma.decompress((DOCS/'s4-ranked-6.bin.xz').read_bytes()))
+            path.write_bytes(read_xz((DOCS/'s4-ranked-6.bin.xz')))
             if sha256(path.read_bytes()).hexdigest() != control['sha256']:
                 raise ValueError('control identity')
             old = load_checkpoint(path, initial)

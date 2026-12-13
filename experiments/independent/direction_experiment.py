@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
-import lzma
+from bounded import read_xz
 from pathlib import Path
 import resource
 import sys
@@ -23,7 +23,7 @@ DOCS = Path(__file__).resolve().parents[2]/'docs'
 
 
 def archive(folder, filename, digest, template):
-    raw = lzma.decompress((DOCS/filename).read_bytes())
+    raw = read_xz((DOCS/filename))
     if sha256(raw).hexdigest() != digest:
         raise ValueError('archive digest mismatch')
     path = folder/'input.bin'

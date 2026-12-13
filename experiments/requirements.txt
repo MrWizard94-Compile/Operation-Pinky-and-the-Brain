@@ -1,0 +1,2 @@
+# Full CPU study and independent numeric checks. Quick path uses only Python 3.11+.
+numpy==2.3.5

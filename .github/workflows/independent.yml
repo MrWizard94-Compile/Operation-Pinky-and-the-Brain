@@ -4,6 +4,9 @@ on:
     branches: [main, staging]
     paths:
       - 'experiments/coupled.py'
+      - 'experiments/__*.py'
+      - 'experiments/requirements.txt'
+      - 'reference/verified_sef.py'
       - 'experiments/independent/**'
       - 'reference/neural_plasticity.py'
       - 'reference/governed_mutation.py'
@@ -90,7 +93,7 @@ jobs:
           export PYTHONPATH=reference:experiments
           python3 -m venv "$RUNNER_TEMP/paged"
           py="$RUNNER_TEMP/paged/bin/python"
-          "$py" -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          "$py" -m pip install --only-binary=:all: --no-deps -r experiments/requirements.txt
           timeout 180 "$py" -B -W error experiments/independent/check_paged.py --vm "$RUNNER_TEMP/aether_vm" --seed upstream-aether/seed/aether_seed.aeth
   inspect-ranked-model:
     runs-on: ubuntu-latest
@@ -118,6 +121,9 @@ jobs:
         run: |
           set -euo pipefail
           export PYTHONPATH=reference:experiments
+          python3 -B -W error -m experiments
+          python3 -B -W error experiments/independent/check_boundaries.py upstream-sef
+          node integrations/cgp/check_queue.mjs
           receipt="$RUNNER_TEMP/projection.json"
           python3 -B -W error experiments/independent/check_inspection.py --sef upstream-sef > "$receipt"
           node --experimental-strip-types experiments/independent/cgp_inspect.mjs upstream-cgp "$receipt" 4ad9cf74e44c0ac55b353ead8d619c3c58943132ab35c8fd9de9525c4bea7d9c

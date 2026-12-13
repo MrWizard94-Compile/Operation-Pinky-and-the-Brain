@@ -71,7 +71,8 @@ def pilot(sef,cli,cli_sha):
         raise ValueError('SEF Class B hard process qualification requires Windows')
     if file_hash(cli)!=cli_sha:
         raise ValueError('operator-pinned Aether executable mismatch')
-    sys.path.insert(0,str(sef/'work/wpai-exec'))
+    from verified_sef import load_sef
+    load_sef(sef)
     # Imported only from the exact audited SEF checkout supplied by the operator.
     from execution_backends import ManagedCommandSpec,run_managed_subprocess
     from execution_contracts import OperationDescriptor,OperationRegistry,ResourceBounds

@@ -244,7 +244,7 @@ for trial in 457 461 463; do
     name="$trial-$blocks"
     python -B -W error "$ind/paged_study.py" --vm "$vm" --seed "$seed" \
       --trial "$trial" --blocks "$blocks" --directory "$out/$name" > "$out/$name.jsonl"
-    xz -dc docs/paged-"$name"-*.xz > "$out/restored.bin"
+    python experiments/independent/bounded.py docs/paged-"$name"-*.xz > "$out/restored.bin"
     cmp "$out/restored.bin" "$out/$name/epoch-3.bin"
   done
 done
@@ -257,7 +257,7 @@ is unchanged. To continue directly from a published file, the following
 example uses a fresh process and the same directory variables.
 
 ```bash
-xz -dc docs/paged-457-10310-*.xz > "$out/resume.bin"
+python experiments/independent/bounded.py docs/paged-457-10310-*.xz > "$out/resume.bin"
 python -B -W error - "$out" "$vm" "$seed" <<'PY'
 import json, sys, tempfile
 from pathlib import Path

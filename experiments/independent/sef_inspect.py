@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
-import sys
+from verified_sef import load_sef
 import threading
 
 from directions import ATTACH
@@ -70,7 +70,7 @@ def project(path, digest, ctx):
 
 
 def run(sef, path, digest):
-    sys.path.insert(0,str(sef.resolve()/'work/wpai-exec'))
+    load_sef(sef)
     from execution_contracts import OperationDescriptor,OperationRegistry,ResourceBounds
     from execution_core import ExecutionHost,WorkflowBudget,WorkflowDefinition,WorkflowInputRef,WorkflowStep
     from execution_policy import PolicyEngine,PolicyProfile,TargetDescriptor,TargetRegistry

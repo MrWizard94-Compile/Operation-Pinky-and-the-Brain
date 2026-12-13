@@ -214,7 +214,7 @@ python -B -W error "$ind/standalone_s4.py" --vm "$vm" --seed "$seed" --directory
 MALLOC_TRIM_THRESHOLD_=0 MALLOC_ARENA_MAX=2 python -B -W error "$ind/standalone_s4.py" \
   --vm "$vm" --seed "$seed" --directory "$out/adjusted" --resume "$out/standalone-6.bin" --additional 3
 cmp "$out/standalone-7.bin" "$out/adjusted/standalone-7.bin"
-xz -dc docs/s4-standalone-10-part{1,2}.xz > "$out/published.bin"
+python experiments/independent/bounded.py docs/s4-standalone-10-part{1,2}.xz > "$out/published.bin"
 cmp "$out/published.bin" "$out/adjusted/standalone-10.bin"
 digest=$(python -c 'import json; print(json.load(open("docs/AETHER-EXECUTION.json"))["runs"][-1]["digest"])')
 python -B -W error "$ind/sef_inspect.py" --sef "$sef" --checkpoint "$out/published.bin" --sha256 "$digest" > "$out/receipt.json"

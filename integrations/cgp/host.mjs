@@ -22,6 +22,15 @@ const own = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj)
 
 export function makePackages(bridge) {
   let state;
+  let tail=Promise.resolve(), pending=0;
+  // Order reads and writes through the same queue. A refusal must not poison later calls.
+  const serial=async work=>{
+    if(pending>=16) throw Error('Graph queue full');
+    pending++;
+    const task=tail.then(work);
+    tail=task.catch(()=>{});
+    try { return await task; } finally { pending--; }
+  };
   const invoke = async (caseName,epoch,cap,weights) => {
     const next = await bridge({case:caseName,epoch,cap,weights});
     if (next.case!==caseName || next.epoch<epoch || next.epoch>cap ||
@@ -38,7 +47,7 @@ export function makePackages(bridge) {
     connectsTo:[{slot:SLOT,contract:'pinky.graph.command/1'}],
   }),implementation:{
     register(ctx) {
-      ctx.contribute(SLOT,{id:'native-graph',payload:async req => {
+      ctx.contribute(SLOT,{id:'native-graph',payload:req => serial(async()=>{
         if (!state) throw Error('Native provider not initialized');
         if (own(req,['action']) && req.action==='state') return structuredClone(state);
         if (own(req,['action','case']) && req.action==='select' && CASES.includes(req.case))
@@ -57,10 +66,10 @@ export function makePackages(bridge) {
           return invoke(state.case,0,0,weights);
         }
         throw Error('Unknown or malformed graph action');
-      }});
+      })});
     },
     async initialize() { await invoke('signed-regression',0,0,null); },
-    shutdown() { state=undefined; },
+    async shutdown() { await tail; state=undefined; },
   }};
   return [owner,provider];
 }

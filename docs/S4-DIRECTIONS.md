@@ -393,7 +393,8 @@ PY
 ```bash
 python3 -B -W error - "$cli" "$out/large.jsonl" "$out" <<'PY'
 """Exploratory optimizer continuation from the ranked archive. One additional update."""
-import json,sys,time,tempfile,lzma,resource
+import json,sys,time,tempfile,resource
+from bounded import read_xz
 from hashlib import sha256
 from pathlib import Path
 import numpy as np
@@ -414,7 +415,7 @@ del base
 with tempfile.TemporaryDirectory() as tmp:
     folder=Path(tmp)
     path=folder/'restart.bin'
-    path.write_bytes(lzma.decompress(Path('docs/s4-ranked-5.bin.xz').read_bytes()))
+    path.write_bytes(read_xz(Path('docs/s4-ranked-5.bin.xz')))
     assert sha256(path.read_bytes()).hexdigest()==record['digest']
     model=load_checkpoint(path,shape)
     del shape
@@ -452,7 +453,8 @@ python3 -B -W error -  <<'PY'
 """Compare the registered Q12 backward rule with an unrounded diagnostic in Q12 units."""
 from fractions import Fraction
 from pathlib import Path
-import json,lzma,tempfile
+import json,tempfile
+from bounded import read_xz
 from hashlib import sha256
 from million import dataset,packed
 from plastic_s4 import verify,matrix
@@ -470,7 +472,7 @@ layout=validate(MutationCandidate('ranked',propose(plan)),base,base.layout.outpu
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'state.bin'
     def load(step,expected):
-        path.write_bytes(lzma.decompress(Path(f'docs/s4-ranked-{step}.bin.xz').read_bytes()))
+        path.write_bytes(read_xz(Path(f'docs/s4-ranked-{step}.bin.xz')))
         assert sha256(path.read_bytes()).hexdigest()==expected
         return load_checkpoint(path,layout)
     before=load(5,record['digest'])

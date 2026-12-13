@@ -150,7 +150,7 @@ python3 -B -W error - "$cli" docs/s4-expanded-5.bin.xz "$digest" <<'PY'
 from hashlib import sha256
 from pathlib import Path
 import json
-import lzma
+from bounded import read_xz
 import sys
 import tempfile
 import time
@@ -170,12 +170,12 @@ seen = {r.features for r in train+valid+hold}
 start = time.monotonic()
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp)/'state.bin'
-    path.write_bytes(lzma.decompress((root/'s4-10310-4.bin.xz').read_bytes()))
+    path.write_bytes(read_xz((root/'s4-10310-4.bin.xz')))
     if sha256(path.read_bytes()).hexdigest() != SOURCE:
         raise ValueError('parent digest')
     parent = load_checkpoint(path, packed(331, 10310, (train, valid, hold)))
     template = mutate(parent, GROW)
-    path.write_bytes(lzma.decompress(Path(sys.argv[2]).read_bytes()))
+    path.write_bytes(read_xz(Path(sys.argv[2])))
     digest = sha256(path.read_bytes()).hexdigest()
     if digest != sys.argv[3]:
         raise ValueError('grown digest')

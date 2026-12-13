@@ -1,7 +1,7 @@
 """Check SEF admission against the previously published epoch-six archive."""
 import argparse
 import json
-import lzma
+from bounded import restore
 from pathlib import Path
 import tempfile
 
@@ -14,8 +14,7 @@ def check(sef):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'model.bin'
         with path.open('wb') as stream:
-            for i in (1,2):
-                stream.write(lzma.decompress((docs/f's4-master-6-part{i}.xz').read_bytes()))
+            restore((docs/f's4-master-6-part{i}.xz' for i in (1, 2)), stream)
         record = run(sef,path,reference['digest'])
         if record['output']['epoch'] != 6:
             raise AssertionError('epoch')

@@ -1,7 +1,7 @@
 """Manual M6 proposals on the archived S4 model. NumPy is a verifier only."""
 import argparse
 from hashlib import sha256
-import lzma
+from bounded import read_xz
 from pathlib import Path
 import resource
 import sys
@@ -190,7 +190,7 @@ def run(cli, source, folder):
     train, valid, hold = dataset(331)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'original.bin'
-        path.write_bytes(lzma.decompress(source.read_bytes()))
+        path.write_bytes(read_xz(source))
         if sha256(path.read_bytes()).hexdigest() != SOURCE:
             raise ValueError('unexpected parent checkpoint')
         parent = load_checkpoint(path, packed(331, 10310, (train[:16], valid, hold)))
