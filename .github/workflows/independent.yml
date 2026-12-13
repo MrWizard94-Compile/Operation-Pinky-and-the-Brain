@@ -73,3 +73,7 @@ jobs:
         run: |
           export PYTHONPATH=reference:experiments
           timeout 180 python3 -B -W error experiments/independent/check_directions.py --cli "$PWD/upstream-aether/target/release/aether"
+      - name: Check mixed precision, numerical gradients and restored training
+        run: |
+          export PYTHONPATH=reference:experiments
+          timeout 180 python3 -B -W error experiments/independent/check_precision.py --cli "$PWD/upstream-aether/target/release/aether"

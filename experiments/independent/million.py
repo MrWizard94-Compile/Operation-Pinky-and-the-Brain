@@ -16,6 +16,7 @@ import time
 from neural_scaling_experiment import affine_baseline, dataset, mse, utilization
 from scaled_neural import (FOOTER, PackedBanks, Q, Sample, State, canonical, child_env,
                            load_checkpoint, pack, save_checkpoint, unpack)
+from precision import Master, check_update, validate_range, visible
 from scaling_oracle import oracle_predictions, oracle_update, trunc
 from train import WIDTH, initial, remaining
 
@@ -114,25 +115,29 @@ class Tiles:
         return tuple(means), tuple(errors)
 
     def execute(self, state, rows, deadline, train=(), errors=()):
-        count = len(state.banks)
+        fine = isinstance(state, Master)
+        source = state.masters if fine else state.banks
+        count = len(source)
         routes = routing(state.layout)
         words = 4*len(routes)+1
         bank_size = 8*words
-        if (not count or not rows or not isinstance(state.banks, PackedBanks)
-                or state.banks.width != words or state.loss != 0 or state.rate != Q//4
+        if (not count or not rows or not isinstance(source, PackedBanks)
+                or source.width != words or state.loss != 0 or state.rate != Q//4
                 or len(train) != len(errors) or any(len(r.features) != 2 or len(r.targets) != 1
                                                    for r in (*train, *rows))):
             raise ValueError('tile contract')
+        if fine:
+            validate_range(rows, train, errors, len(routes))
         batch = pack(v for r, e in zip(train, errors) for v in (*r.features, e))
         features = pack(v for r in rows for v in r.features)
-        base = 12+4*len(routes)
+        base = 16+4*len(routes)
         boundary = base+len(batch)
-        prefix = pack((boundary, boundary+len(features), base, *routes)) + batch + features
+        prefix = pack((boundary, boundary+len(features), base, int(fine), *routes)) + batch + features
         stride = bank_size + 4*len(rows)
 
         def dispatch(i):
             n = min(self.tile, count-i)
-            data = state.banks.data[i*bank_size:(i+n)*bank_size]
+            data = source.data[i*bank_size:(i+n)*bank_size]
             return i, self.guest('tile', prefix+data, n*stride, deadline)
 
         learned, parts = bytearray(), []
@@ -147,19 +152,24 @@ class Tiles:
                         parts.append(unpack(result[j+bank_size:j+stride]))
         banks = PackedBanks(bytes(learned), words)
         del learned
-        if len(banks) != count or (not train and banks != state.banks):
+        if len(banks) != count or (not train and banks != source):
             raise AssertionError('inference or cardinality')
         for i, bank in enumerate(banks):
-            if oracle_predictions(state.layout, bank, rows) != parts[i]:
+            if oracle_predictions(state.layout, visible(bank) if fine else bank, rows) != parts[i]:
                 raise AssertionError(('prediction', i))
             if train and (count <= 32 or i in (0, count//2, count-1)):
-                before = state.banks[i]
+                before = source[i]
+                if fine:
+                    if check_update(state.layout, before, train, errors) != bank:
+                        raise AssertionError(('master optimizer', i))
+                    continue
                 scores = oracle_predictions(state.layout, before, train)
                 local = tuple(Sample(r.features, (s-e,)) for r, s, e in zip(train, scores, errors))
                 if oracle_update(state.layout, before, local, state.rate, 0) != bank:
                     raise AssertionError(('optimizer', i))
         means, residuals = self.reduce(parts, rows, deadline)
-        return replace(state, banks=banks, epoch=state.epoch+int(bool(train))), means, residuals
+        updated = replace(state, masters=banks) if fine else replace(state, banks=banks)
+        return replace(updated, epoch=state.epoch+int(bool(train))), means, residuals
 
 
 def trial(vm, directory, count):
