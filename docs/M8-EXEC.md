@@ -43,3 +43,11 @@ readback, typed denials for invalid descriptors, dependencies, authority,
 cancellation and budget faults. Report outputs, timings, launches, messages,
 wire bytes, RSS and adverse results. Keep earlier studies unchanged.
 Rollback by removing this additive study.
+
+**A preflight amendment before any primary restart.** The original
+[freeze](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/956c51884b5ea350f63cea56dd4c02de56b962ca)
+stopped locally and in CI on 13 of 16 prefixes. A balanced suite has only
+12 neural-negative slots and cannot cover 15 distinct negative prefixes.
+Keep all seed 967 cases and add 983 and 991 under the same design for
+72 total, 12 per window and 610 guest calls plus four build launches.
+Keep all 16 prefixes mandatory. [Failure](M8-exec-preflight.json).

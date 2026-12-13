@@ -120,8 +120,8 @@ def controls(vm, root, goal, journal):
 def run(args,work,out):
     out['build'] = compile_guest(args.aether,work,'supervisor')
     vm = Guest(work)
-    pool = list(corpus(args.dev,seeds=(967,)))
-    require(len(pool),24,'size')
+    pool = list(corpus(args.dev,seeds=(967,983,991)))
+    require(len(pool),24 if args.dev else 72,'size')
     if not args.dev:
         old = {g[25:57] for seeds in (OLD,(911,919,929)) for _,g,_ in corpus(False,seeds=seeds)}
         require(any(g[25:57] in old for _,g,_ in pool),False,'overlap')

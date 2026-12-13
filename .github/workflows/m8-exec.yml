@@ -35,6 +35,6 @@ jobs:
           python3 - "$RUNNER_TEMP/restart.json" <<'PY'
           import json, pathlib, sys
           d = json.loads(pathlib.Path(sys.argv[1]).read_text())
-          if len(d['cases']) != 24 or d['calls'] != 210:
+          if len(d['cases']) != 72 or d['calls'] != 610:
               raise ValueError('restart coverage')
           PY
