@@ -1,0 +1,41 @@
+name: M8 lost acknowledgement
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'orchestration/**'
+      - 'probes/aether/**'
+      - '.github/workflows/m8-ack.yml'
+      - 'docs/M8-results.json'
+      - 'docs/M8-ACK.md'
+      - 'docs/M8-ack*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8d9ec541bdff26c697c367536490dfbc7afc8b2
+          path: upstream-aether
+          persist-credentials: false
+      - name: Exercise committed writer exits, duplicate reads and rejection controls
+        run: |
+          set -euo pipefail
+          timeout 820 python3 -B -W error orchestration/ack_trial.py --aether upstream-aether > "$RUNNER_TEMP/ack.json"
+          python3 - "$RUNNER_TEMP/ack.json" <<'PY'
+          import json, pathlib, sys
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          print(data['filesystem'], data['first_read_ms'], data['controls'])
+          if len(data['cases']) != 72 or data['batches'] != [[192,192]]*3:
+              raise ValueError('incomplete trial')
+          PY

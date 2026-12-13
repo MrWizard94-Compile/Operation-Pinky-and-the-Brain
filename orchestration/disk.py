@@ -19,9 +19,9 @@ from seal_build import build_pair
 SEEDS = (911, 919, 929)
 
 
-def corpus(dev):
-    data = list(goals(dev, seeds=SEEDS))
-    require([s for s, *_ in data], [103]*24 if dev else [s for s in SEEDS for _ in range(24)], 'split')
+def corpus(dev, *, seeds=SEEDS):
+    data = list(goals(dev, seeds=seeds))
+    require([s for s, *_ in data], [103]*24 if dev else [s for s in seeds for _ in range(24)], 'split')
     cues = {g[25:57] for _, g, *_ in data}
     require(len(cues), len(data), 'unique')
     if not dev:
