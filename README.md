@@ -2,6 +2,66 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+Can a system learn better when it can look things up, apply rules and test
+changes to its own structure? This CPU laboratory lets you inspect those
+steps separately and run them together in small, controlled tasks.
+
+**Current status · Neural scaling remains open.** Aether trained a network
+with 1,000,070 neurons and 3,969,350 independent parameter slots. Paging
+brought two expanded-model replays below 69 MiB per process. The wider
+model won two of three pairs on new inputs, with a median error reduction
+of 0.53%. That falls short of the 5% target. Continuous experiential
+learning is paused. Autonomous structural improvement remains unproven.
+
+[New results and counterexamples](docs/FRESH-EVALUATION.md) ·
+[Memory and training results](docs/PAGED-S4.md) ·
+[Reproduce the experiments](docs/REPRODUCE.md) ·
+[Independent review request](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2)
+
+## Try it locally
+
+From this checkout on Linux with Python 3.11 or newer, run
+
+```sh
+python3 -B -W error -m experiments
+```
+
+This verifies three small checkpoints, recomputes their predictions, prints
+the published million-neuron comparisons and runs 9,216 routing queries.
+It uses the standard library and needs no GPU, accounts or sibling checkouts.
+
+Open [docs/FRESH.html](docs/FRESH.html) from disk in a browser. Select **Ring**,
+then switch between **16 Aether blocks** and **Pooled readout** to see how their errors differ on
+the same points. The file contains its own data. GitHub's file view displays
+the source. [Raw inputs, predictions and repeat measurements](docs/FRESH-RESULTS.json)
+are available separately.
+
+## How the pieces fit together
+
+| Component | What it contributes | Where to look |
+| --- | --- | --- |
+| M1 and neural scaling | Learn numerical predictions and resume from saved weights and momentum | [Aether execution](docs/AETHER-EXECUTION.md) |
+| M2 | Find a stored value from a partial cue | [Memory ledger](reference/memory_ledger.py) |
+| M3 | Follow rules and check constraints | [Symbolic reasoning](reference/symbolic_reasoning.py) |
+| M4 | Measure patterns in fields and test them against conventional algorithms | [Field comparisons](docs/M4-THCE-FALSIFICATION.md) |
+| M5 | Connect operators so one result becomes another's input | [Composition](docs/M5-HETEROGENEOUS-COMPOSITION.md) |
+| M6 | Test a proposed change against the parent and refuse harmful changes | [Growth and rollback](docs/S4-PLASTICITY.md) |
+| M7 | Turn simulated sensor readings into actions | [Native sensing](docs/M7-NATIVE-SENSING.md) |
+
+Aether runs neural kernels. The host schedules work and checks results.
+CGP displays a local interactive graph. SEF runs bounded jobs and inspects
+outputs. The [routing test](docs/FRESH-EVALUATION.md#which-kind-of-composition-is-necessary)
+shows why exact routing requires information from both tables.
+The million-neuron experiment runs separately from the simulated corridor.
+
+**Governance is partial.** See the [workflow record](docs/NEURAL-SCALING-WORKFLOW-RECORD.json)
+and [reuse status](LICENSE.md).
+
+## Research history
+
+<details>
+<summary>Training studies, accepted M1–M7 revisions and negative results</summary>
+
 **[Paged S4 training](docs/PAGED-S4.md)** · [Compare all three pairs](docs/PAGED-S4.html) · [Six trained checkpoints](docs/PAGED-S4.md#download-trained-models). Two replays of 1,010,380 neurons reproduced every checkpoint at under 70 MiB per process. With 1,000,070 neurons trained from scratch, held-out error fell on three seeds. Two beat the 1,552-neuron control. The median 1.01% reduction missed the registered size threshold.
 
 **[Standalone Aether execution](docs/AETHER-EXECUTION.md)** · [Training inspector](docs/AETHER-EXECUTION.html) · [Measurements](docs/AETHER-EXECUTION.json). A verified 96-block training step took 0.978 s versus 2.107 s on the release CLI. At 1,010,380 neurons, held-out MSE fell from 0.01720 at update six to 0.00841 at update ten on one seed. SEF and CGP inspected the added groups. One extended run exceeded its memory budget at update nine.
@@ -37,6 +97,8 @@ Status: CPU research prototype. **All six bounded M1 technical gates passed** at
 **M7 native Aether follow-up passed** at [`74c726aedc4d`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/74c726aedc4dcef432daaa81df84e9ca8699cf60), [main run 48961231485](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48961231485). Aether ran and independently matched all 54 corridor traces over host-produced sensor observations. See the [native closeout](docs/M7-NATIVE-EMBODIMENT.md).
 
 **M7 native sensing passed** at [`c0721b8df21e`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c0721b8df21e32b9e11e87de9ce9a4f68379bbee), [main run 48965119497](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48965119497). Aether computed memory and neural admission from raw fixture inputs and matched 432 sensor frames and 396 corridor ticks. See [native sensing results](docs/M7-NATIVE-SENSING.md).
+
+</details>
 
 ## Mission
 
