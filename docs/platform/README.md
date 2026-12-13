@@ -50,3 +50,22 @@ arm and fewer mean checks for a positive result. Report all seeds and
 adverse outcomes. No learning or intelligence claim. CPU only, 600 s,
 512 MiB per process, 30 s per call, 90 s per build command, at most 800
 VM calls. Stop and preserve mismatches. Freeze implementation before use.
+
+### O1 implementation freeze
+
+The base memory key is the low bit of each of 32 SHA-256 bytes.
+Every arm receives the same immutable four-family shard and two 5-bit
+values per key. These are the lowest and highest satisfying base masks
+(or sentinel 32 twice). Aether uses OPB Hamming distance and requires
+exactly one exact hit. Recall prefers the lower, neural chooses upper
+on a positive response. The existing four-weight classifier consumes
+the first four of five majority bits. No retraining. Score ordering
+ranks all masks by occurrence counts without checking conjunctions.
+The eight-check budget covers complete formula queries only. Catalog
+setup exhausts 32 masks per family and is reported separately. Families
+are structurally shared synthetic constraints with random updates.
+No assumption that actual deployments share this distribution.
+Order rotates per request. A failed cutoff is unknown, never proof of
+infeasibility. Compare mean checks over all requests, fraction solved
+over feasible requests and measured end-to-end launch times. A dev run
+on 107 passed all 256 comparisons before freezing.

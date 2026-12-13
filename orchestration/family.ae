@@ -1,0 +1,137 @@
+# O1. Closed research frames: arm | clauses | 4 binary associative keys | 4 pairs.
+weave weights [borrow rules: Bytes] -> Bytes:
+  bind mutable counts <- bytes "0000000000000000000000000000"
+  bind mutable i <- 0
+  bind mutable k <- 0
+  bind mutable v <- 0
+  while less i 24:
+    revise k <- octet borrow rules i
+    revise v <- octet borrow counts k
+    revise v <- sum v 1
+    revise counts <- poke borrow counts k v
+    revise i <- sum i 1
+  yield move counts
+
+weave preference [borrow counts: Bytes] -> Whole:
+  bind mutable cue <- bytes ""
+  bind mutable i <- 1
+  bind mutable neg <- 0
+  bind mutable pos <- 0
+  bind mutable bit <- 0
+  while less i 6:
+    revise neg <- sum i 8
+    revise neg <- octet borrow counts neg
+    revise pos <- octet borrow counts i
+    revise bit <- 0
+    choose less neg pos:
+      revise bit <- 1
+    revise cue <- append borrow cue bit
+    revise i <- sum i 1
+  yield call neural_signal borrow cue
+
+weave lookup_pair [borrow packet: Bytes, offset: Whole] -> Whole:
+  bind base <- slice borrow packet 1 19
+  bind digest <- call sha256_bytes borrow base
+  bind keys <- slice borrow packet 25 153
+  bind mutable cue <- bytes ""
+  bind mutable bit <- 0
+  bind mutable i <- 0
+  bind mutable result <- 32
+  bind mutable errors <- 0
+  bind mutable matches <- 0
+  bind mutable pos <- 0
+  while less i 32:
+    revise bit <- octet borrow digest i
+    revise bit <- remainder bit 2
+    revise cue <- append borrow cue bit
+    revise i <- sum i 1
+  revise i <- 0
+  while less i 4:
+    revise errors <- call distance borrow keys borrow cue i
+    choose same errors 0:
+      revise matches <- sum matches 1
+      revise pos <- product i 2
+      revise pos <- sum pos 153
+      revise pos <- sum pos offset
+      revise result <- octet borrow packet pos
+    revise i <- sum i 1
+  choose same matches 1:
+    revise i <- 0
+  otherwise:
+    revise result <- 32
+  yield result
+
+weave rank_scores [borrow counts: Bytes] -> Bytes:
+  bind mutable scores <- bytes ""
+  bind mutable mask <- 0
+  bind mutable i <- 0
+  bind mutable rest <- 0
+  bind mutable index <- 0
+  bind mutable bit <- 0
+  bind mutable v <- 0
+  bind mutable total <- 0
+  while less mask 32:
+    revise i <- 1
+    revise total <- 0
+    revise rest <- mask
+    while less i 6:
+      revise index <- i
+      revise bit <- remainder rest 2
+      choose same bit 0:
+        revise index <- sum i 8
+      revise v <- octet borrow counts index
+      revise total <- sum total v
+      revise rest <- quotient rest 2
+      revise i <- sum i 1
+    revise scores <- append borrow scores total
+    revise mask <- sum mask 1
+  yield move scores
+
+weave family [borrow packet: Bytes] -> Bytes:
+  bind size <- extent borrow packet
+  bind mutable trial <- bytes ""
+  bind mutable rules <- bytes ""
+  bind mutable counts <- bytes ""
+  bind mutable scores <- bytes ""
+  bind mutable arm <- 0
+  bind mutable pick <- 32
+  bind mutable offset <- 0
+  bind mutable best <- -1
+  bind mutable score <- 0
+  bind mutable i <- 0
+  bind mutable step <- 0
+  bind mutable valid <- 0
+  bind mutable answer <- 32
+  choose same size 161:
+    revise arm <- octet borrow packet 0
+    revise rules <- slice borrow packet 1 25
+    choose less 0 arm:
+      revise counts <- call weights borrow rules
+      revise scores <- call rank_scores borrow counts
+    choose same arm 3:
+      revise offset <- call preference borrow counts
+    choose less 1 arm:
+      revise pick <- call lookup_pair borrow packet offset
+    while less step 8:
+      choose same arm 0:
+        revise pick <- step
+      otherwise:
+        choose same pick 32:
+          revise best <- -1
+          revise i <- 0
+          while less i 32:
+            revise score <- octet borrow scores i
+            choose less score 255:
+              choose less best score:
+                revise best <- score
+                revise pick <- i
+            revise i <- sum i 1
+        revise scores <- poke borrow scores pick 255
+      revise trial <- append borrow trial pick
+      revise valid <- call cnf_holds borrow rules pick
+      choose same valid 1:
+        revise answer <- pick
+        revise step <- 8
+      revise pick <- 32
+      revise step <- sum step 1
+  yield append move trial answer
