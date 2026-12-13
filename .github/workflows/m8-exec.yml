@@ -38,3 +38,13 @@ jobs:
           if len(d['cases']) != 72 or d['calls'] != 610:
               raise ValueError('restart coverage')
           PY
+          python3 - "$RUNNER_TEMP/restart.json" <<'PY'
+          import json, pathlib, sys
+          trial = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          for seed in (967,983,991):
+              rows = [r for r in trial['cases'] if r['seed'] == seed]
+              calls = len(trial['control_calls']) + sum(len(r['metrics']) for r in rows)
+              d = dict(cases=rows, calls=calls)
+              if len(d['cases']) != 24 or d['calls'] != 210:
+                  raise ValueError('per-suite restart coverage')
+          PY

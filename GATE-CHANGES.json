@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "path": ".github/workflows/m8-exec.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Expanded 24 cases to 72 to satisfy 16-prefix invariant. Restored the original count check per seed in addition to aggregate coverage.",
+      "evidence": "docs/M8-exec-A.json and docs/M8-exec-preflight.json. Disclosure follows caf00f6, not present in that individual commit.",
+      "approved_by": "OPB implementation review, additive coverage only. No Director waiver claimed."
+    }
+  ]
+}
