@@ -81,3 +81,25 @@ range as before. Report lower test MSE at both widths separately from
 movement. Compare with the zero predictor. No general learning claim
 from one seed or from repeated training on four points. Same budgets.
 This follow-up is conditional on the first result.
+
+## Stability follow-up registration
+
+[The precision results](LINK-RESULTS.json) exposed a failure at 10,001
+neurons. The third update drove training MSE to 3.46 in Q12 and 35.47
+in Q20. Preserve both runs. Higher precision alone cannot stabilize the
+sum of 5,000 readout contributions.
+
+NS-26 is a conditional recovery experiment at 10,001 neurons. Reduce the
+learning rate from 1/8 to 1/128, the next smaller power of two below
+1/8 scaled by the ratio 512/5,000 of readout fan-ins. Hold everything
+else fixed through update three. Continue to 12 updates without selection
+to check for delayed divergence. Require training MSE below its initial
+value at each of the twelve steps and final test MSE below the zero
+predictor. Score each precision separately. Record all failures.
+Reuse only the four training examples. Use the recovery implementation
+commit as the draw salt for 16 new test points under the prior exclusions
+and reject overlap with the precision follow-up. Never select a rate on
+these results. Check all updates, predictions and checkpoint round trips
+as before. Compare training MSE at the original three-update budget.
+Only the 12-step models see the new tests. This is a stability probe,
+with no matched 12-step high-rate result or broad generalization claim.
