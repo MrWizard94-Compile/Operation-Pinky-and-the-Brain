@@ -28,6 +28,8 @@ jobs:
         run: |
           set -euo pipefail
           cd sef
+          git -c core.autocrlf=false checkout-index --all --force
+          sed -i 's/\r$//' ../docs/platform/SEF.patch
           git apply --unidiff-zero ../docs/platform/SEF.patch
           cd work/wpai-exec
           python -B -m unittest discover -s tests -v
