@@ -13,7 +13,14 @@ model won two of three pairs on new inputs, with a median error reduction
 of 0.53%. That falls short of the 5% target. Continuous experiential
 learning is paused. Autonomous structural improvement remains unproven.
 
-[New results and counterexamples](docs/FRESH-EVALUATION.md) ·
+**[Learned links between modules](docs/EXCHANGE.md)** · [Offline inspector](docs/EXCHANGE.html).
+At equal size the shallow network won all three product trials. A linked
+10,001-neuron graph became unstable at the original step. With a smaller
+step and Q20 arithmetic it reduced error on 16 new test points by 65.13%
+against zero. Only five of 10,000 cross weights changed. This single-seed
+probe leaves the value of learned communication open.
+
+[Earlier results and counterexamples](docs/FRESH-EVALUATION.md) ·
 [Memory and training results](docs/PAGED-S4.md) ·
 [Reproduce the experiments](docs/REPRODUCE.md) ·
 [Independent review request](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2)

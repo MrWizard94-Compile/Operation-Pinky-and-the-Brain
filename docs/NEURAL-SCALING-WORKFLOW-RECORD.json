@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "publication_mode": "git",
-  "invocation": "pinky-scaling-2026-12-12",
+  "invocation": "pinky-scaling-exchange-2026-12-13",
   "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
   "scope": "Dedicated neural scaling and structural plasticity with experiential learning suspended.",
-  "candidate": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
+  "candidate": "919b61c1dd1a8ee804dee06c61903b261c927bed",
   "claim": "partial",
   "stages": [
     {
@@ -36,7 +36,7 @@
     {
       "stage": 4,
       "status": "done",
-      "reason": "Published the independent-bank ladder before testing. The later shared-loss trials are explicitly exploratory. Published both pooled protocols before their respective trials. Independent blocks registered before testing. Registered longer S3 training and paired initializers on staging. Published independent S4 criteria on staging before implementation. Registered manual growth, rollback and static comparison before implementation. Registered directional growth and shuffled controls before implementation. Registered paired precision trials and S4 retention criteria before implementation. Registered runtime comparison and S4 replay. Registered paging limits and paired static size experiment. Registered disjoint tests and relational bounds before scoring.",
+      "reason": "Published the independent-bank ladder before testing. The later shared-loss trials are explicitly exploratory. Published both pooled protocols before their respective trials. Independent blocks registered before testing. Registered longer S3 training and paired initializers on staging. Published independent S4 criteria on staging before implementation. Registered manual growth, rollback and static comparison before implementation. Registered directional growth and shuffled controls before implementation. Registered paired precision trials and S4 retention criteria before implementation. Registered runtime comparison and S4 replay. Registered paging limits and paired static size experiment. Registered disjoint tests and relational bounds before scoring. Registered matched graph, precision and conditional recovery trials.",
       "evidence": [
         "contract"
       ]
@@ -44,7 +44,7 @@
     {
       "stage": 5,
       "status": "done",
-      "reason": "Added native sparse training, packed state, shared-loss partitioning, M6 edits and a tested offline viewer. Added native shared and frozen learning plus separate checkpoint inference. Added native mean residuals and independently parameterized training. Added radial initialization and cold optimizer replay. Specialized mean reduction and tiled Q12 gradient accumulation in Aether. Added source-indexed readout routing and a full S4 M6 trial. Added training-only gradient scoring and M6 initialization. Added Q20 optimizer state, Aether projections and wide products. Added pure Aether calls, full paged verification and read-only inspection. Added atomic paged output, exact global residual reuse, restoration and corruption checks. Implemented the frozen comparison, small public command and admission checks.",
+      "reason": "Added native sparse training, packed state, shared-loss partitioning, M6 edits and a tested offline viewer. Added native shared and frozen learning plus separate checkpoint inference. Added native mean residuals and independently parameterized training. Added radial initialization and cold optimizer replay. Specialized mean reduction and tiled Q12 gradient accumulation in Aether. Added source-indexed readout routing and a full S4 M6 trial. Added training-only gradient scoring and M6 initialization. Added Q20 optimizer state, Aether projections and wide products. Added pure Aether calls, full paged verification and read-only inspection. Added atomic paged output, exact global residual reuse, restoration and corruption checks. Implemented the frozen comparison, small public command and admission checks. Implemented standalone sparse graph frames, precision-bound restoration and adjustable step budgets.",
       "evidence": [
         "source"
       ]
@@ -52,7 +52,7 @@
     {
       "stage": 6,
       "status": "done",
-      "reason": "Checked deterministic replays, all 98 host tests, inherited jobs and the partition parity job. Verified pooled parity and the extended coupled workflow on both branches. Verified nine restored models and the independent workflow on both branches. Verified resumed training and fresh inference. Unchanged M1\u2013M7 sources and Aether kernels retain earlier evidence. S4 local validation and CI compatibility checks passed. Prior M1\u2013M7 paths unchanged. Verified variable-width checkpoint compatibility, retained pairs and matched updates. M1\u2013M7 sources unchanged. Verified all replay digests, directional scores, optimizer updates, rollback and resumed learning. Verified signed small gradients, all S4 updates, corruption, overflow and restart. Verified all 18 equivalent results, S4 restoration, malformed input, overflow and inspection controls. Verified ranked replay, independent arithmetic, interrupted writes and restored checkpoints. Replayed all new comparisons and independently reconstructed S4 outputs.",
+      "reason": "Checked deterministic replays, all 98 host tests, inherited jobs and the partition parity job. Verified pooled parity and the extended coupled workflow on both branches. Verified nine restored models and the independent workflow on both branches. Verified resumed training and fresh inference. Unchanged M1\u2013M7 sources and Aether kernels retain earlier evidence. S4 local validation and CI compatibility checks passed. Prior M1\u2013M7 paths unchanged. Verified variable-width checkpoint compatibility, retained pairs and matched updates. M1\u2013M7 sources unchanged. Verified all replay digests, directional scores, optimizer updates, rollback and resumed learning. Verified signed small gradients, all S4 updates, corruption, overflow and restart. Verified all 18 equivalent results, S4 restoration, malformed input, overflow and inspection controls. Verified ranked replay, independent arithmetic, interrupted writes and restored checkpoints. Replayed all new comparisons and independently reconstructed S4 outputs. Verified transitions, fresh predictions, checkpoint identity and replay on the final engine.",
       "evidence": [
         "local",
         "replay",
@@ -63,7 +63,7 @@
     {
       "stage": 7,
       "status": "done",
-      "reason": "Compared independent Q12, floating-point differences, monolithic graphs, held-out controls and memory before and after packing. Separated seed 331 exploratory transfer from registered trials. Recorded full checkpoint comparisons and separated supplemental controls. Separated structural integrity from the effect on prediction error. Ranked beat uniform six times but shuffled only three times. Pruning affected continued training. Q20 beat Q12 on six small trials. The affine control still won twice. Pruning affected continued training. Standalone median fell 53.6% on 96 blocks. One exploratory continuation exceeded child memory at update nine. Early learning repeated on three seeds. The registered size benefit criterion failed. Neither width criterion passed. A full-information homogeneous solver also achieved exact routing.",
+      "reason": "Compared independent Q12, floating-point differences, monolithic graphs, held-out controls and memory before and after packing. Separated seed 331 exploratory transfer from registered trials. Recorded full checkpoint comparisons and separated supplemental controls. Separated structural integrity from the effect on prediction error. Ranked beat uniform six times but shuffled only three times. Pruning affected continued training. Q20 beat Q12 on six small trials. The affine control still won twice. Pruning affected continued training. Standalone median fell 53.6% on 96 blocks. One exploratory continuation exceeded child memory at update nine. Early learning repeated on three seeds. The registered size benefit criterion failed. Neither width criterion passed. A full-information homogeneous solver also achieved exact routing. Depth and learned-link thresholds failed. Retained divergence and Q12 first-step tie.",
       "evidence": [
         "local",
         "main"
@@ -358,6 +358,110 @@
         "replay",
         "main"
       ]
+    },
+    {
+      "id": "NS-21",
+      "criterion": "Require exact native arithmetic, 129 smooth gradient checks, restoration, replay and refusal controls.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-22",
+      "criterion": "Three product wins, median gain at least 25% against isolation and median reset penalty at least 5%.",
+      "status": "fail",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-23",
+      "criterion": "Beat shallow on all three product seeds and by 5% at the median.",
+      "status": "fail",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-24",
+      "criterion": "Verify a real update and restoration at 1,025 and 10,001 neurons.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-25",
+      "criterion": "More cross weights move with Q20 at both sizes.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-25-quality",
+      "criterion": "Q20 also reduces test MSE at both sizes.",
+      "status": "fail",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-26-Q12",
+      "criterion": "Q12 beats initial training MSE on all twelve steps and zero on fresh tests.",
+      "status": "fail",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
+    },
+    {
+      "id": "NS-26-Q20",
+      "criterion": "Q20 beats initial training MSE on all twelve steps and zero on fresh tests.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "replay",
+        "main"
+      ]
     }
   ],
   "section0": [
@@ -462,9 +566,11 @@
     },
     {
       "item": 12,
-      "status": "na",
-      "reason": "Existing project code and original tests only. No third-party assets or novel IP claim.",
-      "evidence": []
+      "status": "pass",
+      "reason": "Original graphs, trial data and viewer under existing reuse notice. No license changes or novel IP claims.",
+      "evidence": [
+        "source"
+      ]
     },
     {
       "item": 13,
@@ -495,38 +601,38 @@
     {
       "id": "authority",
       "kind": "authorization",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
       "reference": "Director authorized neural scaling and publication with no open pull requests."
     },
     {
       "id": "baseline",
       "kind": "source",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c838be4c486837faf81b01bb0cd5121aee65a187 and frozen Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6. Rechecked 26 frozen mirror files and continued from 5efdf497ea6564bb8b2c134b7109d8a0c8dece11. Rechecked 26 isolated mirror files and continued from 2a98a8304b15cb26540be3ba97b47f69d3484347. Rechecked 26 mirror files and continued from 7e6dbeeec98ef93d32e27b187392b956a77705c8. Rechecked 26 mirror files and continued from 753135fa4669632f58a7d08d12dfedd839728d10. Rechecked 26 mirror files and continued from a6090e4c0cbbb67aaa41362befc186ca686b327b. Rechecked 26 isolated mirror files and continued from 1ff307612415527ad5ed62cf87979e59386debc9. Rechecked frozen law, 26 isolated mirror files and continued from d3e2c78e587b9d5252f41bd58077337acd93da80. Rechecked canonical 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 and all 26 isolated mirror files. Fresh evaluation continued from b189ba570affcafc1f33818a1f5aa7084323b8f9."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/c838be4c486837faf81b01bb0cd5121aee65a187 and frozen Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6. Rechecked 26 frozen mirror files and continued from 5efdf497ea6564bb8b2c134b7109d8a0c8dece11. Rechecked 26 isolated mirror files and continued from 2a98a8304b15cb26540be3ba97b47f69d3484347. Rechecked 26 mirror files and continued from 7e6dbeeec98ef93d32e27b187392b956a77705c8. Rechecked 26 mirror files and continued from 753135fa4669632f58a7d08d12dfedd839728d10. Rechecked 26 mirror files and continued from a6090e4c0cbbb67aaa41362befc186ca686b327b. Rechecked 26 isolated mirror files and continued from 1ff307612415527ad5ed62cf87979e59386debc9. Rechecked frozen law, 26 isolated mirror files and continued from d3e2c78e587b9d5252f41bd58077337acd93da80. Rechecked canonical 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 and all 26 isolated mirror files. Fresh evaluation continued from b189ba570affcafc1f33818a1f5aa7084323b8f9. Continued from 61ccaa6b05f197e34dc3bb2f6346b6a33d278602 with fresh canonical SHA and isolated mirror comparison. Existing M7 preserved."
     },
     {
       "id": "contract",
       "kind": "review",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3255d5fdc33d086acb3c9b804063f9a2b739bb3d and pooled registrations f90788d7c9385ae812dd8ae1af2615cb40686569 and 18bd7daaafad90d378df79285a724c0723cb6f41. Independent registration d78d55aba333a04c324f60dead2cdaeedf5294a6. Convergence registration 0e283dd35e74f198c8ede9cef0a1109a0e5c0240. S4 independent registration b3c865429c29b9270e0ce66949a7c993b7e60592. S4 plasticity registration efe4195e671fc6c1d4897d77f5bd14dc25456450. Directional registration 9f3d570a23cc5e605ec8596f1786af72b178ac58. Precision registration 9e24bd891d56fcfb8c0ee70e486444c3c744a02d. Execution registration 4f3693d2389fe8bcb396acb9b351deb9a0ea7c4b. Paged trial registration b69d96be2ce02663150efe278966f3654d788c61. Fresh study registration 4eeb525adb1e4e5212aac4f099c75f203f1882b4."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3255d5fdc33d086acb3c9b804063f9a2b739bb3d and pooled registrations f90788d7c9385ae812dd8ae1af2615cb40686569 and 18bd7daaafad90d378df79285a724c0723cb6f41. Independent registration d78d55aba333a04c324f60dead2cdaeedf5294a6. Convergence registration 0e283dd35e74f198c8ede9cef0a1109a0e5c0240. S4 independent registration b3c865429c29b9270e0ce66949a7c993b7e60592. S4 plasticity registration efe4195e671fc6c1d4897d77f5bd14dc25456450. Directional registration 9f3d570a23cc5e605ec8596f1786af72b178ac58. Precision registration 9e24bd891d56fcfb8c0ee70e486444c3c744a02d. Execution registration 4f3693d2389fe8bcb396acb9b351deb9a0ea7c4b. Paged trial registration b69d96be2ce02663150efe278966f3654d788c61. Fresh study registration 4eeb525adb1e4e5212aac4f099c75f203f1882b4. Exchange, precision and recovery registrations 18f1133cc229769c36969a3e0776ef4ca1214337, b8be882317883838e515348734d88377d92ab302, b6316cd9ab0bc88d244e2c954acb53410b236316."
     },
     {
       "id": "source",
       "kind": "source",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e9cf901bff8eea4d00c9f8c1352da3207f042ec4 freezes new scoring, the reproduction command and integration hardening. Prior work https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/dee7cc243ffc867a51a3a8e1e6e46fe487961fce adds paged checkpoint execution to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/717a407cdf1587399ec8e626006409c8885f63f1 adds standalone Aether, SEF and CGP checkpoint inspection to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b4453428fcd2d8b739c90dd7655bceb412013c78 adds mixed precision and restoration controls to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/18af424d27e628412e9d4850585e3176d0826e37 adds directional probes and a bounded M6 initializer to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/0bf67e3444403214ce59e0e0654784b1cd20336e adds variable-width tiles and an M6 comparison to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ed7ed9bb30972dbcd4a73eb5f3aa1b58aaff62b5 adds packed Aether tiles to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d17417084224d99ffde44b117a2f5db4f515d0ae adds convergence and recovery to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c adds independent block learning to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/93c473ae4ccc6d240f3e3be1829cc4c7981c717e adds pooled training to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be includes the viewer and coupled experiment 1d7313cf366779745ac6e94db5f8bba60ac9b09b on top of aad34371f30af45bad5f0c944e6cfde26082a694. Existing runtime paths unchanged. Gate integrity screen passed."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/919b61c1dd1a8ee804dee06c61903b261c927bed adds lower-rate execution to 86eb24c and 9289620. Prior work https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e9cf901bff8eea4d00c9f8c1352da3207f042ec4 freezes new scoring, the reproduction command and integration hardening. Prior work https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/dee7cc243ffc867a51a3a8e1e6e46fe487961fce adds paged checkpoint execution to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/717a407cdf1587399ec8e626006409c8885f63f1 adds standalone Aether, SEF and CGP checkpoint inspection to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b4453428fcd2d8b739c90dd7655bceb412013c78 adds mixed precision and restoration controls to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/18af424d27e628412e9d4850585e3176d0826e37 adds directional probes and a bounded M6 initializer to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/0bf67e3444403214ce59e0e0654784b1cd20336e adds variable-width tiles and an M6 comparison to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ed7ed9bb30972dbcd4a73eb5f3aa1b58aaff62b5 adds packed Aether tiles to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d17417084224d99ffde44b117a2f5db4f515d0ae adds convergence and recovery to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/b2c801df9e35bc5747b242ad5b174d4de1462b3c adds independent block learning to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/93c473ae4ccc6d240f3e3be1829cc4c7981c717e adds pooled training to https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/71ece640d1c335ac8360ad0b2e68a97b86a4e3be includes the viewer and coupled experiment 1d7313cf366779745ac6e94db5f8bba60ac9b09b on top of aad34371f30af45bad5f0c944e6cfde26082a694. Existing runtime paths unchanged. Gate integrity screen passed."
     },
     {
       "id": "local",
       "kind": "runtime",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "docs/NEURAL-SCALING-RESULTS.json, 98 host tests and Aether release VM. Full coupled ladder, all updated and frozen slots checked. POOLED-RESULTS.json records all 18 primary trials. Four additional tests passed. INDEPENDENT-RESULTS.json records all nine trials, M6 changes and exploratory S3. BLOCK-CONVERGENCE.json records seed 331 and six initialization pairs. Reference suite passed 98 tests. S4-RESULTS.json records the full trial, oracle and interaction controls. Clean reference suite passed 98 tests. S4-PLASTICITY.json records both widths and controls. Clean reference suite passed 98 tests. S4-DIRECTIONS.json records six paired trials and S4. Clean reference suite passed 98 tests. S4-PRECISION.json records six paired precision trials, S4 and exploratory controls. Clean reference suite passed 98 tests. AETHER-EXECUTION.json records 18 matched timings, S4, memory overrun and SEF/CGP projections. Clean reference suite passed 98 tests. PAGED-S4.json records replay, six trials, conventional baselines and all held-out results. Clean reference suite passed 98 tests. FRESH-RESULTS.json retains predictions, comparisons, routing and resources. 98 reference tests, archive refusal controls, pinned module identity, CGP queue and real integration checks passed."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "docs/NEURAL-SCALING-RESULTS.json, 98 host tests and Aether release VM. Full coupled ladder, all updated and frozen slots checked. POOLED-RESULTS.json records all 18 primary trials. Four additional tests passed. INDEPENDENT-RESULTS.json records all nine trials, M6 changes and exploratory S3. BLOCK-CONVERGENCE.json records seed 331 and six initialization pairs. Reference suite passed 98 tests. S4-RESULTS.json records the full trial, oracle and interaction controls. Clean reference suite passed 98 tests. S4-PLASTICITY.json records both widths and controls. Clean reference suite passed 98 tests. S4-DIRECTIONS.json records six paired trials and S4. Clean reference suite passed 98 tests. S4-PRECISION.json records six paired precision trials, S4 and exploratory controls. Clean reference suite passed 98 tests. AETHER-EXECUTION.json records 18 matched timings, S4, memory overrun and SEF/CGP projections. Clean reference suite passed 98 tests. PAGED-S4.json records replay, six trials, conventional baselines and all held-out results. Clean reference suite passed 98 tests. FRESH-RESULTS.json retains predictions, comparisons, routing and resources. 98 reference tests, archive refusal controls, pinned module identity, CGP queue and real integration checks passed. EXCHANGE-RESULTS.json, LINK-RESULTS.json and STABILITY-RESULTS.json. 98 local reference tests passed. See EXCHANGE.md."
     },
     {
       "id": "replay",
       "kind": "runtime",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "Clean archive at aad34371f30af45bad5f0c944e6cfde26082a694 reproduced every bank checkpoint and all three seed scores. Coupled trials matched hashes before and after the added oracle. Clean archive reproduced nine frozen final and midpoint hashes. Nine shared checkpoints restored in new processes. Clean archive reproduced six smaller checkpoint pairs. Nine final checks passed in a fresh process. Twelve smaller runs resumed in new processes across worker counts. S3 matched the historical checkpoint and passed fresh inference. S4 cold restart and full independent checkpoint replay. Smaller generic VM resumed specialized state. Compared 95 and 97 hidden units against generic Aether. Cold inference on 32 fresh examples matched independent evaluation. Clean replay reproduced all 30 small checkpoints. Cold S4 inference and a sixth update agreed with the independent verifier. Clean replay reproduced Q20 S4 and all paired checkpoint digests. Cold resume reproduced six small final models. Clean default run reproduced updates six through ten. Second worker partition reproduced update ten. Two paged runs reproduced every ranked checkpoint from six through ten. Six new archives reconstructed exactly. Interrupted writes rolled back. Clean CPU repeat reproduced all 36 prediction series, training histories and decisions. Direct checkpoint arithmetic matched 576 of 576 predictions. See docs/REPRODUCE.md."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "Clean archive at aad34371f30af45bad5f0c944e6cfde26082a694 reproduced every bank checkpoint and all three seed scores. Coupled trials matched hashes before and after the added oracle. Clean archive reproduced nine frozen final and midpoint hashes. Nine shared checkpoints restored in new processes. Clean archive reproduced six smaller checkpoint pairs. Nine final checks passed in a fresh process. Twelve smaller runs resumed in new processes across worker counts. S3 matched the historical checkpoint and passed fresh inference. S4 cold restart and full independent checkpoint replay. Smaller generic VM resumed specialized state. Compared 95 and 97 hidden units against generic Aether. Cold inference on 32 fresh examples matched independent evaluation. Clean replay reproduced all 30 small checkpoints. Cold S4 inference and a sixth update agreed with the independent verifier. Clean replay reproduced Q20 S4 and all paired checkpoint digests. Cold resume reproduced six small final models. Clean default run reproduced updates six through ten. Second worker partition reproduced update ten. Two paged runs reproduced every ranked checkpoint from six through ten. Six new archives reconstructed exactly. Interrupted writes rolled back. Clean CPU repeat reproduced all 36 prediction series, training histories and decisions. Direct checkpoint arithmetic matched 576 of 576 predictions. See docs/REPRODUCE.md. Clean recovery checkout reproduced 27 records across four studies excluding resource variation. Independent arithmetic agreed. 315 viewer states checked with a simulated DOM."
     },
     {
       "id": "staging",
@@ -537,26 +643,26 @@
     {
       "id": "main",
       "kind": "runtime",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49075428592 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49075428615 on e9cf901bff8eea4d00c9f8c1352da3207f042ec4. Prior evidence https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49048635949 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49046981495 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49044991870 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49019164339 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49017764564 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49016125904 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48995714056 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990987486 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986999086 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985361140 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984903040 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984723589"
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49077734322 on 919b61c1dd1a8ee804dee06c61903b261c927bed following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49077567105 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49077194735. Earlier checks https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49075428592 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49075428615 on e9cf901bff8eea4d00c9f8c1352da3207f042ec4. Prior evidence https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49048635949 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49046981495 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49044991870 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49019164339 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49017764564 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49016125904 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48995714056 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48990987486 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48986999086 following https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48985361140 and https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984903040 and parent https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48984723589"
     },
     {
       "id": "publication",
       "kind": "publication",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e9cf901bff8eea4d00c9f8c1352da3207f042ec4"
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/919b61c1dd1a8ee804dee06c61903b261c927bed"
     },
     {
       "id": "branches",
       "kind": "review",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "Observed zero open pull requests and verified main at the tested implementation. Only main remains. GitHub settings showed no rulesets and automatic head deletion off. Both gh API audits exited 4. Git confirmed main alone after retirement. Branch creation enforcement is outstanding."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "Remote Git confirmed only main and GitHub returned zero open PRs. No new branch. Prior settings review found no branch creation ruleset or auto-deletion. CLI audits still unverified."
     },
     {
       "id": "evolution",
       "kind": "review",
-      "subject": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-      "reference": "docs/NEURAL-SCALING-Keeper.patch proposes evidence requirements for coupled scale claims. Source and evolution guard passed against the frozen version. Pending Keeper review. Steward review requested at https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2. No independent acceptance recorded."
+      "subject": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+      "reference": "docs/NEURAL-SCALING-Keeper.patch proposes evidence requirements for coupled scale claims. Source and evolution guard passed against the frozen version. Pending Keeper review. Steward review requested at https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2. No independent acceptance recorded. EXCHANGE-Keeper.patch is an independent proposal at the same base. Source validation and evolution guard passed. Tests 223 passed, one Windows-only skip."
     }
   ],
   "evolution": {
@@ -577,26 +683,28 @@
     "Six wins over uniform and three over shuffled leave the causal value of ranking unresolved. The added S4 input and bias slots did not move after two steps. The accepted pruning on seed 419 changed subsequent learning.",
     "All 24 S4 velocities survived and 16 input coordinates changed in Q20 storage. None of these 16 changed in projection after one step. Small gains also occurred in the static architecture. Full inspector layout unverified. GitHub CLI audit exited 4, so branch enforcement remains unverified. Remote refs independently inspected.",
     "Registered trials passed. The exploratory extended run failed the memory criterion at update nine. Fresh default and adjusted runs passed. No general allocator guarantee. SEF and CGP are pinned read-only pilots. Both Actions runs passed on the implementation SHA. Integrated staging retired and zero PRs observed.",
-    "Paging passed the memory target twice. Size benefit failed. The supplementary float64 and activity audit is independent from Aether training. Full browser layout is unverified. Both Actions runs passed on the implementation SHA. Zero open PRs observed. Integrated staging retained because browser approval review hit a usage limit. Live branch creation controls still unverified after gh exited 4. Follow-up at e9cf901bff8eea4d00c9f8c1352da3207f042ec4 confirmed two negative width results. Both main workflows passed. Viewer assertions passed for 36 selections. Full browser layout remains unverified. Only main remains. GitHub settings showed no rulesets and automatic head deletion off. Both gh API audits exited 4. Git confirmed main alone after retirement. Branch creation enforcement is outstanding."
+    "Paging passed the memory target twice. Size benefit failed. The supplementary float64 and activity audit is independent from Aether training. Full browser layout is unverified. Both Actions runs passed on the implementation SHA. Zero open PRs observed. Integrated staging retained because browser approval review hit a usage limit. Live branch creation controls still unverified after gh exited 4. Follow-up at e9cf901bff8eea4d00c9f8c1352da3207f042ec4 confirmed two negative width results. Both main workflows passed. Viewer assertions passed for 36 selections. Full browser layout remains unverified. Only main remains. GitHub settings showed no rulesets and automatic head deletion off. Both gh API audits exited 4. Git confirmed main alone after retirement. Branch creation enforcement is outstanding. Matched trials failed both advantage gates. Large-graph divergence preserved. Only Q20 passed the smaller-step gate. Three independent workflow runs passed on main. Capability workflow not triggered. No upstream changes."
   ],
   "remaining": [
     "Continuous experiential learning remains suspended.",
     "Sustained S4 training across tasks, equal-compute comparisons, broader CGP and SEF adoption and learned structural improvement remain open.",
     "Cross-client mirrors, Keeper propagation and independent review in issue 2 remain open. GitHub settings showed no rulesets and automatic head deletion off. Both gh API audits exited 4. Git confirmed main alone after retirement. Branch creation enforcement is outstanding.",
-    "Future trials need disjoint inputs. Characterize reduction frame and disk limits. Keep CGP on loopback pending authenticated, validated state transfer."
+    "Future trials need disjoint inputs. Characterize reduction frame and disk limits. Keep CGP on loopback pending authenticated, validated state transfer.",
+    "Check internal learning over disjoint tasks and more seeds. Single-frame sparse execution does not yet partition graph gradients at S4."
   ],
   "publication": {
     "initial_sha": "c838be4c486837faf81b01bb0cd5121aee65a187",
-    "remote_sha": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
-    "commit_sha": "e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
+    "remote_sha": "919b61c1dd1a8ee804dee06c61903b261c927bed",
+    "commit_sha": "919b61c1dd1a8ee804dee06c61903b261c927bed",
     "branch": "main",
-    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/e9cf901bff8eea4d00c9f8c1352da3207f042ec4",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/919b61c1dd1a8ee804dee06c61903b261c927bed",
     "open_pull_requests": 0,
     "changed_files": [
       ".github/workflows/capability-probes.yml",
       ".github/workflows/independent.yml",
       ".github/workflows/neural-coupling.yml",
       ".github/workflows/neural-report.yml",
+      "LICENSE.md",
       "README.md",
       "docs/AETHER-EXECUTION.html",
       "docs/AETHER-EXECUTION.json",
@@ -604,9 +712,14 @@
       "docs/BLOCK-CONVERGENCE.html",
       "docs/BLOCK-CONVERGENCE.json",
       "docs/BLOCK-CONVERGENCE.md",
+      "docs/EXCHANGE-RESULTS.json",
+      "docs/EXCHANGE.md",
       "docs/FRESH-EVALUATION.md",
+      "docs/FRESH-RESULTS.json",
+      "docs/FRESH.html",
       "docs/INDEPENDENT-BLOCKS.md",
       "docs/INDEPENDENT-RESULTS.json",
+      "docs/LINK-RESULTS.json",
       "docs/NEURAL-SCALING-CONTROLS.md",
       "docs/NEURAL-SCALING-Keeper.patch",
       "docs/NEURAL-SCALING-RESULTS.json",
@@ -619,6 +732,7 @@
       "docs/POOLED-CHECKPOINTS.json",
       "docs/POOLED-RESULTS.json",
       "docs/POOLED-TRAINING.md",
+      "docs/REPRODUCE.md",
       "docs/S4-DIRECTIONS.html",
       "docs/S4-DIRECTIONS.json",
       "docs/S4-DIRECTIONS.md",
@@ -661,7 +775,9 @@
       "experiments/independent/cgp_inspect.mjs",
       "experiments/independent/check_boundaries.py",
       "experiments/independent/check_directions.py",
+      "experiments/independent/check_exchange.py",
       "experiments/independent/check_inspection.py",
+      "experiments/independent/check_links.py",
       "experiments/independent/check_paged.py",
       "experiments/independent/check_precision.py",
       "experiments/independent/check_standalone.py",
@@ -669,8 +785,12 @@
       "experiments/independent/convergence.py",
       "experiments/independent/direction_experiment.py",
       "experiments/independent/directions.py",
+      "experiments/independent/exchange.py",
       "experiments/independent/fine_experiment.py",
       "experiments/independent/fresh.py",
+      "experiments/independent/graph_frame.ae",
+      "experiments/independent/graph_vm.py",
+      "experiments/independent/link_precision.py",
       "experiments/independent/million.py",
       "experiments/independent/paged.py",
       "experiments/independent/paged_study.py",

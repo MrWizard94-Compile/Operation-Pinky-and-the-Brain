@@ -1,5 +1,9 @@
 # Reproduce the CPU experiments
 
+For the later matched graph, precision and stability trials, use the
+[three reproduction commands](EXCHANGE.md#limits-and-reproduction)
+with the same Aether checkout and CPU environment.
+
 ## Small public check
 
 Use a checkout containing this document, on Linux with Python 3.11+
