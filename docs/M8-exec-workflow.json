@@ -1,0 +1,408 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-m8-exec-2026-12-13",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Supervisor cold restart and bounded typed configuration graphs through executable freeze.",
+  "candidate": "50799c2d656364d104c2fa3d544e55e61b358cb3",
+  "claim": "partial",
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "reference": "Director authorization for OPB persistent and generalized orchestration.",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ab7a4250f35d665207ad5c5a4e49ba1d32aeeb18",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/61b7fbbdd9e77f6cdee11d4f0ac63e0c0277a4c8",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/tree/50799c2d656364d104c2fa3d544e55e61b358cb3/orchestration",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "reference": "docs/M8-exec-B.json SHA-256 bb2f4c78c9bf2172f1b2416b128a57f1cfac3545d6a9021f4f8fca988e4eff2c and docs/M8-exec-A.json",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "ci",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49117791409",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "pilot",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49117791446",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "cost",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49117791423",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "reference": "docs/M8-EXEC.md",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/50799c2d656364d104c2fa3d544e55e61b358cb3",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "reference": "Remote main only and zero open PRs. Branch scripts lack gh authentication.",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "reference": "docs/M8-exec-Keeper.patch checked separately on v7.18.0.",
+      "subject": "50799c2d656364d104c2fa3d544e55e61b358cb3"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Bounded OPB phases A through C.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Checked baseline, mirrors and M8 records.",
+      "evidence": [
+        "baseline",
+        "review"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Separate supervisor and journal, native typed graph dispatch.",
+      "evidence": [
+        "source",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Frozen cold restarts and five-variable configuration studies.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Published Aether, adapters, controls and CI.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Clean exports and six workflows passed. Gate disclosure followed the original correction.",
+      "evidence": [
+        "local",
+        "ci",
+        "cost",
+        "pilot"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Checked unresolved states and enumeration baseline.",
+      "evidence": [
+        "local",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Partial assessment across 15 items.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified remote tree 9d4aef1a7145adeb271f0c9f178afbd6c4d4c8a5.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Independent review, branch enforcement and wider installation open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "EXEC-1",
+      "criterion": "72 exits and 144 cold reads without duplicate commits or false acknowledgements",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "EXEC-2",
+      "criterion": "12 supervisor controls including stale journals and damaged state",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "EXEC-3",
+      "criterion": "144 verified traces and replays plus 48 exact prefix continuations",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "EXEC-4",
+      "criterion": "Bounded resources, prior workflows, direct and conventional comparisons",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Technical criteria passed, governance incomplete.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned stock Aether artifacts compared.",
+      "evidence": [
+        "source",
+        "local"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Branch scripts unavailable and gate disclosure late.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Cold starts, graph parity and adverse controls passed.",
+      "evidence": [
+        "local",
+        "pilot"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Documented trust and replay boundaries.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Synthetic inputs and local authority only.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Measured clocks, wire bytes, RSS and launch counts.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Linux CPU, SQLite and Aether.",
+      "evidence": [
+        "local",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Tested clean implementation archives.",
+      "evidence": [
+        "publication",
+        "local"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No paid inference, purchases or deployment.",
+      "evidence": [
+        "local",
+        "authority"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Verified repeatable task traces and receipts.",
+      "evidence": [
+        "local",
+        "ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original code using pinned OPB and Aether primitives.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "One integrator with expected parent.",
+      "evidence": [
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Raw evidence and commands published with record.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Reviewed failure modes and remaining governance gaps.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Verified pin and isolated mirror.",
+    "Retained prefix preflight failure and restored per-suite CI gate.",
+    "Distinguished pure graph replay from supervisor commit recovery."
+  ],
+  "remaining": [
+    "Branch enforcement, wider installations, independent review and Keeper reconciliation.",
+    "Disclosure followed the coverage correction.",
+    "No graph effect journal, provider promotion or continuous learning."
+  ],
+  "publication": {
+    "initial_sha": "ab7a4250f35d665207ad5c5a4e49ba1d32aeeb18",
+    "remote_sha": "50799c2d656364d104c2fa3d544e55e61b358cb3",
+    "commit_sha": "50799c2d656364d104c2fa3d544e55e61b358cb3",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/50799c2d656364d104c2fa3d544e55e61b358cb3",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/m8-exec.yml",
+      "GATE-CHANGES.json",
+      "docs/M8-EXEC.md",
+      "docs/M8-exec-A-dev.json",
+      "docs/M8-exec-A-smoke.json",
+      "docs/M8-exec-A.json",
+      "docs/M8-exec-preflight.json",
+      "orchestration/configure.py",
+      "orchestration/graph_trial.py",
+      "orchestration/network.ae",
+      "orchestration/persistent.py",
+      "orchestration/restart.py",
+      "orchestration/supervisor.ae"
+    ]
+  }
+}

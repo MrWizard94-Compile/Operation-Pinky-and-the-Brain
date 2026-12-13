@@ -59,3 +59,21 @@ jobs:
           if len(d['cases']) != 48 or len(d['graphs']) != 3:
               raise ValueError('graph coverage')
           PY
+      - name: Check published recovery records and graph traces
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json, pathlib, sys
+          def stable(d):
+              return {key: val for key, val in d.items() if key != 'metrics'}
+          def traces(d):
+              return dict(d, graphs={k:v['trace'] for k,v in d['graphs'].items()})
+          for study, filename, project in [('A','restart',stable), ('B','graphs',traces)]:
+              live = json.loads((pathlib.Path(sys.argv[1]) / (filename+'.json')).read_text())
+              saved = json.loads(pathlib.Path(f'docs/M8-exec-{study}.json').read_text())
+              for key in ['build','controls','dev'] + (['graphs','totals'] if study == 'B' else []):
+                  if live[key] != saved[key]:
+                      raise ValueError((study,key))
+              if list(map(project, live['cases'])) != list(map(project, saved['cases'])):
+                  raise ValueError((study,'published evidence mismatch'))
+          PY

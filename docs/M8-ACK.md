@@ -1,5 +1,7 @@
 # M8 · Recovering an acknowledgement after COMMIT
 
+[Follow-up with supervisor termination and cold restart](M8-EXEC.md)
+
 ## Registration · 2026-12-13
 
 Baseline bd49e14473eeeeb4ba6fd3f58c75fceea018c4cc covered writer death

@@ -48,6 +48,11 @@ locally. All 288 interrupted runs recovered the expected rows.
 recovered 144/144 results after writers exited just after commit. Repeated
 readback left every journal unchanged.
 
+[Supervisor restart and task graphs](docs/M8-EXEC.md) · Across 72 exits,
+24 pending cases stayed unresolved and none repeated a committed effect.
+Three Aether graphs matched independent checks on 48 configuration requests.
+Enumeration alone also solved every feasible request.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run
