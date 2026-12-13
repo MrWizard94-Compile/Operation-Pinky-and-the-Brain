@@ -28,8 +28,11 @@ probe leaves the value of learned communication open.
 **[M8 · Replay a three-agent decision](docs/M8-PILOT.md)** — An Aether executive
 delegates recall and neural inference, then asks a constraint solver to combine
 the replies with context. All 72 held-out decisions matched direct dispatch.
-Direct dispatch was 5.3× faster at the median. The executive adds a verifiable
-trace and restart from either intermediate step. Governance remains open.
+The original direct path returned only four bytes and ran 5.3× faster.
+[With identical 55-byte receipts](docs/M8-COST.md), the executive took about
+1.3% longer locally. Only the CI runner detected a clear timing difference.
+Sealing accounted for 99.28% of the extra VM instructions in a 24-goal sample.
+The executive supports restart from either intermediate step. Governance remains open.
 [Original handoff](docs/AETHER-COGNITIVE-ORCHESTRATION.md) · [Raw evidence](docs/M8-results.json)
 
 ## Try it locally

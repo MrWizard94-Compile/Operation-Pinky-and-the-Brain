@@ -1,0 +1,76 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..2178cbc 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-13
++
++- `PERF-REASON-001` requires matching output obligations before attributing a performance difference to an internal component.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..99a93d2 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,10 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-13 — Attributing end-to-end costs (`PERF-REASON-001`)
++
++**Gap.** The same final decision can have very different costs when only one path builds and seals a replayable record. An endpoint ratio then confounds coordination with evidence generation.
++
++**Change.** Check that both paths deliver equivalent required outputs and effects before using an end-to-end difference to estimate a component cost. An unmatched comparison may still describe whole alternatives.
++
++**Falsifier.** A comparison of a decision against a decision plus an integrity record must fail as a scheduler estimate unless it controls for the additional work. A report limited to comparing the two complete alternatives remains admissible.
++
++**Scope.** New component attribution claims only. No migration or authority changes.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/ENGINEERING.md b/law/ENGINEERING.md
+index 8b20b5e..9350d5b 100644
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -382,0 +383,5 @@ frames are not elapsed time.
++Before attributing an end-to-end difference to one component, verify
++equivalent required outputs and side effects on both paths, including
++validation, evidence generation and persistence where applicable.
++When these obligations differ, measure a matched control or limit the
++claim to the complete alternatives and disclose the unmatched work.

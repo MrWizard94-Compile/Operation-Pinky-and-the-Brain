@@ -66,3 +66,143 @@ cue sets. All 72 originally intended tuples including diagnostic selection
 matched the original generator's last 72 tuples. Concatenated binary goals
 SHA-256 `dfaa4919c617442f832b530e1d6d8ea731596e29d7ad260e6072947d0844d89a`.
 No computational, ordering, timing or threshold change.
+
+## Results · 2026-12-13
+
+**With identical receipts, the executive took about 1.3% longer at the
+median paired ratio locally and 1.2% longer on GitHub.** Only the GitHub
+interval excluded zero. The old 5.3× comparison described two complete
+paths with different outputs. Most of the extra interpreter work went
+into producing the integrity digest.
+
+[Corrected freeze](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/d04569abbc09f492bc9d0cc12f75b48f312c6b1d)
+· [Local raw measurements](M8-cost-results.json)
+· [CI summary](M8-cost-ci.json)
+· [CI job](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49104392721)
+· [Original pilot regression](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49104392593)
+
+All four paths agreed with the independent predictions for 72 fresh goals
+in both rounds (576 observations). Each seed passed 24/24, covering all
+16 neural prefixes collectively. Every paired S and E receipt was identical.
+The original executive also accepted a static receipt on terminal replay.
+Both new entries refused all nine invalid development packets each.
+The production launcher rejected both experimental names.
+
+| Fresh decision | Output | Local ms | CI ms | VM instructions | VM byte-work |
+|---|---:|---:|---:|---:|---:|
+| D · direct | 4 B | 1.526 | 1.081 | 8,706.5 | 371 |
+| T · direct with events | 23 B | 1.546 | 1.093 | 10,318.5 | 641 |
+| S · direct with sealed events | 55 B | 8.591 | 6.976 | 941,575.5 | 108,499 |
+| E · executive with sealed events | 55 B | 8.660 | 7.049 | 946,722.5 | 108,539 |
+
+Wall times are medians of the two-round average per goal. Counter medians
+use a separate 24-goal sample. The CI summary reproduced every counter
+median and contrast. Measured call payloads totaled 78,912 bytes in and
+19,728 out. The GitHub runner is a second environment using the same
+inputs. Its workflow emitted a summary only. The local raw file retains
+individual timings, packet sizes and counters.
+
+### Paired differences
+
+Each row shows the median of within-goal differences in microseconds with
+the registered descriptive 95% interval. These medians need not add up.
+
+| Contrast | Local µs [interval] | CI µs [interval] | Median extra instructions |
+|---|---:|---:|---:|
+| E − S · executive vs fixed order, same seal | 110 [−118, 369] | 87 [63, 127] | 5,147 |
+| T − D · ordered event body | 63 [−43, 102] | 17 [2, 25] | 1,611 |
+| S − T · seal and return digest | 6,942 [6,833, 7,105] | 5,880 [5,855, 5,902] | 931,257 |
+| E − D · complete paths | 7,210 [7,055, 7,271] | 5,964 [5,942, 5,985] | 938,012 |
+
+E − S by seed 829, 839 and 853 was +290, +84 and +29 µs locally and
++61, +111 and +94 µs on CI. E took longer on 39/72 local and 53/72 CI
+pairs. The point estimates are small. The local interval cannot establish
+a nonzero penalty or equivalence. Bootstrap resampling reflects variation
+across these goals, with process launch noise and only two rounds. It
+does not establish a portable latency bound.
+
+In **24/24** diagnostic samples S − T accounted for more than half of E − D
+by instruction count. The median per-goal fraction was **99.28%**.
+S − T includes forming the hash input, SHA-256, joining the digest to the
+body and returning 32 more bytes. T − D includes static ordering and trace
+construction. E − S includes mailbox traversal, matching dependencies and
+other executive checks. No result isolates a single function. No checkpoint
+I/O was timed. These are three-task graphs with fixed workers. Scheduling
+cost on larger graphs remains unknown.
+
+### Reproduce
+
+Use the [M8 Linux prerequisites and pinned sibling](M8-PILOT.md#reproduce-and-inspect).
+The default command runs the complete new evaluation. The second command
+checks the published evidence offline without a compiler or Aether checkout.
+Give the checker the new JSON path to compare deterministic fields as well.
+
+```sh
+python3 -B -W error orchestration/cost.py --aether ../m8-aether > /tmp/m8-cost.json
+python3 -B -W error orchestration/check_cost.py
+python3 -B -W error orchestration/check_cost.py /tmp/m8-cost.json
+```
+
+* [Aether comparison](../orchestration/cost.ae) orders two producers
+  by priority then ID. It calls them in the order it records and passes
+  their values directly to the solver. It reuses the original authorization,
+  admission, worker, registry and sealing weaves. The ordinary M8 artifact
+  is unchanged. Only the opt-in experiment includes the two additional entries.
+* [Evaluator](../orchestration/cost.py) selects a balanced order from DTES,
+  TSDE, SETD and EDST, then reverses it for round two. Each `cases` row
+  stores the binary goal and receipt in hex, the order, two start indices
+  into `calls`, mean microseconds by arm and, for sampled goals,
+  `work` pairs of consumed fuel and byte-work. Call rows record entry,
+  input bytes, output bytes, seconds, host KiB and maximum child KiB.
+  Intervals use sorted draw indices 124 and 4874 starting at zero.
+* The stock pinned VM ran all timed observations. For a separate
+  [counter readout](../orchestration/cost.py) a temporary copy of the
+  verified C source reports the existing fuel and work debits at successful
+  return. No upstream file or resource debit changed. All 96 diagnostic
+  outputs matched the stock predictions. Neither byte-work nor fuel measures
+  physical memory traffic. The Aether SHA-256 library processes words with
+  table-driven nibble operations. Further profiling would be needed to
+  attribute work inside that implementation.
+* [Offline audit](../orchestration/check_cost.py) checks the frozen corpus
+  digest, disjoint cues, receipt hashes, sample coverage and paired timing
+  and counter medians. Development fault injections into goal bytes,
+  receipt bytes, indices, per-goal timings and counter contrasts all failed
+  the audit as intended. Live comparisons also require the same build,
+  control responses and individual counters.
+
+Local hardware reported AMD EPYC 9V74, Linux 6.18.64 x86-64, Python 3.12.16
+and GCC 14.2.0. The clean archive run took 5.504 s including 1.701 s build.
+694 VM launches covered 596 stock calls, 96 diagnostics, forge and verify.
+Two separate compiler invocations built the VMs. Linux high-water readings
+were 14,720 KiB host and 46,260 KiB maximum child including compilation.
+The 60,980 KiB sum is a conservative proxy for this serial workload.
+The 98 reference tests, quick experiment check and original M8 comparison
+passed. The old guest hashes, packet lengths, control outcomes, recovered
+state and all 72 original traces reproduced. No neural study was retrained.
+
+### Failures and limits
+
+The [initial development run](M8-cost-unbalanced.json) used TSED instead
+of TSDE, repeating position assignments. It is excluded from inference.
+The [corrected development run](M8-cost-dev.json) passed with a check
+for all four positions and all twelve directed adjacent pairs. The
+separate preflight failure and correction above preceded primary timing.
+The two rounds used the registered fresh suites without changing thresholds.
+
+The [workflow record](M8-cost-workflow.json) covers the tested experiment.
+Constitution v7.18.0 at `0b9c52ee9026bee33aa4a01c5e61c6c2723455d6`
+and all 26 isolated mirror files matched. Other installed clients and
+branch enforcement remain unverified. Both branch scripts failed GitHub
+CLI authentication (exit 4). Git and the GitHub connector independently
+provide the observed branch and PR inventory. The [Keeper proposal](M8-cost-Keeper.patch)
+would require matched output obligations before attributing latency to
+a component. It passed source validation, evolution guard, apply-check
+with `--unidiff-zero` and 224 tests with one Windows-specific skip.
+It is staged only and shares a base version with the earlier queued proposal.
+Keeper must reconcile the version and ledger before accepting either together.
+
+**Next finite question.** Can an Aether-native SHA-256 implementation
+reduce measured instruction count on 152-byte receipt inputs while retaining
+standard test-vector parity and byte-identical replay? Any upstream change
+requires separate authority. Preserve the digest and refusal behavior.
+Continuous experiential learning remains paused.

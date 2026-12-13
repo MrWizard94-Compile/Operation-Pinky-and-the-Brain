@@ -38,3 +38,5 @@ jobs:
           if data["summary"]["launches"] != 694 or len(data["cases"]) != 72:
               raise ValueError("incomplete primary sample")
           PY
+      - name: Compare with published goals, receipts and diagnostic observations
+        run: python3 -B -W error orchestration/check_cost.py "$RUNNER_TEMP/cost.json"

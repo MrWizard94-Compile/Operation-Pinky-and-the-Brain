@@ -309,7 +309,7 @@ or learning is authorized.
   had trouble with event-stream comments. No Rust CLI qualification is
   claimed. Only the unchanged pinned seed and C99 VM produced the evidence.
 
-**Next question.** On fresh goals with the same graph and outputs, how much
+**Follow-up [measured here](M8-COST.md).** On fresh goals with the same graph and outputs, how much
 of the observed overhead remains when direct dispatch must emit the same
 replayable trace and digest? Freeze that comparator
 before measuring. Continuous experiential learning stays paused.
