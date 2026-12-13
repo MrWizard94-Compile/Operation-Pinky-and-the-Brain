@@ -25,6 +25,8 @@ probe leaves the value of learned communication open.
 [Reproduce the experiments](docs/REPRODUCE.md) ·
 [Independent review request](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2)
 
+[Proposed Aether-native cognitive orchestration and Work handoff](docs/AETHER-COGNITIVE-ORCHESTRATION.md) — independent Rerun-inspired architecture; implementation unstarted.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run
