@@ -1,0 +1,121 @@
+diff --git a/crates/aether-core/src/lib.rs b/crates/aether-core/src/lib.rs
+index 5d75b06..0355964 100644
+--- a/crates/aether-core/src/lib.rs
++++ b/crates/aether-core/src/lib.rs
+@@ -3097,0 +3098 @@ fn forge_product_seed_entry(weave_name: &str, input: &str) -> Result<Vec<u8>, Co
++                || packet.code == "AE-SEED-020"
+@@ -3102 +3103 @@ fn forge_product_seed_entry(weave_name: &str, input: &str) -> Result<Vec<u8>, Co
+-                        Span::synthetic(),
++                        Span::new(packet.line, packet.column),
+diff --git a/seed/aether_seed.ae b/seed/aether_seed.ae
+index 571b539..c5701e8 100644
+--- a/seed/aether_seed.ae
++++ b/seed/aether_seed.ae
+@@ -2,0 +3,73 @@ world seed
++weave span_digits [n: Whole] -> Text:
++  bind digits <- "0123456789"
++  bind mutable value <- n
++  bind mutable output <- ""
++  bind mutable piece <- ""
++  bind mutable index <- 0
++  bind mutable end <- 0
++  while less 0 value:
++    revise index <- remainder value 10
++    revise end <- sum index 1
++    revise piece <- cut borrow digits index end
++    revise output <- join borrow piece borrow output
++    revise value <- quotient value 10
++  yield move output
++
++weave continuing_bind [borrow source: Text] -> Text:
++  bind size <- measure borrow source
++  bind mutable cursor <- 0
++  bind mutable line <- 0
++  bind mutable depth <- 0
++  bind mutable pending <- 0
++  bind mutable indent <- 0
++  bind mutable code <- 0
++  bind mutable end <- 0
++  bind mutable hit <- 0
++  bind mutable body <- ""
++  bind mutable message <- ""
++  bind mutable digits <- ""
++  revise hit <- seek borrow source "    bind " 0
++  choose less hit 0:
++    revise cursor <- size
++  while less cursor size:
++    revise line <- sum line 1
++    revise end <- seek borrow source "\n" cursor
++    choose less end 0:
++      revise end <- size
++    revise indent <- 0
++    revise code <- glyph borrow source cursor
++    while same code 32:
++      revise cursor <- sum cursor 1
++      revise indent <- sum indent 1
++      revise code <- glyph borrow source cursor
++    choose less cursor end:
++      choose same code 35:
++        revise code <- 0
++      otherwise:
++        revise body <- cut borrow source cursor end
++        choose less indent depth:
++          choose same indent 0:
++            revise depth <- 0
++          otherwise:
++            revise message <- "AETHER_SEED_ERROR:{\"schema\":\"aether.seed-error/v1\",\"code\":\"AE-SEED-020\",\"message\":\"bind is only allowed in a weave root; use a mutable root binding with revise inside blocks\",\"line\":"
++            revise digits <- call span_digits pending
++            revise message <- join borrow message borrow digits
++            revise message <- join borrow message ",\"column\":"
++            revise depth <- sum depth 1
++            revise digits <- call span_digits depth
++            revise message <- join borrow message borrow digits
++            revise message <- join borrow message ",\"origin\":\"seed-speak\"}"
++            revise end <- size
++        choose same depth indent:
++          revise hit <- seek borrow body "yield " 0
++          choose same hit 0:
++            revise depth <- 0
++        choose same depth 0:
++          choose less 2 indent:
++            revise hit <- seek borrow body "bind " 0
++            choose same hit 0:
++              revise pending <- line
++              revise depth <- indent
++    revise cursor <- sum end 1
++  yield move message
++
+@@ -3,0 +77,9 @@ weave compile [borrow source: Text] -> Bytes:
++  bind diagnostic <- call continuing_bind borrow source
++  bind mutable result <- bytes ""
++  choose same borrow diagnostic "":
++    revise result <- call compile_unit borrow source
++  otherwise:
++    speak borrow diagnostic
++  yield move result
++
++weave compile_unit [borrow source: Text] -> Bytes:
+@@ -9517,0 +9600,6 @@ weave compile_modules [borrow catalog: Text] -> Bytes:
++  bind mutable diagnostic <- ""
++  bind mutable order <- ""
++  bind mutable index <- 0
++  bind mutable count <- 0
++  bind mutable key <- ""
++  bind mutable unit_source <- ""
+@@ -9536 +9624,15 @@ weave compile_modules [borrow catalog: Text] -> Bytes:
+-      revise output <- call compile borrow elaborated
++      revise order <- call modules_graph_order borrow catalog
++      revise count <- call modules_set_count borrow order
++      while less index count:
++        revise key <- call modules_set_nth borrow order index
++        revise unit_source <- call modules_catalog_source borrow catalog borrow key
++        revise diagnostic <- call continuing_bind borrow unit_source
++        revise index <- sum index 1
++        choose same borrow diagnostic "":
++          revise key <- ""
++        otherwise:
++          revise index <- count
++      choose same borrow diagnostic "":
++        revise output <- call compile_unit borrow elaborated
++      otherwise:
++        speak borrow diagnostic

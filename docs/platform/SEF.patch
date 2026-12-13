@@ -1,0 +1,90 @@
+diff --git a/work/wpai-exec/execution_backends.py b/work/wpai-exec/execution_backends.py
+index 4d0620c..8eb46ca 100644
+--- a/work/wpai-exec/execution_backends.py
++++ b/work/wpai-exec/execution_backends.py
+@@ -159 +159 @@ class _WindowsJobGuard:
+-            return
++            raise BackendRefusalError("unsupported_platform", "Job Objects require Windows")
+@@ -291,0 +292,2 @@ def run_managed_subprocess(ctx: Any, spec: ManagedCommandSpec) -> ManagedProcess
++    if not IS_WINDOWS or not ManagedSubprocessBackend.capabilities.supports_current_platform():
++        raise BackendRefusalError("unsupported_platform", "Class B requires Windows Job Objects")
+@@ -509 +511 @@ class ManagedSubprocessBackend(ExecutionBackend):
+-        supported_platforms=("win32", "linux", "darwin"),
++        supported_platforms=("win32",),
+diff --git a/work/wpai-exec/execution_policy.py b/work/wpai-exec/execution_policy.py
+index f95d5a4..7a77758 100644
+--- a/work/wpai-exec/execution_policy.py
++++ b/work/wpai-exec/execution_policy.py
+@@ -590,0 +591 @@ class PolicyEngine:
++        from execution_backends import BackendRefusalError
+@@ -602 +603 @@ class PolicyEngine:
+-        except PolicyViolationError:
++        except (PolicyViolationError, BackendRefusalError):
+diff --git a/work/wpai-exec/tests/test_catalog_policy_and_w2.py b/work/wpai-exec/tests/test_catalog_policy_and_w2.py
+index 9723c34..312916d 100644
+--- a/work/wpai-exec/tests/test_catalog_policy_and_w2.py
++++ b/work/wpai-exec/tests/test_catalog_policy_and_w2.py
+@@ -235,0 +236,7 @@ class Stage21CatalogAndAdapterTests(unittest.TestCase):
++        if sys.platform != "win32":
++            for profile, names in (("sef_readonly_v1", ["repo_health_v1"]), ("sef_local_offline_v1", [])):
++                self.assertEqual([w["public_name"] for w in app.CATALOG.list_workflows(policy=profile)], names)
++                self.assertEqual([t["name"] for t in app.CATALOG.mcp_tools_list(policy=profile)],
++                                 names + [DECLARATIVE_PLAN_TOOL_NAME])
++            return
++
+@@ -368 +375 @@ class Stage22PolicyAndGovernanceTests(unittest.TestCase):
+-        self.assertEqual((res_hard.state, res_hard.refusal_code), ("REFUSED", "unsupported_hard_control"))
++        self.assertEqual((res_hard.state, res_hard.refusal_code), ("REFUSED", "unsupported_hard_control" if sys.platform == "win32" else "unsupported_platform"))
+@@ -377 +384 @@ class Stage22PolicyAndGovernanceTests(unittest.TestCase):
+-        self.assertEqual((res_preempt.state, res_preempt.refusal_code), ("REFUSED", "unsupported_hard_control"))
++        self.assertEqual((res_preempt.state, res_preempt.refusal_code), ("REFUSED", "unsupported_hard_control" if sys.platform == "win32" else "unsupported_platform"))
+@@ -395 +402 @@ class Stage22PolicyAndGovernanceTests(unittest.TestCase):
+-        self.assertEqual((res_bud.state, res_bud.refusal_code), ("REFUSED", "budget_exceeds_policy"))
++        self.assertEqual((res_bud.state, res_bud.refusal_code), ("REFUSED", "budget_exceeds_policy" if sys.platform == "win32" else "unsupported_platform"))
+@@ -439,0 +447,5 @@ class Stage23SecondWorkflowAndReuseTests(unittest.TestCase):
++            if sys.platform != "win32":
++                self.assertEqual((run_clean.state,run_clean.refusal_code), ("REFUSED","unsupported_platform"))
++                self.assertEqual(host.accounting_snapshot()["total_step_acquisitions"], 0)
++                self.assertTrue(host.shutdown(grace_seconds=1.0)["clean"])
++                return
+@@ -534 +546 @@ class Stage27ReliabilityReceiptsAndShutdownTests(unittest.TestCase):
+-                    self.assertEqual(refused["status"], "DENIED")
++                    self.assertEqual(refused["status"], "DENIED" if sys.platform == "win32" else "REFUSED")
+@@ -542,0 +555,5 @@ class Stage27ReliabilityReceiptsAndShutdownTests(unittest.TestCase):
++                    if sys.platform != "win32":
++                        self.assertEqual(ok_payload["status"], "REFUSED")
++                        self.assertEqual(ok_payload["receipt"]["state"], "REFUSED")
++                        self.assertNotIn("SYNTHETIC_PLACEHOLDER", raw_json)
++                        continue
+diff --git a/work/wpai-exec/tests/test_plans_and_trust_boundaries.py b/work/wpai-exec/tests/test_plans_and_trust_boundaries.py
+index f921480..7bf3655 100644
+--- a/work/wpai-exec/tests/test_plans_and_trust_boundaries.py
++++ b/work/wpai-exec/tests/test_plans_and_trust_boundaries.py
+@@ -227,0 +228,14 @@ class Stage25TrustBoundariesAndClassBJobObjectTests(unittest.TestCase):
++    def test_managed_platform_catalog(self):
++        import execution_backends as backend
++        self.assertEqual(backend.ManagedSubprocessBackend.capabilities.supported_platforms, ("win32",))
++        if sys.platform == "win32":
++            self.assertIsInstance(BackendRegistry().resolve("class_b_constrained_subprocess"),
++                                  backend.ManagedSubprocessBackend)
++        else:
++            for invoke in (lambda: BackendRegistry().resolve("class_b_constrained_subprocess"),
++                           lambda: backend.ManagedSubprocessBackend().execute(None, None, {}),
++                           backend._WindowsJobGuard):
++                with self.assertRaises(BackendRefusalError) as caught:
++                    invoke()
++                self.assertEqual(caught.exception.code, "unsupported_platform")
++
+@@ -260,0 +275,12 @@ class Stage25TrustBoundariesAndClassBJobObjectTests(unittest.TestCase):
++                if sys.platform != "win32":
++                    marker = work / "launched"
++                    request = ManagedCommandSpec(
++                        executable=Path(sys.executable).resolve(),
++                        args=("-I", "-S", "-c", f"import pathlib; pathlib.Path({str(marker)!r}).touch()"),
++                        cwd=work, env_profile_name="python_isolated_helper", env=clean_env)
++                    with self.assertRaises(BackendRefusalError) as caught:
++                        run_managed_subprocess(ctx, request)
++                    self.assertEqual(caught.exception.code, "unsupported_platform")
++                    self.assertFalse(marker.exists())
++                    return
++

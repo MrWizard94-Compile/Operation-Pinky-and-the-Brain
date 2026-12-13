@@ -1,0 +1,53 @@
+name: Platform candidate checks
+on:
+  push:
+    branches: [main, staging]
+    paths: ['docs/platform/*.patch', 'docs/platform/check_seed.py', '.github/workflows/platform.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sef:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/WPAI-Shared-Execution-Framework
+          ref: 586f3e060ed14c3e147a684bbbf3b72122bde106
+          path: sef
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -euo pipefail
+          cd sef
+          git apply --unidiff-zero ../docs/platform/SEF.patch
+          cd work/wpai-exec
+          python -B -m unittest discover -s tests -v
+  aether:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8d9ec541bdff26c697c367536490dfbc7afc8b2
+          path: aether
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          cd aether
+          git apply --unidiff-zero ../docs/platform/Aether.patch
+          cc -std=c99 -Wall -Wextra -Werror -O2 runtime/aether_vm.c -o vm
+          python3 -B ../docs/platform/check_seed.py
+          cargo test --locked --workspace --no-fail-fast
