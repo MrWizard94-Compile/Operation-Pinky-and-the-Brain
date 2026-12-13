@@ -1,0 +1,77 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..a30850a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-13
++
++- `TEST-DOMAIN-001` ties replay claims to observable committed effects and the source of freshness.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..2e85e29 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,10 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-13 — Distinguishing replay from repeatability (`TEST-DOMAIN-001`)
++
++**Observed gap.** A deterministic receipt can hide duplicate writes. An old valid checksum can survive a rollback. Restart testing alone leaves both cases ambiguous.
++
++**Change.** For recovery claims, identify the effect and inspect its count around interruptions and retries. For stale-state claims, identify independent freshness evidence and exercise an older valid state.
++
++**Falsifier.** An identical output with a second committed effect must fail duplicate safety. An implementation claiming rollback detection that accepts a valid older generation must fail even if every hash verifies. A pure calculation claiming only repeatability incurs no storage test.
++
++**Scope.** Applies to new evidence for these claims. No migration or authority change.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/ENGINEERING.md b/law/ENGINEERING.md
+index 8b20b5e..17c5532 100644
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -180,0 +181,6 @@ synthetic fixture outside the interactive entry is not runtime acceptance.
++For duplicate-safe recovery claims, name the committed effect and inspect
++its count across interruption at the claimed commit boundary and retry.
++Matching output alone cannot establish duplicate safety. For stale-state
++rejection claims, identify the independent freshness source, test an older
++valid checkpoint against it and state which rollbacks remain undetectable.
++

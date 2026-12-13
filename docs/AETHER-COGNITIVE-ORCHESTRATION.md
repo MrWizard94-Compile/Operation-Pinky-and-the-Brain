@@ -1,6 +1,6 @@
 # Aether-native cognitive orchestration — proposed research direction
 
-Status: **Director-requested handoff; implementation unstarted.** 2026-12-13.
+**Historical handoff, 2026-12-13.** See the [implemented M8 pilot and open gates](M8-PILOT.md). The prompt below records the original scope.
 Planning baseline: OPB [ee068928](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/ee068928f226e67f37a2b2ab6883b0d2e2128f36); Aether [a8d9ec5](https://github.com/MrWizard94-Compile/Aether/commit/a8d9ec541bdff26c697c367536490dfbc7afc8b2); Rerun [bd9b528](https://github.com/rerun-build/rerun/commit/bd9b528d0844a62c808fe35961ace50cd3d20fa0). These are inspection snapshots, not automatically accepted implementation pins.
 
 The Director requested a goal prompt for 6.3 Astra, High effort, in Work: independently recreate useful Rerun architectural concepts in/for Aether as native OPB capabilities, not integrate Rerun as an external runtime. This document records that direction and the exact handoff. It does not amend the charter, authorize new external actions or declare a new milestone accepted. The proposed M8 label and pilot scope are planning choices, to be reconciled against live project state.

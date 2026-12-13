@@ -25,7 +25,12 @@ probe leaves the value of learned communication open.
 [Reproduce the experiments](docs/REPRODUCE.md) ·
 [Independent review request](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/issues/2)
 
-[Proposed Aether-native cognitive orchestration and Work handoff](docs/AETHER-COGNITIVE-ORCHESTRATION.md) — independent Rerun-inspired architecture; implementation unstarted.
+**[M8 · Replay a three-agent decision](docs/M8-PILOT.md)** — An Aether executive
+delegates recall and neural inference, then asks a constraint solver to combine
+the replies with context. All 72 held-out decisions matched direct dispatch.
+Direct dispatch was 5.3× faster at the median. The executive adds a verifiable
+trace and restart from either intermediate step. Governance remains open.
+[Original handoff](docs/AETHER-COGNITIVE-ORCHESTRATION.md) · [Raw evidence](docs/M8-results.json)
 
 ## Try it locally
 
