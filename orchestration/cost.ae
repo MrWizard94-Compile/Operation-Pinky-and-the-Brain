@@ -1,0 +1,89 @@
+# Experimental full-call controls. No mailbox or lookup of prerequisite replies.
+weave record_pair [borrow history: Bytes, id: Whole, role: Whole, value: Whole] -> Bytes:
+  bind capability <- call registry role 1
+  bind request <- call registry role 2
+  bind reply_tag <- call registry role 3
+  bind high <- product request 256
+  bind argument <- sum high id
+  bind issued <- call append_or_empty borrow history capability argument
+  bind upper <- product value 256
+  bind result <- sum upper id
+  yield call append_or_empty borrow issued reply_tag result
+
+weave fixed_history [borrow goal: Bytes] -> Bytes:
+  bind m <- call locate borrow goal 1 1
+  bind n <- call locate borrow goal 1 2
+  bind s <- call locate borrow goal 1 3
+  bind mid <- octet borrow goal m
+  bind nid <- octet borrow goal n
+  bind sid <- octet borrow goal s
+  bind mp <- call field borrow goal m 4
+  bind np <- call field borrow goal n 4
+  bind mutable memory_first <- 0
+  choose less mp np:
+    revise memory_first <- 1
+  choose same mp np:
+    choose less mid nid:
+      revise memory_first <- 1
+  bind mutable memory <- 0
+  bind mutable neural <- 0
+  bind empty <- bytes ""
+  bind mutable first <- bytes ""
+  bind mutable second <- bytes ""
+  choose same memory_first 1:
+    revise memory <- call recall borrow goal
+    revise first <- call record_pair borrow empty mid 1 memory
+    revise neural <- call classify borrow goal
+    revise second <- call record_pair borrow first nid 2 neural
+  otherwise:
+    revise neural <- call classify borrow goal
+    revise first <- call record_pair borrow empty nid 2 neural
+    revise memory <- call recall borrow goal
+    revise second <- call record_pair borrow first mid 1 memory
+  bind context <- octet borrow goal 3
+  bind decision <- call infer_decision memory neural context
+  yield call record_pair borrow second sid 3 decision
+
+weave fixed_call [borrow packet: Bytes, sealed: Whole] -> Bytes:
+  bind size <- extent borrow packet
+  bind mutable goal <- bytes ""
+  bind mutable code <- 9
+  bind mutable target <- 0
+  bind mutable result <- bytes ""
+  bind mutable events <- bytes ""
+  bind mutable header <- bytes "0001"
+  bind mutable run_id <- 0
+  bind mutable pos <- 0
+  bind mutable id <- 0
+  bind mutable verdict <- 0
+  choose same size 137:
+    revise code <- call authorize borrow packet
+    choose same code 0:
+      revise target <- unpack16 borrow packet 6
+      choose same target 3:
+        revise goal <- slice borrow packet 8 137
+        revise code <- call admit borrow goal
+      otherwise:
+        revise code <- 24
+  choose same code 0:
+    revise events <- call fixed_history borrow goal
+    choose same sealed 1:
+      revise result <- call seal borrow goal borrow events 3
+    otherwise:
+      revise run_id <- octet borrow goal 1
+      revise pos <- call locate borrow goal 1 3
+      revise id <- octet borrow goal pos
+      revise verdict <- call reply borrow events id 33
+      revise header <- append borrow header run_id
+      revise header <- append borrow header 3
+      revise header <- append borrow header verdict
+      revise result <- fuse borrow header borrow events
+  otherwise:
+    revise result <- append borrow result code
+  yield move result
+
+weave traced [borrow packet: Bytes] -> Bytes:
+  yield call fixed_call borrow packet 0
+
+weave matched [borrow packet: Bytes] -> Bytes:
+  yield call fixed_call borrow packet 1

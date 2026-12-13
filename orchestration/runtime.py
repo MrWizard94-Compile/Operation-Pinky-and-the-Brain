@@ -49,7 +49,7 @@ def assemble(aether):
         (ROOT/'executive.ae').read_text(encoding='utf-8'))).encode()
 
 
-def build(aether, work):
+def build(aether, work, *, comparison=False):
     aether = aether.resolve(strict=True)
     head = subprocess.check_output(['/usr/bin/git','-C',aether,'rev-parse','HEAD'],
                                    env=ENV,timeout=10).decode().strip()
@@ -57,7 +57,10 @@ def build(aether, work):
         raise ValueError('requires Aether '+PIN)
     (work/'vm.c').write_bytes(pinned(aether,'runtime/aether_vm.c'))
     (work/'seed.aeth').write_bytes(pinned(aether,'seed/aether_seed.aeth'))
-    (work/'pilot.ae').write_bytes(assemble(aether))
+    source = assemble(aether)
+    if comparison:
+        source += b'\n' + (ROOT/'cost.ae').read_bytes()
+    (work/'pilot.ae').write_bytes(source)
     for command in (['/usr/bin/cc','-std=c99','-O2','-Wall','-Wextra','-Werror','vm.c','-o','vm'],
                     ['./vm','forge','seed.aeth','pilot.ae','pilot.aeth'],
                     ['./vm','verify','pilot.aeth']):
@@ -67,13 +70,15 @@ def build(aether, work):
 
 class Runtime:
     """Private workspace from build(). Each call starts a new grant-free VM."""
+    entries = ('executive','direct')
+
     def __init__(self, work):
         self.work = work
         self.deadline = time.monotonic()+600
         self.calls = []
 
     def call(self, entry, data):
-        if entry not in ('executive','direct') or type(data) is not bytes or len(data)>256:
+        if entry not in self.entries or type(data) is not bytes or len(data)>256:
             raise ValueError('transport denied')
         start = time.monotonic()
         if len(self.calls)>=700 or start>=self.deadline:
