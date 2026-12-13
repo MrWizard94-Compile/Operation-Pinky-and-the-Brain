@@ -40,6 +40,10 @@ build reduced median paired decision time by 23.6% locally and 28.3% on
 GitHub. All 72 new goals produced identical receipts. The compiled guest
 grew by 5,535 bytes. The standard build remains the default.
 
+[SQLite recovery study](docs/M8-DISK.md) · On 72 fresh goals, the optimized
+build saved 22.4% with three commits and 21.4% with a forced interruption
+locally. All 288 interrupted runs recovered the expected rows.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run

@@ -186,7 +186,7 @@ one platform-specific skip. It is staged for review. Keeper must reconcile
 the shared proposed version with earlier proposals before acceptance.
 No upstream repository was modified.
 
-**Next question.** How much time does this save when the actual workload
+**[Follow-up measured here](M8-DISK.md).** How much time does this save when the actual workload
 commits each tick to disk and sometimes resumes from a prefix? Compare
 both providers under identical commit and interruption schedules on new
 goals before considering default adoption. Continuous learning remains

@@ -1,0 +1,398 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-m8-disk-2026-12-13",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "File-backed M8 comparison through executable freeze, documented by subsequent evidence.",
+  "candidate": "18f71870dbb9fc379456588ae147eb17614aa9e8",
+  "claim": "partial",
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "reference": "Director continuation, publication in OPB only.",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3643de465d15fadb21d77686e50b2cde46a07ab9",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/07f2210099bd48e677f130e0ed0a28e94cbaa06c",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/tree/18f71870dbb9fc379456588ae147eb17614aa9e8/orchestration",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "reference": "docs/M8-disk-results.json SHA-256 8a98c6b5f8e65be5eb37a0348e6dc5586bb6fbcadb5a41ab1a8c2a0ab0abb2d3",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "ci",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49111396594",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "pilot",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49111396540",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "cost",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49111396575",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "reference": "docs/M8-DISK.md",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/18f71870dbb9fc379456588ae147eb17614aa9e8",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "reference": "Remote main alone, zero open PRs. Branch scripts failed CLI authentication.",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "reference": "docs/M8-disk-Keeper.patch verified in isolated checkout.",
+      "subject": "18f71870dbb9fc379456588ae147eb17614aa9e8"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director continued M8 persistence study.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified stock and optimized baselines, law and previous checks.",
+      "evidence": [
+        "baseline",
+        "review"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Preserve FULL commits and forced writer exits.",
+      "evidence": [
+        "source",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Registered paired schedules and corrected budget before source.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Published runner and CI.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Clean export and exact implementation checks.",
+      "evidence": [
+        "local",
+        "ci",
+        "cost",
+        "pilot"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Excluded tmpfs, retained slower cases and reviewed gates.",
+      "evidence": [
+        "local",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Evidence and 15 checks recorded.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified remote tree e3e6379df666786f255f018d586f36cecb0e9bd4.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Enforcement, independent review and mirror scope remain open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "DISK-1",
+      "criterion": "Fresh 72 cases with disjoint cues",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "DISK-2",
+      "criterion": "Exact journal and replay after 288 interruptions",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "DISK-3",
+      "criterion": "Both schedules exceed registered timing target locally",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "DISK-4",
+      "criterion": "Resource limits and regression checks",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Four technical targets met locally. Governance open.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned builds verified.",
+      "evidence": [
+        "source",
+        "local"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Strict checks passed. Branch audits unavailable.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Journal, interruptions and duplicate checks passed.",
+      "evidence": [
+        "local",
+        "pilot"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Report explains tmpfs exclusion.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Private synthetic data, trusted local runtime.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Wall time, RSS proxy, batch calls and file sizes measured.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Linux Python SQLite and Aether CPU.",
+      "evidence": [
+        "local",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Clean archive tested.",
+      "evidence": [
+        "publication",
+        "local"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No paid inference or purchases.",
+      "evidence": [
+        "local",
+        "authority"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Exact schedules retained with timing variance.",
+      "evidence": [
+        "local",
+        "ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original wrapper over existing project dependencies.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Single integrator, expected parent only.",
+      "evidence": [
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Report and commands included.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self-audit below.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Checked frozen law and 26 isolated mirror files.",
+    "Verified workspace ext4 and excluded temporary memory-backed trial.",
+    "Reconstructed paired estimates and checked actual rows after retry.",
+    "Device power loss remains untested."
+  ],
+  "remaining": [
+    "Branch enforcement, other installs and Keeper review open.",
+    "Default selection unchanged and learning paused."
+  ],
+  "publication": {
+    "initial_sha": "3643de465d15fadb21d77686e50b2cde46a07ab9",
+    "remote_sha": "18f71870dbb9fc379456588ae147eb17614aa9e8",
+    "commit_sha": "18f71870dbb9fc379456588ae147eb17614aa9e8",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/18f71870dbb9fc379456588ae147eb17614aa9e8",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/m8-disk.yml",
+      "docs/M8-DISK.md",
+      "orchestration/disk.py"
+    ]
+  }
+}

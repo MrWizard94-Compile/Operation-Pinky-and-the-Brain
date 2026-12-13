@@ -39,3 +39,5 @@ jobs:
           if len(data['cases']) != 72 or sum(b[3] for b in data['calls']) != 2592:
               raise ValueError('incomplete trial')
           PY
+      - name: Compare archived and live build identities and schedules
+        run: python3 -B -W error orchestration/check_disk.py "$RUNNER_TEMP/disk.json"
