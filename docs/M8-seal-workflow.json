@@ -1,0 +1,417 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-m8-seal-2026-12-13",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "M8 opt-in Aether SHA-256 trial through executable freeze. Subsequent evidence and offline checks record this candidate.",
+  "candidate": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0",
+  "claim": "partial",
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "reference": "Director authorized continuation of M8 and OPB publication. No external changes.",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/blob/700c7540151ff2f8d11bf60321aac349264120cf/docs/M8-COST.md",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/blob/469add03d6b5cafc2fd461a9802ac0bf57801e47/docs/M8-SEAL.md",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/tree/fb2dd8b7676152792dc1b89c4fede35ccc78f3c0/orchestration",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "reference": "docs/M8-seal-results.json SHA-256 3618739670028e5b6fc9eba7c1aaca6a1a531d4d872ee9d79e3fa17513cd24f7",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "ci",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49106361302",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "pilot",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49106361312",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "cost",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49106361274",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "reference": "docs/M8-SEAL.md reports input boundaries, fresh seeds, timing reversals, size and deployment limits.",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/fb2dd8b7676152792dc1b89c4fede35ccc78f3c0",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "reference": "Only main at the verified freeze and no open PRs. Both branch audit scripts hit unauthenticated gh.",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "reference": "docs/M8-seal-Keeper.patch validated against frozen law. Keeper owns disposition.",
+      "subject": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director authorized a bounded OPB follow-up with no upstream changes.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Confirmed previous SHA, CI, Aether pin and canonical snapshot.",
+      "evidence": [
+        "baseline",
+        "review"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Use native build-time tables and immutable SHA-256 rounds alongside stock.",
+      "evidence": [
+        "source",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Registered known answers, rollback, disjoint suites, paired timings and limits.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Published guest helpers, opt-in assembler, experiment and additive workflow.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Native comparisons passed locally and on CI, original checks retained.",
+      "evidence": [
+        "local",
+        "ci",
+        "cost",
+        "pilot"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Reviewed timing reversals, table corruption, gate integrity and resource tradeoffs.",
+      "evidence": [
+        "local",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Prepared Section 0, raw observations and reproduction paths.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Publication verified with experimental tree 6489fee9d083dc38c1754e0344d7358f0fd3e43f.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Client coverage, branch audit and steward review remain open. Evolution staged only.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "SEAL-1",
+      "criterion": "261 digest comparisons per build and independent validation of precomputation.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "SEAL-2",
+      "criterion": "Published M8 evidence, interrupted journal recovery and six cross-build reads.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "SEAL-3",
+      "criterion": "Disjoint 72-goal pool, reversed pairs and full native receipt equality.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "SEAL-4",
+      "criterion": "Median paired reduction at least 25% instructions and 15% time with positive lower interval.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "SEAL-5",
+      "criterion": "Phase launch, time and RSS thresholds, unchanged inherited workflows.",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Five technical criteria met, branch enforcement remains unverified.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned native seed, VM and components checked at build time.",
+      "evidence": [
+        "source",
+        "local"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Strict local and CI checks passed. GitHub CLI branch audits could not authenticate.",
+      "evidence": [
+        "ci",
+        "branches"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Boundary lengths, table corruption, refusal and replay checks passed.",
+      "evidence": [
+        "local",
+        "pilot"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Reports include compatibility evidence, adverse timing pairs and commands.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Guest permissions unchanged. No authentication or constant-time claim.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Time, Vm work, size, launch counts and RSS proxy recorded.",
+      "evidence": [
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Pinned CPU-only VM with C99, Python stdlib and Linux host.",
+      "evidence": [
+        "local",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Tested a clean export of the exact experiment revision.",
+      "evidence": [
+        "publication",
+        "local"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No paid inference, deployment or hardware purchases.",
+      "evidence": [
+        "local",
+        "authority"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Measured both paths, reported build hashes and second-host timing variance.",
+      "evidence": [
+        "local",
+        "ci"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Local assembly consumes the existing Aether pin. New helpers original to OPB. No licensing change.",
+      "evidence": [
+        "source",
+        "review"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Single integrator checked expected parent before each remote update.",
+      "evidence": [
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Manifest, commands, claims, adverse findings and next question in study.",
+      "evidence": [
+        "review"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Audit reflects performed checks and explicit limits.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Checked canonical SHA, loader and all 26 isolated mirror files. Other installations unverified.",
+    "Inspected all phase outputs, including four local slower pairs and unchanged VM byte-work.",
+    "Rechecked original M8 workflows and the SHA of the original compiled guest.",
+    "Default adoption, durable-path latency and upstream integration are outside the claims."
+  ],
+  "remaining": [
+    "Branch enforcement audit and additional client verification remain open.",
+    "Independent Keeper review and version reconciliation remain outstanding.",
+    "No change to the learning pause or the stock provider."
+  ],
+  "publication": {
+    "initial_sha": "700c7540151ff2f8d11bf60321aac349264120cf",
+    "remote_sha": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0",
+    "commit_sha": "fb2dd8b7676152792dc1b89c4fede35ccc78f3c0",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/fb2dd8b7676152792dc1b89c4fede35ccc78f3c0",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/m8-seal.yml",
+      "docs/M8-SEAL.md",
+      "orchestration/cost.py",
+      "orchestration/seal.py",
+      "orchestration/seal_build.py",
+      "orchestration/seal_tables.ae",
+      "orchestration/seal_words.ae"
+    ]
+  }
+}

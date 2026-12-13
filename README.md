@@ -35,6 +35,11 @@ Sealing accounted for 99.28% of the extra VM instructions in a 24-goal sample.
 The executive supports restart from either intermediate step. Governance remains open.
 [Original handoff](docs/AETHER-COGNITIVE-ORCHESTRATION.md) · [Raw evidence](docs/M8-results.json)
 
+**[Faster M8 receipt generation](docs/M8-SEAL.md)** · An opt-in Aether
+build reduced median paired decision time by 23.6% locally and 28.3% on
+GitHub. All 72 new goals produced identical receipts. The compiled guest
+grew by 5,535 bytes. The standard build remains the default.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run

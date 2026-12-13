@@ -201,7 +201,7 @@ with `--unidiff-zero` and 224 tests with one Windows-specific skip.
 It is staged only and shares a base version with the earlier queued proposal.
 Keeper must reconcile the version and ledger before accepting either together.
 
-**Next finite question.** Can an Aether-native SHA-256 implementation
+**[Follow-up results](M8-SEAL.md).** Can an Aether-native SHA-256 implementation
 reduce measured instruction count on 152-byte receipt inputs while retaining
 standard test-vector parity and byte-identical replay? Any upstream change
 requires separate authority. Preserve the digest and refusal behavior.

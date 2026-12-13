@@ -1,0 +1,77 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..3538904 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-13
++
++- `TEST-REGRESSION-001` exercises the actual reader in each claimed direction when changing a persisted representation or its producer.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..5734735 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,10 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-13 — Directional rollback compatibility (`TEST-REGRESSION-001`)
++
++**Gap.** A replacement can read old checkpoints and round-trip its own output yet strand the previous release on rollback. OPB has two independent producers for the same recovery contract.
++
++**Change.** Require cross-version reads through the real consumer for each claimed direction and identify one-way migrations.
++
++**Falsifier.** If the new writer emits a record the previous reader refuses, a bidirectional rollback claim must fail even when the new reader accepts both. A documented forward-only migration makes no reverse-compatibility claim.
++
++**Scope.** Applies to compatibility evidence. No change to authority or an existing format.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/ENGINEERING.md b/law/ENGINEERING.md
+index 8b20b5e..9875edc 100644
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -236,0 +237,6 @@ rejection of either axis.
++When a producer changes, exercise persisted data through the actual
++reader in each compatibility direction claimed. For rollback to a previous
++reader on newly written state, test that reader on the new writer's output.
++A self-round-trip cannot establish reverse compatibility. Identify any
++one-way migration and its recovery boundary.
++
