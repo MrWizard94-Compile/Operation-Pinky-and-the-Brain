@@ -1,0 +1,48 @@
+name: M8 bounded executive
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - 'orchestration/**'
+      - 'probes/aether/**'
+      - '.github/workflows/m8.yml'
+      - 'docs/M8-PILOT.md'
+      - 'docs/M8-results.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/Aether
+          ref: a8d9ec541bdff26c697c367536490dfbc7afc8b2
+          path: upstream-aether
+          persist-credentials: false
+      - name: Verify native decisions, traces, refusals and interrupted recovery
+        run: |
+          set -euo pipefail
+          timeout 820 python3 -B -W error orchestration/pilot.py --aether upstream-aether > "$RUNNER_TEMP/m8.json"
+          python3 - "$RUNNER_TEMP/m8.json" <<'PY'
+          import json, pathlib, sys
+          actual = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          print(actual["summary"])
+          evidence = pathlib.Path("docs/M8-results.json")
+          if evidence.exists():
+              saved = json.loads(evidence.read_text())
+              for key in ("aether", "build", "controls", "recovery"):
+                  if saved[key] != actual[key]:
+                      raise ValueError(key)
+              for left, right in zip(saved["cases"], actual["cases"], strict=True):
+                  for key in ("seed", "goal", "trace", "direct", "prefixes", "receipt", "decision", "bits"):
+                      if left[key] != right[key]:
+                          raise ValueError(key)
+          PY

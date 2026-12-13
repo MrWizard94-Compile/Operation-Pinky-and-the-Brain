@@ -1,0 +1,408 @@
+# M8 v1. All offsets inside a request refer to the immutable 129-byte goal.
+weave field [borrow data: Bytes, base: Whole, offset: Whole] -> Whole:
+  bind position <- sum base offset
+  yield octet borrow data position
+
+weave identical [borrow left: Bytes, borrow right: Bytes] -> Whole:
+  bind n <- extent borrow left
+  bind m <- extent borrow right
+  bind mutable ok <- 0
+  bind mutable i <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  choose same n m:
+    revise ok <- 1
+    while less i n:
+      revise a <- octet borrow left i
+      revise b <- octet borrow right i
+      choose same a b:
+        revise i <- sum i 1
+      otherwise:
+        revise ok <- 0
+        revise i <- n
+  yield ok
+
+# Agent table by role. Columns are principal, capability, input and result type.
+weave registry [role: Whole, column: Whole] -> Whole:
+  bind table <- bytes "010b151f020c1620030d1721"
+  bind index <- difference role 1
+  bind row <- product index 4
+  yield call field borrow table row column
+
+weave locate [borrow goal: Bytes, column: Whole, value: Whole] -> Whole:
+  bind mutable pos <- 4
+  bind mutable found <- 0
+  bind mutable item <- 0
+  while less pos 25:
+    revise item <- call field borrow goal pos column
+    choose same item value:
+      revise found <- pos
+    revise pos <- sum pos 7
+  yield found
+
+weave check_task [borrow goal: Bytes, pos: Whole] -> Whole:
+  bind id <- octet borrow goal pos
+  bind role <- call field borrow goal pos 1
+  bind cap <- call field borrow goal pos 2
+  bind kind <- call field borrow goal pos 3
+  bind priority <- call field borrow goal pos 4
+  bind mutable code <- 0
+  bind mutable expected <- 0
+  choose less id 1:
+    revise code <- 12
+  choose less 3 id:
+    revise code <- 12
+  choose less 2 priority:
+    revise code <- 15
+  choose less role 1:
+    revise code <- 13
+  choose less 3 role:
+    revise code <- 13
+  choose same code 0:
+    revise expected <- call registry role 1
+    choose same cap expected:
+      revise expected <- call registry role 2
+      choose same kind expected:
+        revise code <- 0
+      otherwise:
+        revise code <- 15
+    otherwise:
+      revise code <- 14
+  yield code
+
+weave validate_graph8 [borrow goal: Bytes] -> Whole:
+  bind mutable code <- 0
+  bind mutable pos <- 4
+  bind mutable role <- 0
+  bind mutable first <- 0
+  bind mutable second <- 0
+  bind mutable producer <- 0
+  bind mutable key <- 0
+  while less pos 25:
+    choose same code 0:
+      revise code <- call check_task borrow goal pos
+    revise pos <- sum pos 7
+  revise role <- 1
+  while less role 4:
+    choose same code 0:
+      revise key <- call locate borrow goal 0 role
+      revise pos <- call locate borrow goal 1 role
+      choose same key 0:
+        revise code <- 12
+      choose same pos 0:
+        revise code <- 12
+    revise role <- sum role 1
+  revise role <- 1
+  while less role 4:
+    choose same code 0:
+      revise pos <- call locate borrow goal 1 role
+      revise first <- call field borrow goal pos 5
+      revise second <- call field borrow goal pos 6
+      choose same role 3:
+        revise producer <- call locate borrow goal 0 first
+        revise key <- call locate borrow goal 1 1
+        choose same producer key:
+          revise producer <- call locate borrow goal 0 second
+          revise key <- call locate borrow goal 1 2
+          choose same producer key:
+            revise code <- 0
+          otherwise:
+            revise code <- 16
+        otherwise:
+          revise code <- 16
+      otherwise:
+        revise key <- sum first second
+        choose less 0 key:
+          revise code <- 16
+    revise role <- sum role 1
+  yield code
+
+weave admit [borrow goal: Bytes] -> Whole:
+  bind version <- octet borrow goal 0
+  bind run_id <- octet borrow goal 1
+  bind count <- octet borrow goal 2
+  bind context <- octet borrow goal 3
+  bind cue <- slice borrow goal 25 57
+  bind keys <- slice borrow goal 57 121
+  bind a <- unpack32 borrow goal 121
+  bind b <- unpack32 borrow goal 125
+  bind valid <- call validate_memory borrow keys borrow cue 1 0
+  bind mutable code <- 0
+  bind mutable i <- 0
+  bind mutable digit <- 0
+  choose same version 1:
+    choose same count 3:
+      revise code <- call validate_graph8 borrow goal
+    otherwise:
+      revise code <- 11
+  otherwise:
+    revise code <- 10
+  choose same run_id 0:
+    revise code <- 11
+  choose less 1 context:
+    revise code <- 17
+  choose less 1 a:
+    revise code <- 17
+  choose less 1 b:
+    revise code <- 17
+  choose less 0 valid:
+    revise code <- 17
+  while less i 32:
+    revise digit <- octet borrow cue i
+    choose less 1 digit:
+      revise code <- 17
+    revise i <- sum i 1
+  yield code
+
+# The driver supplies these ceilings separately from the untrusted task graph.
+weave authorize [borrow control: Bytes] -> Whole:
+  bind grant <- octet borrow control 0
+  bind cancel <- octet borrow control 1
+  bind work <- octet borrow control 2
+  bind slots <- octet borrow control 3
+  bind depth <- octet borrow control 4
+  bind messages <- octet borrow control 5
+  bind through <- octet borrow control 6
+  bind previous <- octet borrow control 7
+  bind mutable code <- 0
+  choose less work through:
+    revise code <- 20
+  choose less slots 2:
+    revise code <- 21
+  choose less depth 2:
+    revise code <- 22
+  choose less messages 6:
+    revise code <- 23
+  choose less through 1:
+    revise code <- 24
+  choose less 3 through:
+    revise code <- 24
+  choose less through previous:
+    revise code <- 25
+  choose less 0 cancel:
+    revise code <- 26
+  choose less grant 7:
+    revise code <- 27
+  choose less 7 grant:
+    revise code <- 27
+  yield code
+
+weave infer_decision [memory: Whole, neural: Whole, context: Whole] -> Whole:
+  bind clauses <- bytes "010200010300020300"
+  bind n <- product neural 2
+  bind c <- product context 4
+  bind left <- sum memory n
+  bind mask <- sum left c
+  yield call cnf_holds borrow clauses mask
+
+weave recall [borrow goal: Bytes] -> Whole:
+  bind cue <- slice borrow goal 25 57
+  bind keys <- slice borrow goal 57 121
+  bind values <- slice borrow goal 121 129
+  yield call exact_memory_signal borrow keys borrow values borrow cue 2
+
+weave classify [borrow goal: Bytes] -> Whole:
+  bind cue <- slice borrow goal 25 57
+  yield call neural_signal borrow cue
+
+# A direct, information-matched Aether baseline, with no journal or task scheduler.
+weave direct [borrow packet: Bytes] -> Bytes:
+  bind size <- extent borrow packet
+  bind mutable goal <- bytes ""
+  bind mutable target <- 0
+  bind mutable code <- 9
+  bind mutable result <- bytes ""
+  bind mutable mem <- 0
+  bind mutable net <- 0
+  bind mutable ctx <- 0
+  bind mutable bit <- 0
+  choose same size 137:
+    revise code <- call authorize borrow packet
+    choose same code 0:
+      revise target <- unpack16 borrow packet 6
+      choose same target 3:
+        revise goal <- slice borrow packet 8 137
+        revise code <- call admit borrow goal
+      otherwise:
+        revise code <- 24
+  revise result <- append borrow result code
+  choose same code 0:
+    revise mem <- call recall borrow goal
+    revise net <- call classify borrow goal
+    revise ctx <- octet borrow goal 3
+    revise bit <- call infer_decision mem net ctx
+    revise result <- append borrow result mem
+    revise result <- append borrow result net
+    revise result <- append borrow result bit
+  yield move result
+
+# Each event is opcode:u8, task:u8, payload:u8. Replies are looked up by
+# both result type and producing task. The validated graph fixes its sender.
+weave reply [borrow events: Bytes, id: Whole, kind: Whole] -> Whole:
+  bind n <- call count_or borrow events 0
+  bind mutable i <- 1
+  bind mutable tag <- 0
+  bind mutable arg <- 0
+  bind mutable sender <- 0
+  bind mutable result <- 2
+  while less i n:
+    revise tag <- call opcode_or borrow events i 0
+    choose same tag kind:
+      revise arg <- call operand_or borrow events i 0
+      revise sender <- remainder arg 256
+      choose same sender id:
+        revise result <- quotient arg 256
+    revise i <- sum i 2
+  yield result
+
+weave ready_mail [borrow goal: Bytes, borrow events: Bytes] -> Bytes:
+  bind mutable mail <- bytes ""
+  bind mutable pos <- 4
+  bind mutable id <- 0
+  bind mutable role <- 0
+  bind mutable kind <- 0
+  bind mutable cap <- 0
+  bind mutable gate <- 0
+  bind mutable first <- 0
+  bind mutable second <- 0
+  bind mutable arg <- 0
+  while less pos 25:
+    revise id <- octet borrow goal pos
+    revise role <- call field borrow goal pos 1
+    revise kind <- call registry role 3
+    revise gate <- call reply borrow events id kind
+    choose same gate 2:
+      choose same role 3:
+        revise first <- call field borrow goal pos 5
+        revise second <- call field borrow goal pos 6
+        revise first <- call reply borrow events first 31
+        revise second <- call reply borrow events second 32
+        choose same first 2:
+          revise gate <- 0
+        choose same second 2:
+          revise gate <- 0
+      choose same gate 2:
+        revise cap <- call field borrow goal pos 2
+        revise kind <- call field borrow goal pos 3
+        revise arg <- product kind 256
+        revise arg <- sum arg id
+        revise mail <- call append_or_empty borrow mail cap arg
+    revise pos <- sum pos 7
+  yield move mail
+
+weave select_mail [borrow goal: Bytes, borrow mail: Bytes] -> Whole:
+  bind count <- call count_or borrow mail 0
+  bind mutable i <- 0
+  bind mutable winner <- 0
+  bind mutable best <- 256
+  bind mutable arg <- 0
+  bind mutable id <- 0
+  bind mutable row <- 0
+  bind mutable priority <- 0
+  bind mutable rank <- 0
+  while less i count:
+    revise arg <- call operand_or borrow mail i 0
+    revise id <- remainder arg 256
+    revise row <- call locate borrow goal 0 id
+    revise priority <- call field borrow goal row 4
+    revise rank <- product priority 4
+    revise rank <- sum rank id
+    choose less rank best:
+      revise best <- rank
+      revise winner <- i
+    revise i <- sum i 1
+  yield winner
+
+weave advance [borrow goal: Bytes, borrow events: Bytes] -> Bytes:
+  bind mail <- call ready_mail borrow goal borrow events
+  bind index <- call select_mail borrow goal borrow mail
+  bind cap <- call opcode_or borrow mail index 0
+  bind arg <- call operand_or borrow mail index 0
+  bind id <- remainder arg 256
+  bind pos <- call locate borrow goal 0 id
+  bind role <- call field borrow goal pos 1
+  bind tag <- call registry role 3
+  bind mutable value <- 2
+  bind mutable left <- 0
+  bind mutable right <- 0
+  bind mutable ctx <- 0
+  choose same cap 11:
+    revise value <- call recall borrow goal
+  choose same cap 12:
+    revise value <- call classify borrow goal
+  choose same cap 13:
+    revise left <- call field borrow goal pos 5
+    revise right <- call field borrow goal pos 6
+    revise left <- call reply borrow events left 31
+    revise right <- call reply borrow events right 32
+    revise ctx <- octet borrow goal 3
+    revise value <- call infer_decision left right ctx
+  bind delegated <- call append_or_empty borrow events cap arg
+  bind payload <- product value 256
+  bind answer <- sum payload id
+  yield call append_or_empty borrow delegated tag answer
+
+weave seal [borrow goal: Bytes, borrow events: Bytes, tick: Whole] -> Bytes:
+  bind run_id <- octet borrow goal 1
+  bind pos <- call locate borrow goal 1 3
+  bind id <- octet borrow goal pos
+  bind verdict <- call reply borrow events id 33
+  bind mutable prefix <- bytes "0001"
+  revise prefix <- append borrow prefix run_id
+  revise prefix <- append borrow prefix tick
+  revise prefix <- append borrow prefix verdict
+  bind body <- fuse move prefix borrow events
+  bind material <- fuse borrow goal borrow body
+  bind checksum <- call sha256_bytes borrow material
+  yield fuse move body move checksum
+
+weave executive [borrow packet: Bytes] -> Bytes:
+  bind size <- extent borrow packet
+  bind mutable code <- 9
+  bind mutable through <- 0
+  bind mutable prior <- 0
+  bind mutable expected <- 0
+  bind mutable tick <- 0
+  bind mutable matched <- 0
+  bind mutable events <- bytes ""
+  bind mutable receipt <- bytes ""
+  bind mutable prior_receipt <- bytes ""
+  bind mutable goal <- bytes ""
+  bind mutable result <- bytes ""
+  choose less 136 size:
+    choose less size 193:
+      revise code <- call authorize borrow packet
+      revise through <- octet borrow packet 6
+      revise prior <- octet borrow packet 7
+      revise goal <- slice borrow packet 8 137
+      choose same code 0:
+        revise code <- call admit borrow goal
+      choose same code 0:
+        revise expected <- 137
+        choose less 0 prior:
+          revise expected <- product prior 6
+          revise expected <- sum expected 174
+        choose same expected size:
+          revise prior_receipt <- slice borrow packet 137 size
+        otherwise:
+          revise code <- 25
+  choose same code 0:
+    while less tick through:
+      choose same code 0:
+        revise events <- call advance borrow goal borrow events
+        revise tick <- sum tick 1
+        choose same tick prior:
+          revise receipt <- call seal borrow goal borrow events tick
+          revise matched <- call identical borrow receipt borrow prior_receipt
+          choose same matched 0:
+            revise code <- 28
+      otherwise:
+        revise tick <- through
+  choose same code 0:
+    revise result <- call seal borrow goal borrow events tick
+  otherwise:
+    revise result <- append borrow result code
+  yield move result
+
+weave main [] -> Whole:
+  yield 0

@@ -1,0 +1,8 @@
+world boundary
+
+host weave read_bytes [borrow path: Text] -> Bytes
+
+weave main [] -> Whole:
+  bind path <- "sandbox-only.bin"
+  bind result <- call read_bytes borrow path
+  yield extent borrow result
