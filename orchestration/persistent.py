@@ -21,7 +21,7 @@ def compile_guest(aether, work, module):
 
 class Guest(Runtime):
     def native(self, entry, packet):
-        if entry not in ('supervise', 'network', 'enumerate_config') or len(packet)>600:
+        if entry not in ('supervise', 'network', 'enumerate_config', 'resume_tasks') or len(packet)>600:
             raise ValueError('transport')
         start = time.monotonic()
         check_limits(self)

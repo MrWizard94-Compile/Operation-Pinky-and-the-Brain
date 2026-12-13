@@ -1,0 +1,386 @@
+# v1 task ID is descriptor position (1-based). Port type 0 means absent.
+weave port [kind: Whole, col: Whole] -> Whole:
+  bind types <- bytes "000000000001000002010203030003030004040003040404000003"
+  bind base <- product kind 3
+  yield call field borrow types base col
+
+weave descriptor [id: Whole] -> Whole:
+  bind step <- product id 5
+  yield sum 153 step
+
+weave output_type [borrow packet: Bytes, id: Whole] -> Whole:
+  bind mutable kind <- 0
+  bind off <- call descriptor id
+  choose less 0 id:
+    revise kind <- call field borrow packet off 1
+  yield call port kind 2
+
+weave graph_check [borrow packet: Bytes] -> Whole:
+  bind size <- extent borrow packet
+  bind mutable code <- 60
+  bind mutable n <- 0
+  bind mutable id <- 1
+  bind mutable pos <- 0
+  bind mutable v <- 0
+  bind mutable kind <- 0
+  bind mutable dep <- 0
+  bind mutable col <- 0
+  bind mutable actual <- 0
+  bind mutable wanted <- 0
+  bind mutable goal <- bytes ""
+  bind mutable rules <- bytes ""
+  choose less 162 size:
+    revise n <- octet borrow packet 4
+    revise pos <- product n 5
+    revise pos <- sum pos 158
+    choose same size pos:
+      choose less n 13:
+        revise code <- 0
+  choose same code 0:
+    revise v <- octet borrow packet 0
+    choose same v 1:
+      revise v <- octet borrow packet 1
+      choose less 1 v:
+        revise code <- 61
+    otherwise:
+      revise code <- 61
+    revise goal <- slice borrow packet 5 134
+    revise v <- call admit borrow goal
+    choose less 0 v:
+      revise code <- 62
+    revise rules <- slice borrow packet 134 158
+    revise pos <- 134
+    while less pos 158:
+      revise v <- octet borrow packet pos
+      revise col <- remainder pos 3
+      choose same v 0:
+        choose same col 2:
+          revise code <- 63
+        choose same col 0:
+          revise wanted <- call field borrow packet pos 1
+          choose less 0 wanted:
+            revise code <- 63
+      choose less 13 v:
+        revise code <- 63
+      choose less 5 v:
+        choose less v 9:
+          revise code <- 63
+      revise pos <- sum pos 1
+  while less id 13:
+    choose same code 0:
+      choose less n id:
+        revise id <- 13
+      otherwise:
+        revise pos <- call descriptor id
+        revise v <- octet borrow packet pos
+        revise kind <- call field borrow packet pos 1
+        revise wanted <- call field borrow packet pos 4
+        choose same v 1:
+          choose less 3 wanted:
+            revise code <- 64
+        otherwise:
+          revise code <- 64
+        choose same kind 0:
+          revise code <- 65
+        choose less 8 kind:
+          revise code <- 65
+        revise col <- 0
+        while less col 2:
+          choose same code 0:
+            revise v <- sum col 2
+            revise dep <- call field borrow packet pos v
+            choose less dep id:
+              revise actual <- call output_type borrow packet dep
+              revise wanted <- call port kind col
+              choose same actual wanted:
+                revise code <- 0
+              otherwise:
+                revise code <- 67
+            otherwise:
+              revise code <- 66
+          revise col <- sum col 1
+        revise id <- sum id 1
+    otherwise:
+      revise id <- 13
+  choose same code 0:
+    revise actual <- call output_type borrow packet n
+    choose same actual 4:
+      revise code <- 0
+    otherwise:
+      revise code <- 68
+  yield code
+
+weave find_mask [borrow rules: Bytes] -> Whole:
+  bind mutable i <- 0
+  bind mutable result <- 32
+  bind mutable hit <- 0
+  while less i 32:
+    revise hit <- call cnf_holds borrow rules i
+    choose same hit 1:
+      revise result <- i
+      revise i <- 32
+    otherwise:
+      revise i <- sum i 1
+  yield result
+
+weave enumerate_config [borrow packet: Bytes] -> Bytes:
+  bind mutable code <- call graph_check borrow packet
+  bind mutable answer <- bytes ""
+  bind mutable rules <- bytes ""
+  bind mutable value <- 0
+  choose same code 0:
+    revise value <- octet borrow packet 1
+    choose same value 0:
+      revise code <- 69
+    revise value <- octet borrow packet 2
+    choose same value 0:
+      revise code <- 70
+    revise value <- octet borrow packet 3
+    choose same value 0:
+      revise code <- 71
+  revise answer <- append borrow answer code
+  choose same code 0:
+    revise rules <- slice borrow packet 134 158
+    revise value <- call find_mask borrow rules
+    revise answer <- append borrow answer value
+  yield move answer
+
+# One result slot per task. Zero pending, otherwise status * 256 + value.
+weave slot [borrow slots: Bytes, id: Whole] -> Whole:
+  bind pos <- product id 4
+  yield unpack32 borrow slots pos
+
+weave available [borrow slots: Bytes, id: Whole] -> Whole:
+  bind word <- call slot borrow slots id
+  bind mutable ready <- 1
+  choose less 0 id:
+    choose same word 0:
+      revise ready <- 0
+  yield ready
+
+weave ready_tasks [borrow packet: Bytes, borrow slots: Bytes] -> Bytes:
+  bind n <- octet borrow packet 4
+  bind mutable i <- 0
+  bind mutable queue <- bytes ""
+  bind mutable pos <- 0
+  bind mutable a <- 0
+  bind mutable b <- 0
+  bind mutable busy <- 0
+  bind mutable kind <- 0
+  while less i n:
+    revise i <- sum i 1
+    revise busy <- call slot borrow slots i
+    choose same busy 0:
+      revise pos <- call descriptor i
+      revise a <- call field borrow packet pos 2
+      revise b <- call field borrow packet pos 3
+      revise a <- call available borrow slots a
+      revise b <- call available borrow slots b
+      revise busy <- product a b
+      choose same busy 1:
+        revise kind <- call field borrow packet pos 1
+        revise queue <- call append_or_empty borrow queue kind i
+  yield move queue
+
+weave winner [borrow packet: Bytes, borrow queue: Bytes] -> Whole:
+  bind count <- call count_or borrow queue 0
+  bind mutable i <- 0
+  bind mutable id <- 0
+  bind mutable best <- 4
+  bind mutable rank <- 0
+  bind mutable selected <- 0
+  while less i count:
+    revise id <- call operand_or borrow queue i 0
+    revise rank <- call descriptor id
+    revise rank <- call field borrow packet rank 4
+    choose less rank best:
+      revise best <- rank
+      revise selected <- id
+    revise i <- sum i 1
+  yield selected
+
+# Separate verifier scans each clause backwards without calling the search predicate.
+weave verify_mask [borrow rules: Bytes, mask: Whole] -> Whole:
+  bind mutable cursor <- 24
+  bind mutable ok <- 1
+  bind mutable found <- 0
+  bind mutable code <- 0
+  bind mutable index <- 0
+  bind mutable polarity <- 0
+  bind mutable bit <- 0
+  while less 0 cursor:
+    revise cursor <- difference cursor 1
+    revise code <- octet borrow rules cursor
+    choose less 0 code:
+      revise code <- difference code 1
+      revise polarity <- quotient code 8
+      revise index <- remainder code 8
+      revise bit <- mask
+      while less 0 index:
+        revise bit <- quotient bit 2
+        revise index <- difference index 1
+      revise bit <- remainder bit 2
+      revise bit <- sum bit polarity
+      choose same bit 1:
+        revise found <- 1
+    revise index <- remainder cursor 3
+    choose same index 0:
+      revise ok <- product ok found
+      revise found <- 0
+  yield ok
+
+weave dispatch_task [borrow packet: Bytes, borrow slots: Bytes, id: Whole] -> Whole:
+  bind pos <- call descriptor id
+  bind kind <- call field borrow packet pos 1
+  bind left <- call field borrow packet pos 2
+  bind right <- call field borrow packet pos 3
+  bind x <- call slot borrow slots left
+  bind y <- call slot borrow slots right
+  bind a <- remainder x 256
+  bind b <- remainder y 256
+  bind grant <- octet borrow packet 1
+  bind goal <- slice borrow packet 5 134
+  bind rules <- slice borrow packet 134 158
+  bind mutable state <- 1
+  bind mutable value <- 32
+  bind mutable temp <- 0
+  choose same kind 1:
+    revise value <- call recall borrow goal
+  choose same kind 2:
+    revise value <- call classify borrow goal
+  choose same kind 3:
+    revise temp <- octet borrow goal 3
+    revise temp <- product temp 4
+    revise value <- product a 2
+    revise value <- sum value b
+    revise value <- sum value temp
+  choose same kind 4:
+    choose less a 32:
+      revise temp <- sum a 16
+      revise value <- remainder temp 32
+    otherwise:
+      revise state <- 5
+  choose same kind 5:
+    choose less a 32:
+      revise temp <- call verify_mask borrow rules a
+      choose same temp 1:
+        revise value <- a
+      otherwise:
+        revise state <- 2
+    otherwise:
+      revise state <- 5
+  choose same kind 6:
+    choose less a 32:
+      revise state <- 3
+  choose same kind 7:
+    revise value <- a
+    choose same a 32:
+      revise value <- b
+    choose same value 32:
+      revise state <- 2
+  choose same kind 6:
+    revise temp <- 1
+  otherwise:
+    revise temp <- 0
+  choose same kind 8:
+    revise temp <- 1
+  choose same temp 1:
+    choose same state 1:
+      choose same grant 1:
+        revise value <- call find_mask borrow rules
+        choose same value 32:
+          revise state <- 2
+      otherwise:
+        revise state <- 4
+  revise temp <- product state 256
+  yield sum temp value
+
+weave network [borrow packet: Bytes] -> Bytes:
+  bind mutable code <- call graph_check borrow packet
+  bind mutable slots <- bytes "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  bind mutable queue <- bytes ""
+  bind mutable trace <- bytes ""
+  bind mutable result <- bytes ""
+  bind mutable tick <- 0
+  bind mutable n <- 0
+  bind mutable denied <- 0
+  bind mutable budget <- 0
+  bind mutable stop <- 0
+  bind mutable id <- 0
+  bind mutable kind <- 0
+  bind mutable pos <- 0
+  bind mutable state <- 0
+  bind mutable word <- 0
+  bind mutable value <- 32
+  choose same code 0:
+    revise n <- octet borrow packet 4
+    revise stop <- octet borrow packet 2
+    revise budget <- octet borrow packet 3
+  while less tick n:
+    choose same tick stop:
+      revise code <- 70
+    choose same tick budget:
+      revise code <- 71
+    choose same code 0:
+      revise queue <- call ready_tasks borrow packet borrow slots
+      revise id <- call winner borrow packet borrow queue
+      revise pos <- call descriptor id
+      revise kind <- call field borrow packet pos 1
+      revise word <- call dispatch_task borrow packet borrow slots id
+      revise pos <- product id 4
+      revise slots <- poke32 borrow slots pos word
+      revise state <- quotient word 256
+      choose same state 4:
+        revise denied <- 69
+      revise value <- remainder word 256
+      revise trace <- append borrow trace id
+      revise trace <- append borrow trace kind
+      revise trace <- append borrow trace state
+      revise trace <- append borrow trace value
+      revise tick <- sum tick 1
+    otherwise:
+      revise tick <- n
+  choose same code 0:
+    revise code <- denied
+  choose same code 0:
+    revise word <- call slot borrow slots n
+    revise value <- remainder word 256
+  otherwise:
+    revise value <- 32
+  revise result <- append borrow result code
+  revise result <- append borrow result value
+  yield fuse move result move trace
+
+# Validate a previously exhausted budget under the same external grant,
+# then reconstruct under a fresh bounded allowance. No side effects.
+weave resume_tasks [borrow data: Bytes] -> Bytes:
+  bind size <- extent borrow data
+  bind mutable answer <- bytes "48"
+  bind mutable n <- 0
+  bind mutable length <- 0
+  bind mutable packet <- bytes ""
+  bind mutable past <- bytes ""
+  bind mutable predicted <- bytes ""
+  bind mutable check <- 0
+  bind mutable status <- 0
+  bind mutable low <- bytes ""
+  bind mutable high <- bytes ""
+  choose less 164 size:
+    choose less size 269:
+      revise n <- octet borrow data 4
+      revise length <- product n 5
+      revise length <- sum length 158
+      choose less length size:
+        revise packet <- slice borrow data 0 length
+        revise past <- slice borrow data length size
+        revise predicted <- call network borrow packet
+        revise status <- octet borrow predicted 0
+        revise check <- call identical borrow predicted borrow past
+        choose same status 71:
+          choose same check 1:
+            revise low <- slice borrow packet 0 3
+            revise low <- append borrow low 12
+            revise high <- slice borrow packet 4 length
+            revise packet <- fuse borrow low borrow high
+            revise answer <- call network borrow packet
+  yield move answer

@@ -48,3 +48,14 @@ jobs:
               if len(d['cases']) != 24 or d['calls'] != 210:
                   raise ValueError('per-suite restart coverage')
           PY
+      - name: Compare three native graphs, independent DAG, fixed and direct controls
+        run: |
+          set -euo pipefail
+          timeout 680 python3 -B -W error orchestration/graph_trial.py --aether upstream-aether > "$RUNNER_TEMP/graphs.json"
+          python3 - "$RUNNER_TEMP/graphs.json" <<'PY'
+          import json, pathlib, sys
+          d = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          print(d['totals'])
+          if len(d['cases']) != 48 or len(d['graphs']) != 3:
+              raise ValueError('graph coverage')
+          PY
