@@ -28,3 +28,8 @@ Freeze source before the primary trial.
    600 s trial, 512 MiB host or child peak and 768 MiB summed RSS proxy.
    Keep raw observations. Recheck all three earlier workflows. No claim
    of power-loss safety. Revert this additive study to roll back.
+
+**Budget correction before implementation or data collection.** The
+interrupted round needs 72 × 2 × 5 = 720 calls, exceeding 700. Keep all
+cases and enforce a tighter 240-call limit per seed batch in each schedule
+and round (192 clean, 240 interrupted), 2,592 total excluding build.
