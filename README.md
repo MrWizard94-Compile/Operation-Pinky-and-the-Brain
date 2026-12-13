@@ -2,6 +2,8 @@
 
 **Wizard Productions AI Studio (WPAI) — Computational Intelligence Research Laboratory**
 
+**[Aether mixed precision](docs/S4-PRECISION.md)** · [Offline inspector](docs/S4-PRECISION.html) · [36 small checkpoints](docs/precision-small.tar.xz). Q20 retained all 24 previously lost gradient signals on the million-neuron model. The added input changes remained below the Q12 projection threshold after one update. Across six small trials, median held-out MSE fell 6.16% relative to Q12.
+
 **[Directional growth under M6](docs/S4-DIRECTIONS.md)** · [Offline inspector](docs/S4-DIRECTIONS.html) · [Resumed checkpoint](docs/s4-ranked-6.bin.xz). Training-guided growth beat uniform growth on six small trials and shuffled ranking on three. At 1,010,380 neurons, all 10,310 new readout weights learned. Fixed-point truncation erased the new input gradients on the next update.
 
 **[Governed S4 growth](docs/S4-PLASTICITY.md)** · [Decision inspector](docs/S4-PLASTICITY.html) · [Expanded checkpoint](docs/s4-expanded-5.bin.xz). Manual growth reached 1,010,380 neurons and preserved all original parameter and optimizer pairs. The static and expanded models traded small advantages across evaluation sets.
