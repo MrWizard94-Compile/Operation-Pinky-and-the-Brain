@@ -1,0 +1,45 @@
+# Only 32-bit unsigned inputs from the verified SHA-256 round operations.
+weave k_at [borrow tbl: Bytes, idx: Whole] -> Whole:
+  bind offset <- product idx 4
+  yield unpack32 borrow tbl offset
+
+weave ternary_word [borrow table: Bytes, a: Whole, b: Whole, c: Whole] -> Whole:
+  bind mutable x <- a
+  bind mutable y <- b
+  bind mutable z <- c
+  bind mutable acc <- 0
+  bind mutable place <- 1
+  bind mutable i <- 0
+  bind mutable j <- 0
+  bind mutable digit <- 0
+  while less place 4294967296:
+    revise i <- remainder x 16
+    revise i <- product i 256
+    revise j <- remainder y 16
+    revise j <- product j 16
+    revise i <- sum i j
+    revise j <- remainder z 16
+    revise i <- sum i j
+    revise digit <- octet borrow table i
+    revise digit <- product digit place
+    revise acc <- sum acc digit
+    revise place <- product place 16
+    revise x <- quotient x 16
+    revise y <- quotient y 16
+    revise z <- quotient z 16
+  yield acc
+
+weave xor3_32 [borrow xt: Bytes, a: Whole, b: Whole, c: Whole] -> Whole:
+  yield call ternary_word borrow xt a b c
+
+weave ch32 [borrow xt: Bytes, borrow at: Bytes, e: Whole, f: Whole, g: Whole] -> Whole:
+  yield call ternary_word borrow at e f g
+
+# The count of set bits per column equals parity plus twice majority.
+# Keep the 34-bit sum intact until after division.
+weave maj32 [borrow xt: Bytes, borrow at: Bytes, a: Whole, b: Whole, c: Whole] -> Whole:
+  bind parity <- call ternary_word borrow xt a b c
+  bind ab <- sum a b
+  bind total <- sum ab c
+  bind twice <- difference total parity
+  yield quotient twice 2

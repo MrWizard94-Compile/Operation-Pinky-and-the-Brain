@@ -1,0 +1,45 @@
+# Build only. Enumerate three 4-bit operands with x as the high digit.
+weave binary_nibble [borrow tbl: Text, x: Whole, y: Whole] -> Whole:
+  bind row <- product x 16
+  bind i <- sum row y
+  bind v <- glyph borrow tbl i
+  yield difference v 65
+
+weave seal_tables [borrow unused: Bytes] -> Bytes:
+  bind xt <- call xor_table
+  bind at <- call and_table
+  bind kt <- call k_hex_table
+  bind mutable parity <- bytes ""
+  bind mutable select <- bytes ""
+  bind mutable constants <- bytes ""
+  bind mutable word <- bytes ""
+  bind mutable value <- 0
+  bind mutable index <- 0
+  bind mutable x <- 0
+  bind mutable y <- 0
+  bind mutable z <- 0
+  bind mutable xy <- 0
+  bind mutable inv <- 0
+  bind mutable nz <- 0
+  while less index 4096:
+    revise x <- quotient index 256
+    revise y <- quotient index 16
+    revise y <- remainder y 16
+    revise z <- remainder index 16
+    revise xy <- call binary_nibble borrow xt x y
+    revise value <- call binary_nibble borrow xt xy z
+    revise parity <- append borrow parity value
+    revise xy <- call binary_nibble borrow at x y
+    revise inv <- difference 15 x
+    revise nz <- call binary_nibble borrow at inv z
+    revise value <- sum xy nz
+    revise select <- append borrow select value
+    revise index <- sum index 1
+  revise index <- 0
+  while less index 64:
+    revise value <- call k_at borrow kt index
+    revise word <- pack32 value
+    revise constants <- fuse borrow constants borrow word
+    revise index <- sum index 1
+  bind tables <- fuse move parity move select
+  yield fuse move tables move constants

@@ -25,13 +25,13 @@ class CostVM(Runtime):
     entries = tuple(ARMS.values())
 
 
-def goals(dev):
+def goals(dev, *, seeds=(829, 839, 853)):
     # Reserve both original M8 sets. No scores are read.
     used = {g[25:57] for mode in (True, False) for _, g, _ in cases(mode)}
     negatives = [bytes(p) for p in product(range(2), repeat=4) if p != (1, 0, 1, 0)]
     rng = random.Random(103)
     rng.shuffle(negatives)
-    for suite, seed in enumerate([103] if dev else [103, 829, 839, 853]):
+    for suite, seed in enumerate([103] if dev else [103, *seeds]):
         rng = random.Random(seed)
         offset = (suite-1)*12 if suite else 0
         for i, (m, n, c, priority) in enumerate(product(range(2), range(2), range(2), range(3))):
