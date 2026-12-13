@@ -57,7 +57,9 @@ def goals(dev):
             goal = (bytes([1, 97+24*suite+i, 3, c]) + b''.join(rows) + cue
                     + b''.join(key for key, _ in bank)
                     + b''.join(v.to_bytes(4, 'little') for _, v in bank))
-            yield seed, goal, (m, n, c), priority == (i//3+suite) % 3
+            # Reserve development cues before generating unseen suites.
+            if dev or suite:
+                yield seed, goal, (m, n, c), priority == (i//3+suite) % 3
 
 
 def predictions(goal, factors):
@@ -165,6 +167,11 @@ def evaluate(report, vm, dev):
     report['controls'] = controls(vm)
     pool = list(goals(dev))
     require(len(pool), 24 if dev else 72, 'suite size')
+    require([seed for seed, *_ in pool],
+            [103]*24 if dev else [829]*24+[839]*24+[853]*24, 'seed partition')
+    if not dev:
+        reserved = {goal[25:57] for _, goal, _, _ in goals(True)}
+        require(any(g[25:57] in reserved for _, g, _, _ in pool), False, 'development leakage')
     require(len({g[25:29] for _, g, _, _ in pool}), 13 if dev else 16, 'neural prefixes')
     probes = sum(flag for _, _, _, flag in pool)
     require(probes*3, len(pool), 'counter sample')

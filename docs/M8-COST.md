@@ -53,3 +53,16 @@ forge and verify, 30 s per call, 90 s per build step, 600 s evaluation,
 Run the original pilot with published receipt comparisons, inherited
 reference tests and quick check. Rollback removes the additive comparison,
 its build option and CI job. No original result is superseded.
+
+## Preflight correction before measurement
+
+[First freeze](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/5e882d8960448582d2c98fbb951f2b8eedca397b)
+failed the size gate [in CI](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49104295366)
+and [locally](M8-cost-failed.json). Seed 103 had been yielded along with
+the reserved primary suites. There were zero measured primary calls before
+the stop. Keep the original 72-goal check. Suppress the development yield
+after reserving its cues and require the exact seed sequence and disjoint
+cue sets. All 72 originally intended tuples including diagnostic selection
+matched the original generator's last 72 tuples. Concatenated binary goals
+SHA-256 `dfaa4919c617442f832b530e1d6d8ea731596e29d7ad260e6072947d0844d89a`.
+No computational, ordering, timing or threshold change.
