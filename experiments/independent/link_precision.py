@@ -155,17 +155,19 @@ def loss(predictions, rows, bits):
                for p,r in zip(predictions,rows,strict=True))/len(rows)
 
 
-def run(engine, folder, width, train, test):
+def run(engine, folder, width, train, test, *, rate=Q//8, updates=3):
+    if type(updates) is not int or not 1 <= updates <= 48 or type(rate) is not int or not 1 <= rate <= Q:
+        raise ValueError('update budget or step')
     start = time.monotonic()
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-    model = initial('linked',2027,train,width)
+    model = replace(initial('linked',2027,train,width),rate=rate)
     bits = engine.bits
     fine = bits == 20
     state = Fine.start(model) if fine else model
     base = bank = state.bank if fine else state.banks[0]
     keys = model.layout.compile().parameters
     history = []
-    for step in range(1,4):
+    for step in range(1,updates+1):
         t = time.monotonic()
         state, pred = engine.execute(state,train,train,1,start+600)
         elapsed = time.monotonic()-t
@@ -192,3 +194,25 @@ def evaluate(vm, seed, salt, folder, emit):
     for width in (256,2500):
         for engine in engines:
             emit(run(engine,folder,width,train,test))
+
+
+def recovered(result, initial_train, zero_test):
+    if len(result['steps']) != 12:
+        raise ValueError('incomplete stability window')
+    return (all(s['train_mse'] < initial_train for s in result['steps'])
+            and result['mse'] < zero_test)
+
+
+def recovery(vm, seed, salt, folder, emit):
+    train, test = examples(salt)
+    last = json.loads((DOCS/'LINK-RESULTS.json').read_text())
+    excluded = {(x,y) for x,y,_ in last['examples']}
+    if any(row.features in excluded for row in test):
+        raise ValueError('previous precision draw reused')
+    initial_train = loss((0,)*len(train),train,12)
+    zero_test = loss((0,)*len(test),test,12)
+    emit(dict(revision=salt, examples=[[*r.features,*r.targets] for r in train+test],
+              zero_mse=zero_test, initial_train=initial_train, rate_q12=Q//128))
+    for engine in (GraphVM(vm,seed,folder), FineVM(vm,seed,folder)):
+        result = run(engine,folder,2500,train,test,rate=Q//128,updates=12)
+        emit(dict(**result, passed=recovered(result,initial_train,zero_test)))

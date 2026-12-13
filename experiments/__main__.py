@@ -47,10 +47,12 @@ def quick(folder):
     print('Exhaustive routing', json.dumps(routing(),sort_keys=True))
 
 
-def full(folder, aether, salt, exchange=False, links=False):
-    if links:
+def full(folder, aether, salt, study='fresh'):
+    if study == 'stability':
+        from link_precision import recovery as evaluate
+    elif study == 'link':
         from link_precision import evaluate
-    elif exchange:
+    elif study == 'exchange':
         from exchange import evaluate
     else:
         from fresh import evaluate
@@ -72,21 +74,24 @@ def full(folder, aether, salt, exchange=False, links=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--exchange',action='store_true',help='train matched cross-module networks')
-    mode.add_argument('--links',action='store_true',help='compare Q12 and Q20 internal learning')
-    mode.add_argument('--full',action='store_true',help='run frozen S4 and capacity trials on Linux')
+    mode.add_argument('--exchange',action='store_const',dest='study',const='exchange',
+                      help='train matched cross-module networks')
+    mode.add_argument('--links',action='store_const',dest='study',const='link',
+                      help='compare Q12 and Q20 internal learning')
+    mode.add_argument('--full',action='store_const',dest='study',const='fresh',
+                      help='run frozen S4 and capacity trials on Linux')
+    mode.add_argument('--stability',action='store_const',dest='study',const='stability',
+                      help='test smaller steps on 10,001 neurons')
     parser.add_argument('--aether',type=Path,default=ROOT.parent/'Aether')
     parser.add_argument('--revision',help='original scoring commit, required before first publication')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        if args.full or args.exchange or args.links:
-            report = 'EXCHANGE-RESULTS.json' if args.exchange else 'FRESH-RESULTS.json'
-            if args.links:
-                report = 'LINK-RESULTS.json'
+        if args.study:
+            report = args.study.upper()+'-RESULTS.json'
             if not args.revision and not (ROOT/'docs'/report).is_file():
                 parser.error('supply the scoring commit with --revision before publication')
             salt = args.revision or json.loads((ROOT/'docs'/report).read_text())['revision']
-            full(Path(work), args.aether.resolve(), salt, args.exchange, args.links)
+            full(Path(work), args.aether.resolve(), salt, args.study)
         else:
             quick(Path(work))
 
