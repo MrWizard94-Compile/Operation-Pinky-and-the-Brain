@@ -111,7 +111,7 @@ def connect(path):
     return db
 
 
-def commit(runtime, path, goal, expected, through, policy=READ_ONLY, *, interrupt=False):
+def commit(runtime, path, goal, expected, through, policy=READ_ONLY, *, interrupt=False, graph_receipt=None):
     """One private DB per goal. Caller retains a trusted last acknowledged generation."""
     db = connect(path)
     try:
@@ -132,6 +132,11 @@ def commit(runtime, path, goal, expected, through, policy=READ_ONLY, *, interrup
                 raise ValueError('conflicting duplicate')
         else:
             db.execute('INSERT INTO commits VALUES (?,?)',(through,result))
+        if graph_receipt is not None:
+            if (generation, through) != (0,1) or type(graph_receipt)!=bytes or not 70<=len(graph_receipt)<=114:
+                raise ValueError('graph attachment')
+            db.execute('CREATE TABLE graph_result (generation INTEGER PRIMARY KEY, receipt BLOB NOT NULL)')
+            db.execute('INSERT INTO graph_result VALUES (1,?)',(graph_receipt,))
         if interrupt:
             os._exit(73)
         db.commit()

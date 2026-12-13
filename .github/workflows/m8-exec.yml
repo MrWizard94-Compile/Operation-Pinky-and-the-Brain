@@ -9,6 +9,8 @@ on:
       - 'docs/M8-results.json'
       - 'docs/M8-EXEC.md'
       - 'docs/M8-exec*.json'
+      - 'docs/CONVERGENCE.md'
+      - 'docs/convergence/**'
   workflow_dispatch:
 
 permissions:
@@ -76,4 +78,19 @@ jobs:
                       raise ValueError((study,key))
               if list(map(project, live['cases'])) != list(map(project, saved['cases'])):
                   raise ValueError((study,'published evidence mismatch'))
+          PY
+      - name: Verify atomic graph results after cold restart
+        run: |
+          set -euo pipefail
+          timeout 680 python3 -B -W error orchestration/convergence.py --aether upstream-aether > "$RUNNER_TEMP/binding.json"
+          python3 - "$RUNNER_TEMP/binding.json" <<'PY'
+          import collections, json, pathlib, sys
+          d = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          cases = d['cases']
+          if d['dev'] or len(cases)!=48 or len(d['controls'])!=9 or d['calls']!=253:
+              raise ValueError('coverage')
+          counts = collections.Counter((r['name'],r['stop']) for r in cases)
+          if len(counts)!=18 or min(counts.values())<2:
+              raise ValueError('graph windows')
+          print('cases',len(cases),'calls',d['calls'],'rss',d['rss'],'seconds',d['seconds'])
           PY

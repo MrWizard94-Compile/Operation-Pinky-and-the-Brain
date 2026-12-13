@@ -1,0 +1,142 @@
+# Scope = M8 identity | header | rules | descriptors. Protocol G1.
+weave scope_hash [borrow scope: Bytes] -> Bytes:
+  bind tag <- bytes "4731"
+  bind material <- fuse move tag borrow scope
+  yield call sha256_bytes borrow material
+
+weave graph_request [borrow scope: Bytes] -> Bytes:
+  bind n <- extent borrow scope
+  bind header <- slice borrow scope 140 145
+  bind goal <- slice borrow scope 11 140
+  bind tail <- slice borrow scope 145 n
+  bind prefix <- fuse move header move goal
+  yield fuse move prefix move tail
+
+weave graph_receipt [borrow packet: Bytes, borrow key: Bytes] -> Bytes:
+  bind trace <- call network borrow packet
+  bind code <- octet borrow trace 0
+  bind mutable result <- bytes ""
+  bind mutable body <- bytes ""
+  bind mutable stamp <- bytes ""
+  choose same code 0:
+    revise body <- fuse borrow key borrow trace
+    revise stamp <- call sha256_bytes borrow body
+    revise result <- fuse borrow body borrow stamp
+  yield move result
+
+# Dispatch is separate from preparation. No trace is generated on empty recovery.
+weave issue_graph [borrow data: Bytes] -> Bytes:
+  bind n <- extent borrow data
+  bind mutable answer <- bytes "50"
+  bind mutable scope <- bytes ""
+  bind mutable key <- bytes ""
+  bind mutable held <- bytes ""
+  bind mutable packet <- bytes ""
+  bind mutable match <- 0
+  choose less 205 n:
+    choose less n 262:
+      revise held <- slice borrow data 0 32
+      revise scope <- slice borrow data 32 n
+      revise key <- call scope_hash borrow scope
+      revise match <- call identical borrow key borrow held
+      choose same match 1:
+        revise packet <- call graph_request borrow scope
+        revise answer <- call graph_receipt borrow packet borrow key
+  yield move answer
+
+# Two lengths, graph extension, trusted digest, original supervisor
+# packet, acknowledged graph receipt and observed graph receipt.
+weave bound_graph [borrow data: Bytes] -> Bytes:
+  bind size <- extent borrow data
+  bind mutable error <- 80
+  bind mutable answer <- bytes ""
+  bind mutable offset <- 0
+  bind mutable start <- 0
+  bind mutable ack <- 0
+  bind mutable count <- 0
+  bind mutable span <- 0
+  bind mutable point <- 0
+  bind mutable end <- 0
+  bind mutable current <- bytes ""
+  bind mutable extra <- bytes ""
+  bind mutable scope <- bytes ""
+  bind mutable key <- bytes ""
+  bind mutable held <- bytes ""
+  bind mutable packet <- bytes ""
+  bind mutable old <- bytes ""
+  bind mutable seen <- bytes ""
+  bind mutable proof <- bytes ""
+  bind mutable legacy <- bytes ""
+  bind mutable matched <- 0
+  bind mutable code <- 0
+  choose less 352 size:
+    revise offset <- octet borrow data 0
+    revise offset <- sum offset 2
+    revise start <- sum offset 32
+    revise point <- sum start 285
+    choose less offset 92:
+      choose less 35 offset:
+        choose less size point:
+          revise error <- 80
+        otherwise:
+          revise end <- sum start 1
+          revise span <- sum start 141
+          revise current <- slice borrow data end span
+          revise extra <- slice borrow data 2 offset
+          revise scope <- fuse borrow current borrow extra
+          revise key <- call scope_hash borrow scope
+          revise held <- slice borrow data offset start
+          revise matched <- call identical borrow key borrow held
+          choose same matched 1:
+            revise packet <- call graph_request borrow scope
+            revise error <- call graph_check borrow packet
+  choose same error 0:
+    revise end <- sum start 282
+    revise ack <- octet borrow data end
+    revise end <- sum start 284
+    revise count <- octet borrow data end
+    revise span <- sum ack count
+    revise span <- product span 43
+    revise point <- sum point span
+    revise end <- octet borrow data 1
+    revise end <- sum point end
+    choose less 1 count:
+      revise error <- 81
+    choose less count ack:
+      revise error <- 81
+    choose less size end:
+      revise error <- 81
+  choose same error 0:
+    revise legacy <- slice borrow data start point
+    revise answer <- call supervise borrow legacy
+    revise code <- octet borrow answer 0
+    choose less 1 code:
+      revise error <- code
+    choose same code 0:
+      revise code <- octet borrow answer 3
+      choose less 1 code:
+        revise error <- 81
+  choose same error 0:
+    revise old <- slice borrow data point end
+    revise seen <- slice borrow data end size
+    choose same count 1:
+      revise proof <- call graph_receipt borrow packet borrow key
+      revise span <- extent borrow proof
+      choose less span 70:
+        revise error <- 82
+    revise matched <- call identical borrow proof borrow seen
+    choose same matched 0:
+      revise error <- 82
+    choose same ack 1:
+      revise matched <- call identical borrow proof borrow old
+      choose same matched 0:
+        revise error <- 83
+    otherwise:
+      revise span <- extent borrow old
+      choose less 0 span:
+        revise error <- 83
+    revise answer <- fuse borrow answer borrow proof
+  choose less 0 error:
+    revise answer <- bytes ""
+    revise answer <- append borrow answer error
+  yield move answer
