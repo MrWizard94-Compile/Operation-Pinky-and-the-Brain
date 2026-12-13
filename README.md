@@ -44,6 +44,10 @@ grew by 5,535 bytes. The standard build remains the default.
 build saved 22.4% with three commits and 21.4% with a forced interruption
 locally. All 288 interrupted runs recovered the expected rows.
 
+[Lost acknowledgement recovery](docs/M8-ACK.md) · A surviving supervisor
+recovered 144/144 results after writers exited just after commit. Repeated
+readback left every journal unchanged.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run

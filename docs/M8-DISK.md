@@ -117,6 +117,6 @@ backing. Source validation, evolution guard, apply-check with
 The proposal is staged only. Keeper must reconcile concurrent proposed
 versions. No upstream changes.
 
-Next, can the supervisor reconcile an exit immediately after COMMIT
+[Follow-up results](M8-ACK.md) · Can the supervisor reconcile an exit immediately after COMMIT
 but before acknowledgement without trusting stale state or duplicating
 effects? Preserve the existing generation check. Learning remains paused.

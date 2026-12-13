@@ -1,0 +1,76 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..90538db 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-13
++
++- TEST-DOMAIN-001 separates writer interruption before commit from lost acknowledgement after commit.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..44f027f 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,10 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-13 — Lost acknowledgement (TEST-DOMAIN-001)
++
++**Gap.** A retry that succeeds after an aborted insert can be stale after a committed insert. A single crash test can miss this boundary.
++
++**Change.** Exercise both boundaries for a claim covering both and inspect the surviving caller's outcome.
++
++**Falsifier.** A system reporting success for aborted work or creating a second committed effect on a lost reply fails recovery review.
++
++**Scope.** Evidence for crash recovery only. No new authority or format changes.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/ENGINEERING.md b/law/ENGINEERING.md
+index 8b20b5e..b7a25aa 100644
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -180,0 +181,5 @@ synthetic fixture outside the interactive entry is not runtime acceptance.
++For recovery claims spanning commit and acknowledgement, test a writer
++interrupted before commit and a successful commit whose reply never reaches
++the caller. Inspect both durable effects and the surviving caller's decision.
++State what independent evidence the caller retained in each test.
++

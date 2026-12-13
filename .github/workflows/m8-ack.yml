@@ -39,3 +39,5 @@ jobs:
           if len(data['cases']) != 72 or data['batches'] != [[192,192]]*3:
               raise ValueError('incomplete trial')
           PY
+      - name: Compare saved and live schedules, controls and receipt identities
+        run: python3 -B -W error orchestration/check_ack.py "$RUNNER_TEMP/ack.json"
