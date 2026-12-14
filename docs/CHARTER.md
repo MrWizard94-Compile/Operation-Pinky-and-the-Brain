@@ -20,6 +20,10 @@ The executable graph defines typed ports and explicit state boundaries; composit
 
 Research repositories remain independently testable. Pin and validate an integration at the time it is introduced; no need to complete every substrate before starting.
 
+## Modular architecture and governed evolution
+
+The Director-directed [WPAI Modular Architecture and Governed Evolution Principle](MODULAR-ARCHITECTURE.md) establishes the design direction for OPB and proposes ecosystem-wide adoption through Keeper. Retain CGP as a foundational composition and environment platform. Design significant capabilities for explicit contracts, localized change, independent testing, versioned composition and qualified replacement. This does not authorize live substitution, continuous learning, or autonomous modification or deployment; existing gates and research boundaries remain in force.
+
 ## First milestone M1 — trainable, observable scalar graph
 
 The first milestone is complete only when a real consumer can construct, evaluate, differentiate, train, inspect and restore a small network on CPU. No GPU, speculative infrastructure or advanced editor is a prerequisite. The reference oracle is the first implementation slice, not the whole milestone.
