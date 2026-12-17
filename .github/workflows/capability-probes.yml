@@ -237,12 +237,12 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
-      - name: Checkout exact CGP source
+      - name: Checkout exact CMSP source
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
-          repository: MrWizard94-Compile/Composable-Game-Platform
+          repository: MrWizard94-Compile/Composable-Modularized-Software-Platform
           ref: 91a4c261cc5004dec520fe9eae9a295256b87f61
-          path: upstream-cgp
+          path: upstream-cmsp
           persist-credentials: false
       - name: Checkout exact Aether source
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
@@ -260,16 +260,17 @@ jobs:
           test "$(git rev-parse HEAD)" = "a8ce09e46d1bcfec0347fb5538ee69edb408bc80"
           rustup toolchain install 1.88.0 --profile minimal
           cargo +1.88.0 build --locked -p aether-cli
-      - name: Install exact CGP browser test dependencies
-        working-directory: upstream-cgp
+      - name: Install exact CMSP browser test dependencies
+        working-directory: upstream-cmsp
         run: |
           test "$(git rev-parse HEAD)" = "91a4c261cc5004dec520fe9eae9a295256b87f61"
           npm ci --ignore-scripts --no-fund --no-audit
           ./node_modules/.bin/playwright install --with-deps chromium
-      - name: Exercise CGP graph viewer with real Aether runtime
+      - name: Exercise CMSP graph viewer with real Aether runtime
         run: |
           set -euo pipefail
-          timeout 300 node --experimental-strip-types integrations/cgp/check.mjs "$PWD/upstream-cgp" "$PWD/upstream-aether/target/debug/aether"
+          timeout 180 node integrations/cmsp/compat.mjs "$PWD/upstream-cmsp" "$PWD/upstream-aether/target/debug/aether"
+          timeout 300 node --experimental-strip-types integrations/cmsp/check.mjs "$PWD/upstream-cmsp" "$PWD/upstream-aether/target/debug/aether"
   sef-execution:
     runs-on: windows-latest
     timeout-minutes: 20

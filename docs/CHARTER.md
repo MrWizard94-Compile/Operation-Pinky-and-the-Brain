@@ -12,7 +12,7 @@ The executable graph defines typed ports and explicit state boundaries; composit
 |---|---|---|
 | [Aether](https://github.com/MrWizard94-Compile/Aether) | Preferred computation and verified execution | 0.37.0 documented; numeric, resource and interoperability probes needed |
 | [SEF](https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework) | Bounded run orchestration and receipts | 1.0.0 documented; adapter and target policy needed |
-| [CGP](https://github.com/MrWizard94-Compile/Composable-Game-Platform) | Desktop graph interaction and simulated environments | capability inspection pending |
+| [CMSP](https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform) | Desktop graph interaction and simulated environments | capability inspection pending |
 | [EP-GRM](https://github.com/MrWizard94-Compile/Grok-Playground) | Symbolic graph rewriting and learned nogoods | experimental |
 | [LWF](https://github.com/MrWizard94-Compile/Claude-Playground) | Bounded workspace and persistent ledger | experimental |
 | [THCE](https://github.com/MrWizard94-Compile/Topological-Hydro-Computational-Engine) | Alternative field and discrete topological computation | experimental, independent reproduction needed |
@@ -22,7 +22,7 @@ Research repositories remain independently testable. Pin and validate an integra
 
 ## Modular architecture and governed evolution
 
-The Director-directed [WPAI Modular Architecture and Governed Evolution Principle](MODULAR-ARCHITECTURE.md) establishes the design direction for OPB and proposes ecosystem-wide adoption through Keeper. Retain CGP as a foundational composition and environment platform. Design significant capabilities for explicit contracts, localized change, independent testing, versioned composition and qualified replacement. This does not authorize live substitution, continuous learning, or autonomous modification or deployment; existing gates and research boundaries remain in force.
+The Director-directed [WPAI Modular Architecture and Governed Evolution Principle](MODULAR-ARCHITECTURE.md) establishes the design direction for OPB and proposes ecosystem-wide adoption through Keeper. Retain CMSP as a foundational composition and environment platform. Design significant capabilities for explicit contracts, localized change, independent testing, versioned composition and qualified replacement. This does not authorize live substitution, continuous learning, or autonomous modification or deployment; existing gates and research boundaries remain in force.
 
 ## First milestone M1 — trainable, observable scalar graph
 
@@ -32,7 +32,7 @@ The first milestone is complete only when a real consumer can construct, evaluat
 2. Aether feasibility: pin source SHA; compile and run real seed→AETH→VM probes for numeric values, deterministic bounded arrays/records, loops and the required math. Record commands, versions, outputs and unsupported features. If the required numerical representation is unsupported, report the actual blocker and seek an approved production approach; do not silently substitute the reference.
 3. XOR: fixed 2–3–1 sigmoid topology, seeded initialization and declared loss/update rules. Pre-register a maximum of 20,000 full-batch epochs and require every one of the four XOR outputs to fall on the correct side of 0.1/0.9 thresholds on three fixed seeds. Record loss, predictions, epoch counts and peak memory. This is a toy fit, not generalization evidence. Validate gradients before training.
 4. Checkpoint: save graph schema, parameters, optimizer state, seed, step and format version; reject malformed or incompatible state; restore and match uninterrupted training within declared numeric tolerance. No external writes without scoped authority.
-5. CGP consumer: graph view shows actual nodes, edges, activations and parameter values, with step/run/pause/reset controls; validate the real consumer against the graph and exercise invalid edits. Do not claim GUI acceptance from a model-only test.
+5. CMSP consumer: graph view shows actual nodes, edges, activations and parameter values, with step/run/pause/reset controls; validate the real consumer against the graph and exercise invalid edits. Do not claim GUI acceptance from a model-only test.
 6. SEF: execute the same bounded task through an authorized, pinned integration, capture its receipt, and exercise cancellation/ceiling paths. Distinguish host-enforced and cooperative limits.
 
 Acceptance: reproduce all six items in a clean checkout with commands and exact inputs. Any unavailable prerequisite remains open, never counted as passed. First slice does not pre-decide the full serialization protocol or substrate ABI.

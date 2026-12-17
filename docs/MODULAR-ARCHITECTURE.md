@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-Design the WPAI ecosystem so that both human and machine developers can understand, diagnose, test, maintain and improve individual components without unnecessarily disrupting the rest of the system. Preserve CGP as a foundational composable application and environment platform, not merely a rendering layer or game-specific dependency. Aether, SEF, CGP and OPB remain independently evolving systems with explicit interoperability contracts.
+Design the WPAI ecosystem so that both human and machine developers can understand, diagnose, test, maintain and improve individual components without unnecessarily disrupting the rest of the system. Preserve CMSP as a foundational composable application and environment platform, not merely a rendering layer or game-specific dependency. Aether, SEF, CMSP and OPB remain independently evolving systems with explicit interoperability contracts.
 
 Modularity supports the research hypothesis that intelligence and its computational environment can co-evolve. It is not evidence that OPB can currently develop software independently or improve itself or its substrate autonomously.
 
@@ -22,10 +22,10 @@ Use the smallest cohesive boundary that serves a real responsibility. Do not tur
 |---|---|---|
 | Aether | Language semantics, verified computation, compiler and runtime contracts, portable data abstractions | Compiler stages, libraries, numeric kernels, runtime capabilities |
 | SEF | Governed operational execution and independent resource/authority enforcement | Backends, job lifecycle, persistence, execution receipts, resource accounting |
-| CGP | Composable application and environment foundations, lifecycle, observation, interaction and simulation | Providers, services, event pipelines, state slices, sensory and action interfaces, inspectors |
+| CMSP | Composable application and environment foundations, lifecycle, observation, interaction and simulation | Providers, services, event pipelines, state slices, sensory and action interfaces, inspectors |
 | OPB | Cognitive policy, neural and symbolic computation, memory, reasoning and governed research | Neural subgraphs, memory strategies, cognitive operators, agent capabilities, decision and evaluation interfaces |
 
-CGP supplies reusable composition and environment mechanisms; it does not become the owner of language semantics, cognitive truth or process authorization. SEF supplies operational execution; OPB chooses cognitive work. Use existing qualified primitives before extending the platform that owns a missing capability. A module can itself be a composition. No module may acquire authority merely by becoming a provider or dependency.
+CMSP supplies reusable composition and environment mechanisms; it does not become the owner of language semantics, cognitive truth or process authorization. SEF supplies operational execution; OPB chooses cognitive work. Use existing qualified primitives before extending the platform that owns a missing capability. A module can itself be a composition. No module may acquire authority merely by becoming a provider or dependency.
 
 ## 4. Minimum material module contract
 
@@ -88,4 +88,4 @@ Keeper alone integrates canonical amendments. This document records the proposed
 
 ## 9. Publication and evidence boundary
 
-This is a documentation-only architectural decision, not implementation or technical acceptance. The proposed principle is grounded in the Director's instruction to retain CGP and modularize the ecosystem, the existing charter, and the convergence assessment. No executable behavior, research freeze, acceptance gate, authority, dependency pin, or canonical law is changed by this document. The canonical text was inspected through the GitHub connector; full byte-exact mirror validation and the canonical amendment suite are not established by this publication. Independent Keeper acceptance and downstream adoption remain open.
+This is a documentation-only architectural decision, not implementation or technical acceptance. The proposed principle is grounded in the Director's instruction to retain CMSP and modularize the ecosystem, the existing charter, and the convergence assessment. No executable behavior, research freeze, acceptance gate, authority, dependency pin, or canonical law is changed by this document. The canonical text was inspected through the GitHub connector; full byte-exact mirror validation and the canonical amendment suite are not established by this publication. Independent Keeper acceptance and downstream adoption remain open.

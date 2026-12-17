@@ -25,7 +25,7 @@ suite and corrected observations are retained.
 **C1.** Pin G1 by archive SHA-256 and validate 48 records, including 24
 committed, 16 unresolved and 8 empty. Reject changed bytes and malformed
 records. Verify selection, event ordering, cursor navigation and playback
-in Chromium and a CGP Electron desktop checkout. Deny commands and require
+in Chromium and a CMSP Electron desktop checkout. Deny commands and require
 no guest calls. Read-only module only.
 
 **O1.** Study recurring five-option deployment configurations. Training
@@ -173,30 +173,30 @@ It still depends on host catalog preparation. Preserve the original
 single-world artifact for G1 readers and rollback. No default migration,
 foreign package qualification or staging pin.
 
-### CGP / CMSP inspector
+### CMSP inspector
 
 [Rendered checks and screenshots](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/49149871102)
-covered Chromium and the CGP Electron shell on Linux with Xvfb. The
+covered Chromium and the CMSP Electron shell on Linux with Xvfb. The
 local Chromium wrapper lacked its binary. All 48 selections, cursor
 navigation, actual playback, details and invalid archive refusal passed
 on both CI surfaces. No installation or Windows desktop claim. The OPB
-presentation and data service use CGP Foundations composition, publish
+presentation and data service use CMSP Foundations composition, publish
 and callService to export an immutable projection. The browser only
 reads that pinned projection. The nine refusals are independent controls.
 No fabricated sensor values. The main CMSP revision dfbe533688d8ee73290dca74888b245e341b9f7a
 also produced identical data locally. Keep the rendered-test pin
 91a4c261cc5004dec520fe9eae9a295256b87f61 pending full shell retest.
 
-For a read-only local view with Node 24 and a trusted pinned CGP checkout,
+For a read-only local view with Node 24 and a trusted pinned CMSP checkout,
 generate the three static files in a new directory. Serve only on loopback.
 
 ```sh
 out=$(mktemp -d)
-node integrations/cgp/trace/project.mjs ../cgp "$out"
+node integrations/cmsp/trace/project.mjs ../Composable-Modularized-Software-Platform "$out"
 python3 -m http.server 8048 --bind 127.0.0.1 --directory "$out"
 ```
 
-Open http://127.0.0.1:8048/. For rendered regression use a fresh CGP
+Open http://127.0.0.1:8048/. For rendered regression use a fresh CMSP
 checkout, npm ci, Playwright Chromium and npm run desktop:build as in
 [the workflow](../../.github/workflows/trace.yml). The test creates an
 isolated dist/console and refuses to overwrite one.
@@ -262,5 +262,5 @@ are proposals only. [Partial implementation record](workflow.json).
 **Next owner action.** The Aether maintainer can run the seed handoff
 against the current base. For OPB, the next bounded test is a live
 reviewed graph result in SEF's qualified private runtime with a verified
-CGP projection, retaining refusal on hosts without delegation. No
+CMSP projection, retaining refusal on hosts without delegation. No
 automatic retries, production admission or learning.

@@ -76,7 +76,7 @@ for the quick check.
 | Repository | Git commit | Use |
 | --- | --- | --- |
 | Aether | `a8ce09e46d1bcfec0347fb5538ee69edb408bc80` | Standalone VM and seed, optional CLI with Rust 1.88.0 |
-| Composable-Game-Platform | `91a4c261cc5004dec520fe9eae9a295256b87f61` | Local graph viewer, Node 24.24.0 |
+| Composable-Modularized-Software-Platform | `91a4c261cc5004dec520fe9eae9a295256b87f61` | Local graph viewer, Node 24.24.0 |
 | WPAI-Shared-Execution-Framework | `586f3e060ed14c3e147a684bbbf3b72122bde106` | Private Windows execution pilot and inspection |
 | Grok-Playground | `ecaa9b709d1f6f2b1f2c659343b90e5cd2292324` | EP-GRM comparison |
 | TSAM | `ea7c3fcd66accd17f1361e474966ee05b527b2c6` | Constraint adapter |
@@ -84,7 +84,7 @@ for the quick check.
 
 ## Boundaries
 
-CGP binds to 127.0.0.1 and checks Host and the POST origin. Reads and
+CMSP binds to 127.0.0.1 and checks Host and the POST origin. Reads and
 mutations share a queue capped at 16 outstanding operations. A rejected
 operation cannot block the next request indefinitely by leaving a rejected
 promise at the head. The service assumes a trusted local machine. Do not
@@ -105,7 +105,7 @@ the project root with
 
 ```sh
 PYTHONPATH=reference python3 -B -W error experiments/independent/check_boundaries.py ../WPAI-Shared-Execution-Framework
-node integrations/cgp/check_queue.mjs
+node integrations/cmsp/check_queue.mjs
 ```
 
 ## Optional independent S4 arithmetic audit

@@ -165,7 +165,7 @@ process. Child peaks may include memory inherited at process launch.
 They cannot establish an interpreter leak, a total RAM bound or a
 portable memory guarantee.
 
-### Read-only SEF and CGP integration
+### Read-only SEF and CMSP integration
 
 The pinned SEF execution host inspected each checkpoint under a private
 trusted operation with a cooperative deadline. It checked the exact
@@ -175,19 +175,19 @@ path input was refused and pre-cancelled calls were cancelled. A
 corrupted update-six checkpoint failed verification. Successful
 receipts show zero subprocess launches. Training remains outside SEF.
 
-CGP Foundations composed two modules and served summary and group
+CMSP Foundations composed two modules and served summary and group
 queries over the verified local projection. All eight groups matched
 each checkpoint. Mutation, an extra path and an out-of-range group
 were rejected. The projection is trusted local data, without a signed
 attestation. The in-process policy reports `limitsEnforced: false`.
 The offline inspector displays captured results and has no live model
-access. General architectures and interactive CGP editing remain open.
+access. General architectures and interactive CMSP editing remain open.
 
 ### Reproduction
 
 From this repository, use sibling checkouts of Aether at the registration
 pin, WPAI-Shared-Execution-Framework at
-`586f3e060ed14c3e147a684bbbf3b72122bde106` and Composable-Game-Platform at
+`586f3e060ed14c3e147a684bbbf3b72122bde106` and Composable-Modularized-Software-Platform at
 `91a4c261cc5004dec520fe9eae9a295256b87f61`. The local run used Linux,
 GCC 14.2, Python 3.12.16, NumPy 2.3.5 and Node 24.24.0. Rust is needed
 only for the CLI comparison. The Aether source file for the interpreter
@@ -199,7 +199,7 @@ export PYTHONPATH=reference:experiments:experiments/independent
 ind=experiments/independent
 a="$PWD/../Aether"
 sef="$PWD/../WPAI-Shared-Execution-Framework"
-cgp="$PWD/../Composable-Game-Platform"
+cmsp="$PWD/../Composable-Modularized-Software-Platform"
 out=$(mktemp -d)
 vm="$out/aether_vm"
 seed="$a/seed/aether_seed.aeth"
@@ -218,7 +218,7 @@ python experiments/independent/bounded.py docs/s4-standalone-10-part{1,2}.xz > "
 cmp "$out/published.bin" "$out/adjusted/standalone-10.bin"
 digest=$(python -c 'import json; print(json.load(open("docs/AETHER-EXECUTION.json"))["runs"][-1]["digest"])')
 python -B -W error "$ind/sef_inspect.py" --sef "$sef" --checkpoint "$out/published.bin" --sha256 "$digest" > "$out/receipt.json"
-node --experimental-strip-types "$ind/cgp_inspect.mjs" "$cgp" "$out/receipt.json" "$digest"
+node --experimental-strip-types "$ind/cmsp_inspect.mjs" "$cmsp" "$out/receipt.json" "$digest"
 ```
 
 To reproduce the default allocation test, omit the two allocator settings

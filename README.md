@@ -58,7 +58,7 @@ now checks a graph and its terminal trace across a restart. In 48 exits,
 24 results survived, 16 intents remained unresolved and eight runs stayed
 empty. No restart changed a worker journal.
 
-[Inspect G1 in CGP and reproduce the platform trials](docs/platform/README.md) ·
+[Inspect G1 in CMSP and reproduce the platform trials](docs/platform/README.md) ·
 Browse 48 recorded executions without rerunning workers. On 114 feasible
 search requests, the hybrid solved 110 and the conventional heuristic
 solved 108. The hybrid missed the five-point target and ran slower.
@@ -94,7 +94,7 @@ are available separately.
 | M7 | Turn simulated sensor readings into actions | [Native sensing](docs/M7-NATIVE-SENSING.md) |
 
 Aether runs neural kernels. The host schedules work and checks results.
-CGP displays a local interactive graph. SEF runs bounded jobs and inspects
+[Composable Modularized Software Platform (CMSP)](integrations/cmsp/README.md) displays a local interactive graph. SEF runs bounded jobs and inspects
 outputs. The [routing test](docs/FRESH-EVALUATION.md#which-kind-of-composition-is-necessary)
 shows why exact routing requires information from both tables.
 The million-neuron experiment runs separately from the simulated corridor.
@@ -109,7 +109,7 @@ and [reuse status](LICENSE.md).
 
 **[Paged S4 training](docs/PAGED-S4.md)** · [Compare all three pairs](docs/PAGED-S4.html) · [Six trained checkpoints](docs/PAGED-S4.md#download-trained-models). Two replays of 1,010,380 neurons reproduced every checkpoint at under 70 MiB per process. With 1,000,070 neurons trained from scratch, held-out error fell on three seeds. Two beat the 1,552-neuron control. The median 1.01% reduction missed the registered size threshold.
 
-**[Standalone Aether execution](docs/AETHER-EXECUTION.md)** · [Training inspector](docs/AETHER-EXECUTION.html) · [Measurements](docs/AETHER-EXECUTION.json). A verified 96-block training step took 0.978 s versus 2.107 s on the release CLI. At 1,010,380 neurons, held-out MSE fell from 0.01720 at update six to 0.00841 at update ten on one seed. SEF and CGP inspected the added groups. One extended run exceeded its memory budget at update nine.
+**[Standalone Aether execution](docs/AETHER-EXECUTION.md)** · [Training inspector](docs/AETHER-EXECUTION.html) · [Measurements](docs/AETHER-EXECUTION.json). A verified 96-block training step took 0.978 s versus 2.107 s on the release CLI. At 1,010,380 neurons, held-out MSE fell from 0.01720 at update six to 0.00841 at update ten on one seed. SEF and CMSP inspected the added groups. One extended run exceeded its memory budget at update nine.
 
 **[Aether mixed precision](docs/S4-PRECISION.md)** · [Offline inspector](docs/S4-PRECISION.html) · [36 small checkpoints](docs/precision-small.tar.xz). Q20 retained all 24 previously lost gradient signals on the million-neuron model. The added input changes remained below the Q12 projection threshold after one update. Across six small trials, median held-out MSE fell 6.16% relative to Q12.
 
@@ -125,7 +125,7 @@ and [reuse status](LICENSE.md).
 
 [Pooled training and restorable models](docs/POOLED-TRAINING.md) demonstrate eight epochs at one million neurons with 385 shared trainable parameters. The 1,000-neuron control performed similarly. Experiential learning remains paused. [Native measurements and limits](docs/NEURAL-SCALING.md) cover three-seed learning and a verified single update on one million connected neurons. The original independent-weight graph overshot on a two-point probe. A separate experiment exercised one million neurons across independent models. [Raw results](docs/NEURAL-SCALING-RESULTS.json) retain the memory failure and unsuccessful comparisons.
 
-Status: CPU research prototype. **All six bounded M1 technical gates passed** at [accepted implementation `3646900a5659`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7), [run 48695549119](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48695549119): native scalar graph, generalized training and checkpoint restoration, local CGP browser lab, and private Windows SEF execution pilot. Full constitutional adoption and independent steward review remain open; no general production runtime, unrestricted graph editor or desktop installation claimed.
+Status: CPU research prototype. **All six bounded M1 technical gates passed** at [accepted implementation `3646900a5659`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3646900a56596e38d5f9143ecf5004668632fde7), [run 48695549119](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48695549119): native scalar graph, generalized training and checkpoint restoration, local CMSP browser lab, and private Windows SEF execution pilot. Full constitutional adoption and independent steward review remain open; no general production runtime, unrestricted graph editor or desktop installation claimed.
 
 **M2 bounded technical gates passed** at [accepted implementation `3ee5dd1b3127`](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/3ee5dd1b3127ddb2664f922533c9d9cc8f124739), [run 48804685661](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/48804685661). Durable SQLite associative ledger, incomplete/corrupted cue exact ranking, native Aether restoration and all M1 regressions verified; see the M2 closeout.
 
@@ -157,7 +157,7 @@ Build an executable, observable and composable laboratory for investigating comp
 - [Native convergence evidence and checkpoint restoration acceptance](docs/M1-NATIVE-CHECKPOINT.md)
 - [Data-driven native scalar graph experiment](docs/M1-NATIVE-SCALAR-GRAPH.md)
 - [General graph training and checkpoint acceptance](docs/M1-NATIVE-GRAPH-TRAINING.md)
-- [CGP and SEF integration acceptance and M1 technical closeout](docs/M1-INTEGRATION.md)
+- [CMSP and SEF integration acceptance and M1 technical closeout](docs/M1-INTEGRATION.md)
 - [M2 persistent associative memory contract and implementation](docs/M2-ASSOCIATIVE-MEMORY.md)
 - [M3 symbolic reasoning and constraint adapters](docs/M3-SYMBOLIC-CONSTRAINTS.md)
 - [M4 isolated THCE falsification and matched baselines](docs/M4-THCE-FALSIFICATION.md)

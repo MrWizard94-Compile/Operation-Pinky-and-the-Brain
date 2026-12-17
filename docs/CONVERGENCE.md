@@ -5,7 +5,7 @@
 Frozen main revisions from Git. OPB 4f1f87988026cd342945eb5c3eb816a15eba5d8d,
 Aether a8d9ec541bdff26c697c367536490dfbc7afc8b2 (staging 3b5211128001ae5ae9c44c6cf2579242f18277c4
 is separate arithmetic work), SEF 586f3e060ed14c3e147a684bbbf3b72122bde106,
-CGP 91a4c261cc5004dec520fe9eae9a295256b87f61. Rerun HEAD
+CMSP 91a4c261cc5004dec520fe9eae9a295256b87f61. Rerun HEAD
 bd9b528d0844a62c808fe35961ace50cd3d20fa0 supplies the observation and
 replay idea only. No Rerun dependency. OPB had only main, zero open PRs
 and two successful applicable workflows. No sibling publication or
@@ -16,7 +16,7 @@ maintainer signoff. Use expected-parent writes and stop on concurrent edits.
 Paths are relative to the named projects. D means directly observed in
 source or tests, H means prospective. Existing behavior is retained until
 the listed migration gate passes. OPB entries under orchestration unless
-otherwise indicated. A = Aether, S = SEF, C = CGP.
+otherwise indicated. A = Aether, S = SEF, C = CMSP.
 
 | Capability and current implementation | Owner, classification | Existing support, gap and current handling | Minimal change, migration gate and other users |
 |---|---|---|---|
@@ -26,15 +26,15 @@ otherwise indicated. A = Aether, S = SEF, C = CGP.
 | Capabilities, configure.py and integrations/sef/pilot.py | OPB + S, correctly owned | D eight guest kinds vs execution_contracts.py sealed registry, execution_policy.py and declarative_plans.py. No client-selected commands | Retain two scopes. Unknown kind or extra field must refuse before dispatch. Pattern for tools |
 | Messages and errors, network.ae | A + OPB, integration deficiency | D positional bytes and status codes. stdlib/json.ae, json_canon.ae and integer_result.ae do not define OPB wire schema | Publish typed adapter only when second consumer needs it. Round-trip v1 and reject truncation, extra bytes and port swaps. Useful to trace readers |
 | Records, collections, network.ae slot and descriptor | A, speculative future requirement | H generic container need unproven. Bounded Bytes, event stream and graph library suffice here | Keep fixed storage. Benchmark a second consumer before adding generics. Require ordering and bounds parity for shared queues |
-| Package composition, runtime.py assemble and persistent.py | A, integration deficiency | D local package projects exist, C99 slice assembles pinned source units into one forge input | Compare native project build and closed imports with current seed on both graphs and legacy receipts before retiring assembly. Benefits CGP and SEF packages |
+| Package composition, runtime.py assemble and persistent.py | A, integration deficiency | D local package projects exist, C99 slice assembles pinned source units into one forge input | Compare native project build and closed imports with current seed on both graphs and legacy receipts before retiring assembly. Benefits CMSP and SEF packages |
 | Runtime and resources, cost.py and persistent.py | S + A, missing reusable functionality | D subprocess deadlines, call counts, RSS samples. S Class B memory hard cap unavailable. Samples cannot enforce aggregate memory | S1 then require an OS quota breach to terminate the complete job and identify cause before advertising hard limits. Useful for compilers |
 | Cancellation, network.ae | OPB + S, correctly owned | D task-boundary stop and exhausted allowance differ from execution_backends.py process cancellation | Preserve both outcomes. Require no further dispatch and independent process cleanup on managed cancellation. Batch consumers |
 | Supervisor state, supervisor.ae and persistent.py | S + OPB, missing reusable functionality | D trusted SQLite intent and acknowledgement outside worker. SEF plan receipts alone cannot recover this state | S2 after S1 for operational reuse. Retain OPB verifier. Benefits interrupted workflows |
 | Transactions and recovery, runtime.py and restart.py | S for durable job mechanism, integration deficiency | D SQLite FULL, stale generation check, fresh process. No graph attachment at baseline | E first. Then S2 with old journals read-only. Enables verified artifact publication |
 | Numerical execution and transfer, docs/EXCHANGE.md and S4-PRECISION.md | OPB + A, speculative future requirement | D trials include partitioned state and precision comparisons. H new tensor runtime needed. Paging remains available | Keep pinned CPU path. Only propose bulk transfer after profiling. Compare bytes, gradients, held-out loss and restart on same checkpoints. Other numeric apps |
-| Visualization, integrations/cgp/host.mjs and view.mjs | C + OPB, already supported | D Foundations host.ts, dispatch.ts callService, real browser activation and weight lab in M1. No graph trace consumer | C1 after E. Reuse apps/console and desktop shell contracts. Other simulations gain replay |
-| State and events, integrations/cgp/native_view_bridge.py | C for display, integration deficiency | D Foundations save.ts, save-zone.ts, publish and runPipeline. Cognitive snapshots remain external | Save only view cursor and digest. Reject mismatched restore, reproduce event order without rerunning effects. Debuggers |
-| Observation and action, M7 and CGP provider | OPB policy + C simulation, correctly owned | D closed local actions and native observations. H interactive teaching | Keep loopback only. Require authenticated serialized commands before wider access, deny unknown effects. Simulation evaluation only, teaching deferred |
+| Visualization, integrations/cmsp/host.mjs and view.mjs | C + OPB, already supported | D Foundations host.ts, dispatch.ts callService, real browser activation and weight lab in M1. No graph trace consumer | C1 after E. Reuse apps/console and desktop shell contracts. Other simulations gain replay |
+| State and events, integrations/cmsp/native_view_bridge.py | C for display, integration deficiency | D Foundations save.ts, save-zone.ts, publish and runPipeline. Cognitive snapshots remain external | Save only view cursor and digest. Reject mismatched restore, reproduce event order without rerunning effects. Debuggers |
+| Observation and action, M7 and CMSP provider | OPB policy + C simulation, correctly owned | D closed local actions and native observations. H interactive teaching | Keep loopback only. Require authenticated serialized commands before wider access, deny unknown effects. Simulation evaluation only, teaching deferred |
 
 ### Platform tickets in dependency order
 
@@ -94,7 +94,7 @@ new lexical locals across joins would require a separate language decision.
 
 **C1 after E.** Consume a verified read-only projection through two
 Foundations modules. OPB supplies version, execution, graph digest,
-task ID, kind, status, value, receipt and recovery disposition. CGP
+task ID, kind, status, value, receipt and recovery disposition. CMSP
 subscribes using publish, requests details via callService and renders
 grouped graph, lifecycle, message edges and selected sensor or parameter
 details only when present. Test actual saved evidence in console and
@@ -227,7 +227,7 @@ The worker field starts with the 43-byte M8 witness when present.
 [Workflow evidence](convergence/workflow.json) covers the implementation
 freeze. Canonical main 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6, v7.18.0,
 matched all 26 isolated mirror files and manifest hashes. Aether's pin
-and frozen loader hash agree. Historical CGP and SEF pointers do not
+and frozen loader hash agree. Historical CMSP and SEF pointers do not
 establish current installations. The CLI branch scripts returned gh
 exit 4. Remote inventory is separate from enforcement. All six prior
 M8 records validated structurally as partial. The historical delayed
@@ -248,7 +248,7 @@ Keeper review queue at this pin, with no upstream action taken
   entries with one pending cross-OS determinism source, unrelated to
   this queue. No staged text is accepted law.
 
-**Next OPB implementation** is C1, a read-only CGP replay of these 48
+**Next OPB implementation** is C1, a read-only CMSP replay of these 48
 records with digest mismatch refusal, correct unresolved labels and zero
 worker execution. S1 is prerequisite only for managed Linux execution.
 For later usefulness research, compare retrieval-guided search with

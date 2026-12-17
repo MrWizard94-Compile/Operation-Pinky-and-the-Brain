@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';connect-src 'self';style-src 'unsafe-inline'">
+<title>G1 · Cognitive trace inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#e8eff8;font:14px system-ui,sans-serif}main{max-width:1510px;margin:auto;padding:24px 3%}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #304053;padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:16px}small,.mono,code{font:12px ui-monospace,monospace;color:#93b0cb}small{text-transform:uppercase;letter-spacing:1.6px}b{color:#67e3ca}select,button{font:inherit;border:1px solid #425970;border-radius:7px;padding:9px 12px;background:#1b293b;color:inherit;cursor:pointer}button:hover,button:focus-visible{border-color:#69dfc5}button:disabled{opacity:.45;cursor:default}button#play{background:#62dfc3;color:#092b29;font-weight:700}
+section,details{background:#131e2b;border:1px solid #2a3b4e;border-radius:12px;overflow:hidden;margin:16px 0}.line,nav,details{padding:15px 18px}#canvas{overflow-x:auto;background:radial-gradient(#28384b 1px,transparent 1px) 0 0/18px 18px,#101924}svg{display:block;width:100%;min-width:795px;max-height:330px}svg text{font:600 14px system-ui;fill:#e5eef8}svg .sub{font:12px monospace;fill:#a7c0d8}svg g{cursor:pointer}svg g:hover rect,svg g:focus rect{stroke:white}
+input{accent-color:#62dfc3;flex:1;min-width:120px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.grid section{margin:0}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 16px;border-top:1px solid #27394b}th{font-size:12px;color:#9bb4cd}tbody tr{cursor:pointer}tr.active,tr:hover{background:#253e51}article{padding:0 18px 16px;line-height:1.6}code{overflow-wrap:anywhere;display:block;margin:4px 0 14px}#notice{color:#ffc980}summary{cursor:pointer}#refused{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#failure{color:#ffbb85;padding:20px}#failure:empty{display:none}#caption{margin:16px 0 0;color:#a9bdd0}#state{border-radius:16px;background:#213848;padding:5px 12px}
+@media(max-width:850px){.grid{display:block}.grid section{margin-bottom:12px}td,th{padding:7px}main{padding:14px}}
+</style>
+<main><header><div><small>WPAI &nbsp; / &nbsp; OPB &nbsp; / &nbsp; G1</small><h1>Cognitive trace inspector</h1></div>
+<b>Read only · 48 executions</b><label>Execution &nbsp;<select id="pick" disabled></select></label></header>
+<p id="failure" role="alert"></p><div id="ui" hidden>
+<div class="line"><h2 id="title"></h2><span id="state"></span><span id="boundary"></span></div>
+<section><div class="line"><h2>Task graph</h2><span class="mono">Arrows carry results · Select a task for details</span></div>
+<div id="canvas"></div><nav><button id="play">Replay</button><button id="prev" aria-label="Previous event">−</button><input type="range" id="cursor" min="0" aria-label="Trace position"><button id="next" aria-label="Next event">+</button><span id="tick" class="mono"></span></nav></section>
+<div class="grid"><section><div class="line"><h2>Recorded messages</h2><p id="notice"></p></div><table><thead><tr><th>Step</th><th>Task</th><th>Capability</th><th>Status</th><th>Value</th></tr></thead><tbody></tbody></table></section>
+<section><div class="line"><h2>Task details</h2></div><article id="detail"></article><article>Graph scope · SHA-256<code id="key"></code>Receipt · SHA-256<code id="seal"></code><p>Activations and parameters were not recorded.</p></article></section></div>
+<details><summary>Refused requests · 9 independent controls</summary><div id="refused"></div></details>
+<p id="caption">Verified G1 archive · Agent IDs are local to each graph. Replay reads recorded events only.</p></div></main>
+<script type="module" src="view.mjs"></script></html>
