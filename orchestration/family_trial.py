@@ -28,7 +28,8 @@ def catalog(seed):
     out = []
     for _ in range(16):
         base = clauses(rng,6)
-        solutions = [x for x in range(32) if feasible(base,x)]
+        solutions = [x for x in range(32) if all(any(bool(x & (1 << ((c-1)%8))) == (c<=8)
+                                          for c in base[i:i+3] if c) for i in range(0,18,3))]
         pair = bytes([solutions[0],solutions[-1]]) if solutions else bytes([32,32])
         key = bytes(v%2 for v in sha256(base).digest())
         out.append((base,key,pair))
@@ -66,11 +67,18 @@ def trial(args,out,work):
     forge(work,'pilot',source)
     out['build'] = [digest(source),digest((work/'pilot.aeth').read_bytes())]
     start = time.monotonic_ns()
-    banks = {s:catalog(s) for s in ([107] if args.dev else [1021,1031,1033])}
+    banks = {s:catalog(s) for s in ([107] if args.dev else [1049,1051,1061])}
     out['catalog_ns'] = time.monotonic_ns()-start
     out['banks'] = {s:[[x.hex() for x in row] for row in bank] for s,bank in banks.items()}
     combined = banks if args.dev else {**banks,107:catalog(107)}
     require(len({k for bank in combined.values() for _,k,_ in bank}),16*len(combined),'overlap')
+    previous = {k for s in [1021,1031,1033] for _,k,_ in catalog(s)}
+    require(any(k in previous for bank in banks.values() for _,k,_ in bank),False,'prior overlap')
+    for bank in banks.values():
+        require(any(pair[0]!=32 for _,_,pair in bank),True,'empty memory')
+        for base,_,pair in bank:
+            allowed = [x for x in range(32) if feasible(base+base[:6],x)]
+            require(list(pair),[allowed[0],allowed[-1]] if allowed else [32,32],'catalog')
     seen = set()
     for seed,bank in banks.items():
         vm = Study(work)

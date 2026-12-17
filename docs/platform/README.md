@@ -69,3 +69,13 @@ Order rotates per request. A failed cutoff is unknown, never proof of
 infeasibility. Compare mean checks over all requests, fraction solved
 over feasible requests and measured end-to-end launch times. A dev run
 on 107 passed all 256 comparisons before freezing.
+
+### O1 correction before replacement evaluation · December 17
+
+[Invalid primary](invalid-catalog.json) and original development data
+used an eight-clause feasibility predicate on six-clause bases. Two empty
+clauses made every bank empty. The three scored arms therefore produced
+identical traces. Discard that comparison. Use untouched seeds 1049,
+1051 and 1061 with original thresholds and budgets. Require nonempty
+banks, disjoint prior keys and independently check each six-clause pair
+by repeating two clauses in the eight-clause predicate.
