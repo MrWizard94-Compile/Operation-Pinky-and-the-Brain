@@ -1,0 +1,71 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..d3ffa49 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-17
++
++- TEST-DOMAIN-001 checks intervention exposure in comparisons of optional computational paths.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..d61685c 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -4,0 +5,8 @@ The ledger is evidence of evolution. A ledger entry, version bump, changelog edi
++## 2026-12-17 — Exposure checks (TEST-DOMAIN-001)
++
++**Observed gap** OPB O1 reference and guest agreed on empty catalog inputs after the wrong clause count was used.
++
++**Change** Require an independent positive control and exposure counts.
++
++**Falsifier** Empty memory silently disabling all retrieval cannot support a retrieval comparison.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/law/ENGINEERING.md b/law/ENGINEERING.md
+index 8b20b5e..425a976 100644
+--- a/law/ENGINEERING.md
++++ b/law/ENGINEERING.md
+@@ -180,0 +181,2 @@ synthetic fixture outside the interactive entry is not runtime acceptance.
++When comparing optional computational paths, record how often each path received usable inputs and changed an intermediate decision. Exercise known positive and negative cases independently of shared preparation code. If preparation silently disables a path, preserve the invalid run and use fresh inputs after correction before attributing an outcome to that path.
++

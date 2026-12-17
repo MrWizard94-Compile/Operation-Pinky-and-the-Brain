@@ -58,6 +58,11 @@ now checks a graph and its terminal trace across a restart. In 48 exits,
 24 results survived, 16 intents remained unresolved and eight runs stayed
 empty. No restart changed a worker journal.
 
+[Inspect G1 in CGP and reproduce the platform trials](docs/platform/README.md) ·
+Browse 48 recorded executions without rerunning workers. On 114 feasible
+search requests, the hybrid solved 110 and the conventional heuristic
+solved 108. The hybrid missed the five-point target and ran slower.
+
 ## Try it locally
 
 From this checkout on Linux with Python 3.11 or newer, run
