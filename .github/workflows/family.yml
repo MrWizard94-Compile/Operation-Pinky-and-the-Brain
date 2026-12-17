@@ -5,6 +5,9 @@ on:
     paths:
       - 'orchestration/**'
       - 'docs/platform/modules.py'
+      - 'integrations/sef/g1.py'
+      - 'docs/platform/recovery.txt'
+      - 'docs/platform/workflow.json'
       - 'docs/platform/search.json'
       - 'probes/aether/**'
       - '.github/workflows/family.yml'
@@ -39,3 +42,29 @@ jobs:
           if len(rows)!=192 or any(len(r['arms'])!=4 for r in rows):
               raise ValueError('O1 coverage')
           PY
+          python3 - "$RUNNER_TEMP/results.json" <<'PY'
+          import json, pathlib, sys
+          def projection(path):
+              d = json.loads(pathlib.Path(path).read_text())
+              return d['build'],d['banks'],[dict(r,arms={k:v[:3] for k,v in r['arms'].items()}) for r in d['cases']]
+          if projection(sys.argv[1])!=projection('docs/platform/search.json'):
+              raise ValueError('catalog or trial mismatch')
+          PY
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: MrWizard94-Compile/WPAI-Shared-Execution-Framework
+          ref: 024745cda05a16fe2a0abba146c35dc2edbc1311
+          path: sef
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          (cd sef/work/wpai-exec-durable && python -B -W error -m unittest discover -v)
+          python -B -W error integrations/sef/g1.py sef > "$RUNNER_TEMP/observed"
+          diff -u docs/platform/recovery.txt "$RUNNER_TEMP/observed"

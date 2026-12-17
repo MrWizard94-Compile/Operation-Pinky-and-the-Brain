@@ -79,3 +79,14 @@ identical traces. Discard that comparison. Use untouched seeds 1049,
 1051 and 1061 with original thresholds and budgets. Require nonempty
 banks, disjoint prior keys and independently check each six-clause pair
 by repeating two clauses in the eight-clause predicate.
+
+### SEF consumer regression registration
+
+Use accepted main 024745cda05a16fe2a0abba146c35dc2edbc1311, private S3a
+result journal only. All 24 archived G1 terminal fixtures, each at six
+process exits and two independent reads. Require exact verified bytes,
+unchanged read dispositions, explicit absence or unresolved status
+before commit, duplicate refusal and stale transition refusal. No worker
+launch. Use the native G1 verification and separate conventional DAG.
+Budget 30 s per process and 600 s total. This is replay of disclosed
+results, never fresh learning data or production Linux qualification.

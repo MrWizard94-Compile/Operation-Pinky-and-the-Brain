@@ -1,0 +1,11 @@
+{
+  "host_evidence": {
+    "effective_uid": 1000,
+    "kernel_release": "6.18.64",
+    "platform": "linux",
+    "python": "3.12.16"
+  },
+  "production_admission": false,
+  "reason": "writable unified cgroup2 mount unavailable",
+  "status": "OPEN"
+}
