@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generator": "quartet-boundary-v1",
+  "families": {"product": [8101,8102,8103,8104,8105,8106,8107,8108,8109,8110],
+               "signed_min": [8201,8202,8203,8204,8205,8206,8207,8208,8209,8210]},
+  "models": ["linked","fixed","shallow"],
+  "training": {"uniform": [96,0,0], "boundary": [72,12,12]},
+  "evaluation": {"fresh":64, "corner":64},
+  "optimizer": "adam010",
+  "updates": 192,
+  "batch_rows": 48,
+  "limit": {"seconds":120,"MiB":256,"workers":1},
+  "primary": "boundary.linked vs uniform.linked",
+  "metric": "minimize MSE",
+  "wins": 10,
+  "median_gain": 0.05,
+  "failure": "stop, retain partial rows, no retry or promotion"
+}

@@ -46,7 +46,7 @@ def batches(seed, count):
             yield (group[:, None]*4+np.arange(4)).ravel()
 
 
-def train(x, y, seed, count, kind):
+def train(x, y, seed, count, kind, *, inspect_model=None):
     rng = np.random.default_rng(seed+100000)
     if kind == "shallow":
         weights = [rng.integers(-Q//2, Q//2, (96, 3)), np.zeros(97, dtype=np.int64)]
@@ -78,6 +78,8 @@ def train(x, y, seed, count, kind):
                 (("train", 0, count*4), ("fresh", 384, 640), ("corner", 640, 896))}
 
     result = score()
+    if inspect_model is not None:
+        result["diagnostics"] = inspect_model(x, y, weights, result)
     result["weights"] = sha256(b"".join(w.tobytes() for w in weights)).hexdigest()
     if kind == "linked":
         weights[1][:, 2:4] = initial
