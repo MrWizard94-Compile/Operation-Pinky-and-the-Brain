@@ -16,6 +16,7 @@ REPLAYS = {
     "retention": "RETENTION-RESULTS",
     "mixed": "MIXED-RESULTS",
     "selective": "SELECTIVE-RESULTS",
+    "absence": "ABSENCE-RESULTS",
 }
 
 
