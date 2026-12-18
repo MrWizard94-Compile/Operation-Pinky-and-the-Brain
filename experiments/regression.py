@@ -17,6 +17,7 @@ REPLAYS = {
     "mixed": "MIXED-RESULTS",
     "selective": "SELECTIVE-RESULTS",
     "absence": "ABSENCE-RESULTS",
+    "delivery": "DELIVERY-RESULTS",
 }
 
 

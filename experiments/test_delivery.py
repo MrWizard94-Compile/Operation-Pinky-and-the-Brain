@@ -21,3 +21,15 @@ class DeliveryTests(unittest.TestCase):
                 decode(raw, 4)
         with self.assertRaises(ValueError):
             summarize({})
+
+    def test_route_matches_individual_histories(self):
+        from .retention import init, writes
+        from .routed import routed
+        data = np.array([[0,1],[0,-1],[2,1],[1,0],[2,0],[2,-1]])[:, None, :]
+        w = init(5, "write")
+        got = routed(w, data, np.array([[True,False,True,False]]))
+        for key in (0,2):
+            only = np.array([[s,1,0] for k,s in data[:,0] if k==key])[:,None,:]
+            state = writes(w, only, np.zeros(1))[-1][-1,0]
+            self.assertEqual(got[0,key], 1 if state >= 0 else -1)
+        self.assertEqual(got[0,[1,3]].tolist(), [0,0])
