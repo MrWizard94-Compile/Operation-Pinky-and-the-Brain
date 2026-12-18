@@ -16,7 +16,7 @@ python -B -W error -m unittest -v experiments.test_conditioning
 
 Two fresh processes returned the same JSON bytes, SHA-256
 `66cdfc59884591e94c68e0b1b8b0936c010a424078319260042dc1c227b8f9e6`.
-Elapsed times were 1.57 and 1.40 seconds. Maximum child RSS across the two was 27,724 KiB, below the 256 MiB observational ceiling. The first exploratory invocation ran under a 60-second timeout without RSS capture. Three tests passed, including independent scalar half-squared-error derivatives for all 385 parameters on five randomized batches and replay of both trials. The comparison checks the fixed-point implementation. Float and finite-difference validation remain open.
+Elapsed times were 1.57 and 1.40 seconds. Maximum child RSS across the two was 27,724 KiB, below the 256 MiB observational ceiling. The first exploratory invocation ran under a 60-second timeout without RSS capture. Four tests passed, including independent scalar half-squared-error derivatives for all 385 parameters on five randomized batches and replay of both trials. The comparison checks the fixed-point implementation. A separate float64 central-difference test perturbed all 385 parameters on an eight-row fixture by plus and minus 2^-22. All activation masks stayed fixed and all derivatives agreed within 32 Q20 units. This is a fixture tolerance, with no global numerical error bound implied.
 
 ## What was measured
 
@@ -38,8 +38,8 @@ The sign quartets are correlated. No primary holdout was used. The gains quantif
 
 ## Next decision
 
-Freeze independent families and controls before any confirmatory scoring. Compare zero, shallow, isolated, fixed links, trainable links and post-training reset under identical inputs and update budgets. Check finite differences away from activation boundaries and compare the selected arithmetic with the pinned native path when available. Keep N0 and N1 open pending the rest of the baseline and numerical checks. No N2 or scaling acceptance follows from this pilot.
+Freeze independent families and controls before any confirmatory scoring. Compare zero, shallow, isolated, fixed links, trainable links and post-training reset under identical inputs and update budgets. Extend derivative checks to trained checkpoints and compare the selected arithmetic with the pinned native path when available. Keep N0 and N1 open pending the rest of the baseline and numerical checks. No N2 or scaling acceptance follows from this pilot.
 
-SEF main advanced from 043ccb35 to be573934 after all five staging runs passed. Staging Windows jobs 154485320687 and 154485321141 each reported 44 tests and native receipt success. The backend diff retains suspended launch and uses DETACHED_PROCESS. Actual Windows OPB graph qualification is separate. No OPB dependency pin changed.
+SEF main advanced from 043ccb35 to be573934 after all five staging runs passed. Staging Windows jobs 154485320687 and 154485321141 each reported 44 tests and native receipt success. The backend diff retains suspended launch and uses DETACHED_PROCESS. Actual Windows OPB graph qualification is separate. No OPB dependency pin changed. All five subsequent main runs passed (50196059051, 50196059222, 50196059660, 50196059183, 50196059103).
 
 The GitHub connector provided the archived files because direct Git access failed TLS validation. Local testing covered the isolated experiment and those two files. Full project regressions, installed Constitution mirror verification, workflow and gate-integrity checks and Keeper evolution remain open. The canonical revision observed was 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6.
