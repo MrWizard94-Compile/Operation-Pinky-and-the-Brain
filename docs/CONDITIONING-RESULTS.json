@@ -1,0 +1,264 @@
+{
+  "archive": {
+    "EXCHANGE": {
+      "gains": [
+        -12.596494080961556,
+        -21.045244037508088,
+        -4.846436741607689
+      ],
+      "median": -12.596494080961556,
+      "passed": false,
+      "wins": 0
+    },
+    "FRESH": {
+      "gains": [
+        -0.054199137577694234,
+        0.03235874880040768,
+        0.005322556234773956
+      ],
+      "median": 0.005322556234773956,
+      "passed": false,
+      "wins": 2
+    }
+  },
+  "factorial": {
+    "decision": {
+      "gains": [
+        0.08261304286993043,
+        0.04557399131517603,
+        0.10495508880138893,
+        0.05631498558956005,
+        0.05602457967680874
+      ],
+      "median": 0.05631498558956005,
+      "passed": true,
+      "wins": 5
+    },
+    "rows": [
+      {
+        "base": {
+          "changed_cross": 15,
+          "digest": "61ec27671c314bc05e981801bbc6f507cf5933998265a6c89789048e9b3567ad",
+          "mse": 0.057426988144200664,
+          "reset_mse": 0.05742699653858807
+        },
+        "both": {
+          "changed_cross": 65,
+          "digest": "16836e1fe0001ac35712b1838d101559e89cdc72da5a53b2716ea0713d7fb1c1",
+          "mse": 0.052682769910752825,
+          "reset_mse": 0.052687780036237086
+        },
+        "faster": {
+          "changed_cross": 24,
+          "digest": "9234c3379e11bd6315208441c8f4f5a85963d44ea621e571535d75b1926a27c9",
+          "mse": 0.05501043155350516,
+          "reset_mse": 0.05502086847773313
+        },
+        "seed": 3101,
+        "zero": {
+          "changed_cross": 25,
+          "digest": "bca388141b08b78c6868bdddb63e8e0b82a2ff010f3ae40c90f4cd7297ba28ec",
+          "mse": 0.05705069622783299,
+          "reset_mse": 0.057050714942349146
+        }
+      },
+      {
+        "base": {
+          "changed_cross": 13,
+          "digest": "984cbf1efccd72eb32ff06fe071a31675c0be070cc7cb67417f524691217eb41",
+          "mse": 0.06131002409165376,
+          "reset_mse": 0.061310035865624
+        },
+        "both": {
+          "changed_cross": 42,
+          "digest": "174559ef17c1a41074b885544609d591d2a39d6765bfa91256269e495638c3a9",
+          "mse": 0.058515881586167495,
+          "reset_mse": 0.05852411085302123
+        },
+        "faster": {
+          "changed_cross": 21,
+          "digest": "2b2f4658e4bc6dac6da7d21418d90c7fe51cbbc5d86478b5cd2050af6b63c5f2",
+          "mse": 0.06040864233450094,
+          "reset_mse": 0.06041474253874668
+        },
+        "seed": 3102,
+        "zero": {
+          "changed_cross": 17,
+          "digest": "a6ed73078e1a591f184542812b15d88d13ba9f06d9728e2bed37c57354052d53",
+          "mse": 0.061077621200368526,
+          "reset_mse": 0.0610776325642135
+        }
+      },
+      {
+        "base": {
+          "changed_cross": 10,
+          "digest": "33b567a42019ba04bb91c721c97f596fab07d4cb936cb72f86b87c3f1a8b4fa4",
+          "mse": 0.06613124994353115,
+          "reset_mse": 0.06613129523788785
+        },
+        "both": {
+          "changed_cross": 58,
+          "digest": "00bd72a44154eb53f31ae4f5da014e595a96bd29db502459b801c63ca03c2b81",
+          "mse": 0.05919043873316099,
+          "reset_mse": 0.059200197917547825
+        },
+        "faster": {
+          "changed_cross": 33,
+          "digest": "7d9a018e87967a2695873dc169330c7cdb066e5607c0f9a11f841b8a02102406",
+          "mse": 0.06288673683040003,
+          "reset_mse": 0.06289618071757985
+        },
+        "seed": 3103,
+        "zero": {
+          "changed_cross": 27,
+          "digest": "974d05f674a7a2070576051c567938c436a88e0f0f1c0aa987178d885bf888a2",
+          "mse": 0.06557750246162186,
+          "reset_mse": 0.06557752917085224
+        }
+      },
+      {
+        "base": {
+          "changed_cross": 9,
+          "digest": "b5d09f70fa83108d36fb02d01792d53c65c5a2d31f12abad01734d0ecc7e99a8",
+          "mse": 0.06154961105539769,
+          "reset_mse": 0.061549620379736325
+        },
+        "both": {
+          "changed_cross": 53,
+          "digest": "26ef1c2076f3d02712137e6dac2801b5a78fb076aadc477b3509d43560d4a992",
+          "mse": 0.058083445595769945,
+          "reset_mse": 0.05809021768021694
+        },
+        "faster": {
+          "changed_cross": 22,
+          "digest": "ba39f3ddc1a0ad32e205ce797d6b9dc576a94d59c6efb999a252d2f60e2af554",
+          "mse": 0.06035681469975884,
+          "reset_mse": 0.060361813655468666
+        },
+        "seed": 3104,
+        "zero": {
+          "changed_cross": 25,
+          "digest": "0a0aca4ddb716502ab57fd53b0a918381071306188f9167c83997850c77a354e",
+          "mse": 0.06123834069065737,
+          "reset_mse": 0.06123835059963767
+        }
+      },
+      {
+        "base": {
+          "changed_cross": 5,
+          "digest": "3d361534a8f2557ffed1a425a5b8b4403bae0768acc0d6b6b4be11ec0dfa5664",
+          "mse": 0.05119319329186567,
+          "reset_mse": 0.05119319762985697
+        },
+        "both": {
+          "changed_cross": 48,
+          "digest": "466de8d35d5b8b601b52a8790cc1d90b2b675ad8328afabf36e00c6c2710ad43",
+          "mse": 0.04832511615537527,
+          "reset_mse": 0.04832798504307334
+        },
+        "faster": {
+          "changed_cross": 10,
+          "digest": "be63e85ae5242c09579e3216b4beb7d74635d8f6a4a425712ffae818b1bbc8a0",
+          "mse": 0.05010739618628435,
+          "reset_mse": 0.05012199425435426
+        },
+        "seed": 3105,
+        "zero": {
+          "changed_cross": 23,
+          "digest": "ff490f354b9d32fb2d0ade18caaca05c85a89c83cb9cbcbe4c6f3d4fd64f7d83",
+          "mse": 0.05094722280786357,
+          "reset_mse": 0.05094722763787729
+        }
+      }
+    ]
+  },
+  "probe": {
+    "gains": [
+      4.701987163002741e-05,
+      2.2072628819702622e-05,
+      5.217928517875503e-05,
+      2.9231137348650904e-05,
+      2.5288328320050013e-05
+    ],
+    "median": 2.9231137348650904e-05,
+    "passed": false,
+    "wins": 5
+  },
+  "trials": [
+    {
+      "carry": {
+        "changed_cross": 15,
+        "digest": "61ec27671c314bc05e981801bbc6f507cf5933998265a6c89789048e9b3567ad",
+        "mse": 0.057426988144200664,
+        "reset_mse": 0.05742699653858807
+      },
+      "seed": 3101,
+      "truncate": {
+        "changed_cross": 1,
+        "digest": "1c45bfc9b8d2280e47b42f04c979d77fdeba795ac5b8df1c43a74d960f6ab0e0",
+        "mse": 0.05742968848078078,
+        "reset_mse": 0.05742969946054899
+      }
+    },
+    {
+      "carry": {
+        "changed_cross": 13,
+        "digest": "984cbf1efccd72eb32ff06fe071a31675c0be070cc7cb67417f524691217eb41",
+        "mse": 0.06131002409165376,
+        "reset_mse": 0.061310035865624
+      },
+      "seed": 3102,
+      "truncate": {
+        "changed_cross": 1,
+        "digest": "4745a7ec442ef0bc3552610f41bfbf87f223bf336f3facb552b3bd191203ecce",
+        "mse": 0.06131137739492942,
+        "reset_mse": 0.06131137739492942
+      }
+    },
+    {
+      "carry": {
+        "changed_cross": 10,
+        "digest": "33b567a42019ba04bb91c721c97f596fab07d4cb936cb72f86b87c3f1a8b4fa4",
+        "mse": 0.06613124994353115,
+        "reset_mse": 0.06613129523788785
+      },
+      "seed": 3103,
+      "truncate": {
+        "changed_cross": 2,
+        "digest": "75c6706bc8edb4c221d6a17697812f9bb767da3558d80210f8958064925327f1",
+        "mse": 0.06613470080494466,
+        "reset_mse": 0.06613469472917188
+      }
+    },
+    {
+      "carry": {
+        "changed_cross": 9,
+        "digest": "b5d09f70fa83108d36fb02d01792d53c65c5a2d31f12abad01734d0ecc7e99a8",
+        "mse": 0.06154961105539769,
+        "reset_mse": 0.061549620379736325
+      },
+      "seed": 3104,
+      "truncate": {
+        "changed_cross": 1,
+        "digest": "4f6de5d6f60623efe25f88f1283303c649215599afbf69eafc04b8d6a22c3719",
+        "mse": 0.061551410273125384,
+        "reset_mse": 0.06155141443909429
+      }
+    },
+    {
+      "carry": {
+        "changed_cross": 5,
+        "digest": "3d361534a8f2557ffed1a425a5b8b4403bae0768acc0d6b6b4be11ec0dfa5664",
+        "mse": 0.05119319329186567,
+        "reset_mse": 0.05119319762985697
+      },
+      "seed": 3105,
+      "truncate": {
+        "changed_cross": 2,
+        "digest": "3c15ffc685dec380c6b85458f00b67f60ea840d9da1504f3e6a2c4d8ea342a69",
+        "mse": 0.051194487914884235,
+        "reset_mse": 0.05119450095138944
+      }
+    }
+  ]
+}
