@@ -7,13 +7,12 @@ from hashlib import sha256
 from itertools import islice
 from pathlib import Path
 import random
-import resource
 import subprocess
 import tempfile
 import time
 
 from coupled import block_layout
-from neural_scaling_experiment import affine_baseline, dataset, mse, utilization
+from neural_scaling_experiment import affine_baseline, dataset, mse, process_usage, utilization
 from scaled_neural import (FOOTER, Native, Q, Sample, Snapshot, State, canonical, child_env,
                            encode_samples, load_checkpoint, pack, save_checkpoint, unpack)
 from scaling_oracle import graph_forward, oracle_predictions, oracle_update, quantized, trunc
@@ -134,7 +133,7 @@ class Engine:
 
 def trial(engine, folder, seed, count):
     start = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     deadline = start+240
     train, valid, hold = splits = dataset(seed)
     parent = state = initial(seed, count, splits)

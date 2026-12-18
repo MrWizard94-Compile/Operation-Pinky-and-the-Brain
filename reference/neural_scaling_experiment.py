@@ -7,7 +7,7 @@ from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 import random
-import resource
+import sys
 import subprocess
 import tempfile
 import time
@@ -91,12 +91,19 @@ def affine_baseline(train, eval_rows):
                for row in eval_rows) / len(eval_rows)
 
 
+def process_usage(*, children):
+    if sys.platform == "win32":
+        raise RuntimeError("Native scaling measurements require Unix resource counters")
+    import resource
+    return resource.getrusage(resource.RUSAGE_CHILDREN if children else resource.RUSAGE_SELF)
+
+
 def utilization(start_usage, elapsed):
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     cpu = usage.ru_utime + usage.ru_stime - start_usage.ru_utime - start_usage.ru_stime
     return dict(wall_s=round(elapsed, 4), child_cpu_s=round(cpu, 4),
                 child_cpu_equivalent=round(cpu / elapsed, 3), peak_child_rss_kib=usage.ru_maxrss,
-                peak_host_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+                peak_host_rss_kib=process_usage(children=False).ru_maxrss)
 
 
 def observe(runner, initial, train, evaluation, epochs, workers, deadline):
@@ -117,7 +124,7 @@ def empirical_layout(initial):
 
 def scaling(runner, folder, neurons, workers, limit=120):
     start = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     splits = dataset(11)
     initial = initialize(11, splits, neurons)
     train = splits[0][:4] if neurons <= 10_000 else splits[0][:2]
@@ -163,7 +170,7 @@ def scaling(runner, folder, neurons, workers, limit=120):
 
 def learning(runner, folder, seed, workers):
     started = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     train, validation, hold = dataset(seed)
     initial = initialize(seed, (train, validation, hold), 1000)
     full_eval = validation + hold
@@ -341,7 +348,7 @@ def kernel_benchmark(runner, workers):
     rows = []
     for width in sorted({1, workers}):
         start = time.monotonic()
-        usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        usage = process_usage(children=True)
         unchanged, predictions = runner.execute(model, splits[0][:4], splits[2], 0, workers=width)
         elapsed = time.monotonic() - start
         if unchanged != model:
@@ -358,7 +365,7 @@ def kernel_benchmark(runner, workers):
 def connected(runner, folder, seed):
     """Exploratory single graph with one loss driving every hidden row."""
     start = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     train, validation, hold = dataset(seed)
     rng = random.Random(seed)
     hidden = tuple(Neuron(str(i), "features", "relu", f"b{i}", (

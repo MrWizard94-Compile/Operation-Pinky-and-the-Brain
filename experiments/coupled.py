@@ -10,11 +10,10 @@ from itertools import islice
 from pathlib import Path
 import argparse
 import random
-import resource
 import tempfile
 import time
 
-from neural_scaling_experiment import dataset, utilization
+from neural_scaling_experiment import dataset, process_usage, utilization
 from scaled_neural import (Edge, Layout, Native, Neuron, PackedBanks, Q, Sample, Snapshot,
                            State, canonical, encode_samples, load_checkpoint, save_checkpoint)
 from scaling_oracle import oracle_predictions, oracle_update
@@ -45,7 +44,7 @@ def linear(runner, rows, weights):
 
 def trial(runner, root, count, workers, seed=11):
     start = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     blocks, width = SHAPES[count]
     if blocks * width + 1 != count:
         raise ValueError("invalid block dimensions")

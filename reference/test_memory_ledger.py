@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+from contextlib import closing
 import sqlite3
 import subprocess
 import sys
@@ -88,7 +89,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_modified_value_is_refused(self):
         self.ledger.remember_many([(ZERO,7)])
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE items SET value=8 WHERE id=1")
         with self.assertRaisesRegex(ValueError,"record integrity"):
             self.ledger.recall(ZERO)
@@ -97,13 +98,13 @@ class LedgerTests(unittest.TestCase):
 
     def test_deleted_row_is_refused_even_if_last(self):
         self.ledger.remember_many([(ZERO,7),(ONES,8)])
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("DELETE FROM items WHERE id=2")
         with self.assertRaisesRegex(ValueError,"head/count"):
             self.ledger.snapshot()
 
     def test_wrong_schema_is_refused(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TABLE noise (x)")
         with self.assertRaisesRegex(ValueError,"schema"):
             self.ledger.snapshot()

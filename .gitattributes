@@ -5,3 +5,12 @@
 *.md.* whitespace=-trailing-space
 *.txt whitespace=-trailing-space
 .gitattributes text eol=lf
+
+# Exact CPU replay evidence must retain canonical bytes on every host.
+docs/CONDITIONING-RESULTS.json text eol=lf
+docs/CHANNEL-RESULTS.json text eol=lf
+docs/OPTIMIZER-RESULTS.json text eol=lf
+docs/DIVERSITY-RESULTS.json text eol=lf
+docs/DIVERSITY-AUDIT.json text eol=lf
+docs/FRESH-RESULTS.json text eol=lf
+docs/EXCHANGE-RESULTS.json text eol=lf

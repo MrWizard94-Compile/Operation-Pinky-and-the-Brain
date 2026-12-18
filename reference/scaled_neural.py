@@ -194,21 +194,24 @@ def save_checkpoint(path, state):
         optimizer="momentum-half", banks=len(state.banks), parameters=len(model.parameters),
     ))
     body = struct.pack("<I", len(header)) + header + encode_states(state.banks, len(model.parameters))
-    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as stream:
-        pending = Path(stream.name)
-        try:
+    pending = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as stream:
+            pending = Path(stream.name)
             stream.write(sha256(body).digest())
             stream.write(body)
             stream.flush()
             os.fsync(stream.fileno())
-            os.replace(pending, path)
-            if hasattr(os, "O_DIRECTORY"):
-                fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
-                try:
-                    os.fsync(fd)
-                finally:
-                    os.close(fd)
-        finally:
+        # Windows cannot replace a temporary file while its writer is open.
+        os.replace(pending, path)
+        if hasattr(os, "O_DIRECTORY"):
+            fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+    finally:
+        if pending is not None:
             pending.unlink(missing_ok=True)
 
 

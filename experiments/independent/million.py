@@ -7,13 +7,12 @@ from itertools import islice
 import math
 from pathlib import Path
 import random
-import resource
 import subprocess
 import sys
 import tempfile
 import time
 
-from neural_scaling_experiment import affine_baseline, dataset, mse, utilization
+from neural_scaling_experiment import affine_baseline, dataset, mse, process_usage, utilization
 from scaled_neural import (FOOTER, PackedBanks, Q, Sample, State, canonical, child_env,
                            load_checkpoint, pack, save_checkpoint, unpack)
 from precision import Master, check_update, validate_range, visible
@@ -194,7 +193,7 @@ class Tiles:
 
 def trial(vm, directory, count):
     start = time.monotonic()
-    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    usage = process_usage(children=True)
     deadline = start+1800
     train, valid, hold = dataset(331)
     train = train[:16]

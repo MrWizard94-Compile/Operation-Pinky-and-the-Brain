@@ -22,7 +22,10 @@ def main():
     subprocess.run(python + ["unittest", "-v", *tests], cwd=ROOT, timeout=120, check=True)
     subprocess.run(python + ["experiments"], cwd=ROOT, timeout=120, check=True)
     for name, archive in REPLAYS.items():
-        actual = subprocess.check_output(python + ["experiments."+name], cwd=ROOT, timeout=120)
+        # Preserve canonical LF bytes in the child pipe on every host.
+        replay = "import runpy,sys; sys.stdout.reconfigure(encoding='utf-8', newline='\\n'); runpy.run_module(sys.argv[1], run_name='__main__', alter_sys=True)"
+        actual = subprocess.check_output(python[:-1] + ["-c", replay, "experiments."+name],
+                                         cwd=ROOT, timeout=120)
         if actual != (ROOT/"docs"/(archive+".json")).read_bytes():
             raise ValueError("archive mismatch: " + archive)
         print("Exact replay", archive, flush=True)
