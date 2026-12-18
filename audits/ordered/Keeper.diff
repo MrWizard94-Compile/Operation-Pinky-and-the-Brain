@@ -1,0 +1,84 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..2b494c4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-18
++
++Reject invisible edge padding in workflow evidence and acceptance identifiers.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..ea26b0d 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -2,0 +3,4 @@
++## 2026-12-18 — Unambiguous identifiers
++
++Cross-repository evidence review identified that adding trailing whitespace could create visibly identical evidence and criterion IDs. Reject IDs with outer whitespace while preserving distinct labels. The paired fixture tests both collections against a padded duplicate and a distinct ID. Proposed against 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 for reconciliation with existing proposals.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/tests/test_workflow.py b/tests/test_workflow.py
+index 733064f..c201d74 100644
+--- a/tests/test_workflow.py
++++ b/tests/test_workflow.py
+@@ -53,0 +54,9 @@ class WorkflowRecordTests(unittest.TestCase):
++    def test_padded_identifiers_cannot_duplicate_visible_entries(self):
++        for key in ("evidence", "acceptance"):
++            record = reviewed_proposal()
++            record[key].append(dict(record[key][0], id=record[key][0]["id"]+" "))
++            self.assertTrue(CHECKER.check(record, True))
++            record[key][-1]["id"] = "distinct"
++            self.assertEqual(CHECKER.check(record, True), [])
++
++
+diff --git a/tools/check-workflow-record.py b/tools/check-workflow-record.py
+index 5f08d60..4f04141 100644
+--- a/tools/check-workflow-record.py
++++ b/tools/check-workflow-record.py
+@@ -77 +77 @@ def check(record: object, require_complete: bool = False) -> list[str]:
+-        if not text(identity) or identity in evidence:
++        if not text(identity) or identity != identity.strip() or identity in evidence:
+@@ -184 +184 @@ def check(record: object, require_complete: bool = False) -> list[str]:
+-        if not text(identity) or identity in seen_criteria:
++        if not text(identity) or identity != identity.strip() or identity in seen_criteria:
