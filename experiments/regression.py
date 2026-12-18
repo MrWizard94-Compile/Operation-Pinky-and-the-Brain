@@ -12,6 +12,7 @@ REPLAYS = {
     "diversity_audit": "DIVERSITY-AUDIT",
     "boundary": "BOUNDARY-RESULTS",
     "temporal": "TEMPORAL-RESULTS",
+    "revision": "REVISION-RESULTS",
 }
 
 
