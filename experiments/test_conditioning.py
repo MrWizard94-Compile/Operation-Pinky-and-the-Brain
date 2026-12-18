@@ -64,6 +64,35 @@ class Conditioning(unittest.TestCase):
             for a, b in zip(grads, actual, strict=True):
                 np.testing.assert_array_equal(a, b)
 
+    def test_directional_derivatives(self):
+        # Central differences of the continuous half-MSE on each parameter.
+        # Reject fixtures that cross a ReLU boundary inside the interval.
+        rng = np.random.default_rng(321)
+        x, y, *params = [rng.integers(-c.Q//2, c.Q//2, size=s, dtype=np.int64)
+                         for s in ((8, 48), 8, (48, 2), (48, 5), 49)]
+        _, grads = c.compute(x, y, params)
+        weights = [a/c.Q for a in params]
+
+        def loss():
+            e, m, o = weights
+            h = (x/c.Q)*e[:, 0] + e[:, 1]
+            z = (np.maximum(h, 0)[:, c.IDX]*m[:, :4]).sum(2) + m[:, 4]
+            error = np.maximum(z, 0) @ o[:-1] + o[-1] - y/c.Q
+            return np.mean(error**2)/2, (h > 0).tobytes() + (z > 0).tobytes()
+
+        eps = 2**-22
+        for w, g in zip(weights, grads, strict=True):
+            for i in np.ndindex(w.shape):
+                original = w[i]
+                w[i] = original + eps
+                plus, mask = loss()
+                w[i] = original - eps
+                minus, other = loss()
+                w[i] = original
+                self.assertEqual(mask, other)
+                self.assertAlmostEqual((plus-minus)/(2*eps), g[i]/c.Q,
+                                       delta=32/c.Q)
+
     def test_bounds_and_threshold(self):
         with self.assertRaises(OverflowError):
             c.mul(np.array([129*c.Q]), np.array([1]))
