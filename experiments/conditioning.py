@@ -58,7 +58,7 @@ def decision(gains):
                 passed=min(gains) > 0 and median >= .05)
 
 
-# 48 encoders, 48 mixing neurons with two local and two remote edges, one output.
+# Historical global wrap crosses channel boundaries. Preserve for archive replay.
 IDX = (np.arange(48)[:, None] + [0, 1, 26, 27]) % 48
 
 
@@ -73,17 +73,22 @@ def mul(a, b):
     return divide(a*b, Q)
 
 
-def compute(x, y, params):
+def compute(x, y, params, *, indices=IDX):
+    """Default indices preserve the original mixed-boundary experiment."""
+    if indices is not IDX:
+        if indices.shape != (48, 4) or not np.issubdtype(indices.dtype, np.integer) or not np.all(
+                np.sort(indices, axis=0) == np.arange(48)[:, None]):
+            raise ValueError("each source column must be a permutation")
     enc, mix, out = params
     h = np.maximum(0, mul(x, enc[:, 0]) + enc[:, 1])
-    inputs = h[:, IDX]
+    inputs = h[:, indices]
     z = np.maximum(0, mul(inputs, mix[:, :4]).sum(2) + mix[:, 4])
     pred = mul(z, out[:-1]).sum(1) + out[-1]
     err = pred - y
     dz = mul(err[:, None], out[:-1]) * (z > 0)
     dh = np.zeros_like(h)
     for i in range(4):
-        dh[:, IDX[:, i]] += mul(dz, mix[:, i])
+        dh[:, indices[:, i]] += mul(dz, mix[:, i])
     dh *= h > 0
     de = np.stack((mul(dh, x), dh), axis=2)
     dm = np.concatenate((mul(dz[:, :, None], inputs), dz[:, :, None]), axis=2)
