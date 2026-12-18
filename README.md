@@ -6,7 +6,7 @@ Can a system learn better when it can look things up, apply rules and test
 changes to its own structure? This CPU laboratory lets you inspect those
 steps separately and run them together in small, controlled tasks.
 
-[Current development plan](DEVELOPMENT.md) · [Training diversity results](docs/DIVERSITY-TRIAL.md) · [Regression audit](audits/2026-12-18/README.md)
+[Current development plan](DEVELOPMENT.md) · [Boundary sampling results](docs/BOUNDARY-TRIAL.md) · [Training diversity results](docs/DIVERSITY-TRIAL.md) · [Regression audit](audits/2026-12-18/README.md)
 
 **Current status · Neural scaling remains open.** Aether trained a network
 with 1,000,070 neurons and 3,969,350 independent parameter slots. Paging

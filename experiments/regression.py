@@ -10,6 +10,7 @@ REPLAYS = {
     "optimizer_trial": "OPTIMIZER-RESULTS",
     "diversity_trial": "DIVERSITY-RESULTS",
     "diversity_audit": "DIVERSITY-AUDIT",
+    "boundary": "BOUNDARY-RESULTS",
 }
 
 
