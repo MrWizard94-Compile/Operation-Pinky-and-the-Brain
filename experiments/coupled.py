@@ -1,4 +1,8 @@
-"""Exploratory single-loss partitioning on the pinned sparse VM. Run with PYTHONPATH=reference."""
+"""Exploratory single-loss partitioning on the pinned sparse VM. Run with PYTHONPATH=reference.
+
+The native regression requires the pinned release CLI and the partition
+comparison in .github/workflows/neural-coupling.yml. The offline command
+python -m experiments.regression covers the Python controls separately."""
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from hashlib import sha256

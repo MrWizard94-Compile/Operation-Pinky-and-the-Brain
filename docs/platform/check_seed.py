@@ -1,4 +1,8 @@
-"""Run in a disposable Aether checkout after applying Aether.patch."""
+"""Run in a disposable Aether checkout after applying Aether.patch.
+
+Use the exact platform.yml revision and build vm before this check.
+The check writes the seed in the disposable tree. Preserve the original
+OPB checkout and run the workspace tests afterward."""
 import hashlib
 import json
 from pathlib import Path

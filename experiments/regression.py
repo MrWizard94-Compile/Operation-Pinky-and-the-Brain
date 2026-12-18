@@ -1,0 +1,32 @@
+"""Replay OPB's CPU regression from the root with python -B -m experiments.regression."""
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+REPLAYS = {
+    "conditioning": "CONDITIONING-RESULTS",
+    "channel_trial": "CHANNEL-RESULTS",
+    "optimizer_trial": "OPTIMIZER-RESULTS",
+    "diversity_trial": "DIVERSITY-RESULTS",
+    "diversity_audit": "DIVERSITY-AUDIT",
+}
+
+
+def main():
+    python = [sys.executable, "-B", "-W", "error", "-m"]
+    subprocess.run(python + ["unittest", "-v"], cwd=ROOT/"reference", timeout=300, check=True)
+    tests = sorted("experiments." + p.stem for p in (ROOT/"experiments").glob("test_*.py"))
+    if not tests:
+        raise RuntimeError("experiment tests missing")
+    subprocess.run(python + ["unittest", "-v", *tests], cwd=ROOT, timeout=120, check=True)
+    subprocess.run(python + ["experiments"], cwd=ROOT, timeout=120, check=True)
+    for name, archive in REPLAYS.items():
+        actual = subprocess.check_output(python + ["experiments."+name], cwd=ROOT, timeout=120)
+        if actual != (ROOT/"docs"/(archive+".json")).read_bytes():
+            raise ValueError("archive mismatch: " + archive)
+        print("Exact replay", archive, flush=True)
+
+
+if __name__ == "__main__":
+    main()
