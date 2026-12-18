@@ -8,6 +8,33 @@
       "reason": "Expanded 24 cases to 72 to satisfy 16-prefix invariant. Restored the original count check per seed in addition to aggregate coverage.",
       "evidence": "docs/M8-exec-A.json and docs/M8-exec-preflight.json. Disclosure follows caf00f6, not present in that individual commit.",
       "approved_by": "OPB implementation review, additive coverage only. No Director waiver claimed."
+    },
+    {
+      "path": ".github/workflows/capability-probes.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Checkout and execute the same pinned graph viewer via CMSP. Preserve the check ID and all browser actions. Also verify legacy entry points.",
+      "evidence": "OPB 2f1bd03. Runs 50087051143, 50087051247 and 50087051290 passed. Original aliases reproduce the same archived bytes.",
+      "approved_by": "Human Director authorized the full CMSP rename. No gate relaxation authorized or applied."
+    },
+    {
+      "path": ".github/workflows/independent.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Use the CMSP checkout and inspector names with the same pin, SEF receipt and expected digest.",
+      "evidence": "OPB 2f1bd03. Runs 50087051143, 50087051247 and 50087051290 passed. Original aliases reproduce the same archived bytes.",
+      "approved_by": "Human Director authorized the full CMSP rename. No gate relaxation authorized or applied."
+    },
+    {
+      "path": ".github/workflows/trace.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "Expand push filters to both paths. The same Chromium and desktop checks execute through the CMSP entry point.",
+      "evidence": "OPB 2f1bd03. Runs 50087051143, 50087051247 and 50087051290 passed. Original aliases reproduce the same archived bytes.",
+      "approved_by": "Human Director authorized the full CMSP rename. No gate relaxation authorized or applied."
     }
   ]
 }

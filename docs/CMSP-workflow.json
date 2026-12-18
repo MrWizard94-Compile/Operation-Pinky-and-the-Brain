@@ -1,0 +1,445 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-cmsp-rename-2026-12-17",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "OPB consumer migration with known-hit inventory and linked upstream CMSP verification.",
+  "candidate": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289",
+  "claim": "partial",
+  "evidence": [
+    {
+      "id": "authority",
+      "kind": "authorization",
+      "reference": "Human Director explicitly requested the full cross-repository CMSP rename.",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "baseline",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/4400e9a83f601228d5ecc15b2c80bd59658f80b0",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "contract",
+      "kind": "review",
+      "reference": "integrations/cmsp/README.md",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/tree/2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289/integrations/cmsp",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "local",
+      "kind": "runtime",
+      "reference": "docs/CMSP-MIGRATION.md \u2014 original archive parity and both launch paths",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "ci",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50087051143",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "pilot",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50087051290",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "cost",
+      "kind": "runtime",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50087051247",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "reference": "docs/CMSP-MIGRATION.md",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "branches",
+      "kind": "review",
+      "reference": "Verified OPB main only, no open PRs, branch enforcement unverified.",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    },
+    {
+      "id": "evolution",
+      "kind": "review",
+      "reference": "docs/CMSP-Keeper.diff on 0b9c52e validated in isolation.",
+      "subject": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director expanded rename across repositories.",
+      "evidence": [
+        "authority",
+        "contract"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified remote and original viewer output.",
+      "evidence": [
+        "baseline",
+        "review"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Inspected ADR 0021, workflow pins and previous consumers.",
+      "evidence": [
+        "source",
+        "contract"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Retain old entry points, allow rollback and refuse conflicting roots.",
+      "evidence": [
+        "contract"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Updated workflows, viewer, documentation and aliases.",
+      "evidence": [
+        "source",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Ran real pinned runtime and both browser and desktop checks.",
+      "evidence": [
+        "local",
+        "ci",
+        "cost",
+        "pilot"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Compared baseline bytes and cross-checked index misses.",
+      "evidence": [
+        "local",
+        "review"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Recorded historical identity and upgrade boundaries.",
+      "evidence": [
+        "review",
+        "branches"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified OPB implementation on main.",
+      "evidence": [
+        "authority",
+        "publication",
+        "branches"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Private coverage, physical upgrade, policy and independent Keeper acceptance remain open.",
+      "evidence": [
+        "evolution",
+        "branches"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "CMSP-1",
+      "criterion": "Legacy and CMSP routes and matching G1 digests",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "CMSP-2",
+      "criterion": "Rendered browser and desktop exercise",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "CMSP-3",
+      "criterion": "Live pinned graph viewer plus independent inspection",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    },
+    {
+      "id": "CMSP-4",
+      "criterion": "All private sources and physical in-place upgrades verified",
+      "status": "open",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "local",
+        "ci",
+        "pilot",
+        "cost"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Private code coverage partial.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned dependencies exercised on CI.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Locked CI passed, local npm lacked dependencies.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Both aliases, conflicting paths and invalid input tests.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Migration guide and commands updated.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "No new privileges, IPC or external data flows.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "No change to runtime budgets.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Existing dependency pins unchanged.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Published consumer tree independently verified.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No purchases.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "open",
+      "reason": "Rendered in CI, physical upgrades unverified.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original attribution and signed byte contracts retained.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Concurrent repository changes preserved.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Documentation records limits and rollback.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Audit below.",
+      "evidence": [
+        "review",
+        "ci",
+        "local"
+      ]
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "evolution"
+    ]
+  },
+  "self_audit": [
+    "Compared 26 frozen files and verified OPB pin integrity.",
+    "Tested original and renamed launch paths and projection bytes.",
+    "Separated installed-state and clean CI claims."
+  ],
+  "remaining": [
+    "Private inventory and branch enforcement are incomplete.",
+    "Physical upgrades and Keeper reconciliation remain unaccepted."
+  ],
+  "publication": {
+    "initial_sha": "4400e9a83f601228d5ecc15b2c80bd59658f80b0",
+    "remote_sha": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289",
+    "commit_sha": "2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/2f1bd03d41b61fdd5969f4f3a23be84b0c4e1289",
+    "open_pull_requests": 0,
+    "changed_files": [
+      ".github/workflows/capability-probes.yml",
+      ".github/workflows/independent.yml",
+      ".github/workflows/trace.yml",
+      "README.md",
+      "docs/AETHER-COGNITIVE-ORCHESTRATION.md",
+      "docs/AETHER-EXECUTION.md",
+      "docs/CHARTER.md",
+      "docs/CONVERGENCE.md",
+      "docs/M1-INTEGRATION.md",
+      "docs/MODULAR-ARCHITECTURE.md",
+      "docs/REPRODUCE.md",
+      "docs/platform/README.md",
+      "experiments/independent/cgp_inspect.mjs",
+      "experiments/independent/cmsp_inspect.mjs",
+      "integrations/cgp/check.mjs",
+      "integrations/cgp/check_queue.mjs",
+      "integrations/cgp/host.mjs",
+      "integrations/cgp/index.html",
+      "integrations/cgp/native_view_bridge.py",
+      "integrations/cgp/trace/check.mjs",
+      "integrations/cgp/trace/project.mjs",
+      "integrations/cmsp/README.md",
+      "integrations/cmsp/check.mjs",
+      "integrations/cmsp/check_queue.mjs",
+      "integrations/cmsp/compat.mjs",
+      "integrations/cmsp/host.mjs",
+      "integrations/cmsp/index.html",
+      "integrations/cmsp/native_view_bridge.py",
+      "integrations/cmsp/trace/check.mjs",
+      "integrations/cmsp/trace/index.html",
+      "integrations/cmsp/trace/project.mjs",
+      "integrations/cmsp/trace/view.mjs",
+      "integrations/cmsp/view.mjs"
+    ]
+  }
+}
