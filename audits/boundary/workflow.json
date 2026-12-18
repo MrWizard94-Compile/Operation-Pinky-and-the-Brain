@@ -1,0 +1,390 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-boundary-20261218",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Execute the registered sampling phase in OPB and preserve negative findings.",
+  "candidate": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+  "claim": "complete",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Proceed with the first research phase",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Matched main 50248c1 and verified 26 frozen law blobs",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed diversity failures and corner split",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Froze generator, scorer, limits and negative controls at d469657",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Executed 120 paired training runs and recorded all outcomes",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Linux and Windows regressions passed on study revision",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Recomputed scores and matched 20 journal records",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Published report and raw archive",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified fetched candidate and inventory",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "done",
+      "reason": "Phase 1 study recorded, move to delayed instructions with shallow baseline",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "Sampling",
+      "criterion": "Evaluate all six models per draw within the registered limits regardless of effect",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Linux",
+      "criterion": "Pass Linux regression with exact replay",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Windows",
+      "criterion": "Pass Windows CPU regression including boundary archive",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Sampling comparison delivered",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Pinned NumPy and frozen law",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Warnings-as-errors regression passed on Linux and Windows",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Split, manifest, failed seed and trace controls passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Manifest, report and scorer aligned",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Local synthetic inputs and authorized public source only",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "9.54 seconds and 33440 KiB peak RSS",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Linux Python 3.12.16 and NumPy 2.3.5",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Fetched study tree matched local review",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "One local worker, no paid inference",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Six exact Linux replays",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original code and synthetic observations, unchanged dependencies",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Other agents\u2019 pins and revisions preserved",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Report includes reproduction, limits and rollback",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self audit below",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+      "reference": "docs/BOUNDARY-TRIAL.md and BOUNDARY-RESULTS.json. Linux experiments.regression passed 98 reference and 20 experiment tests plus six exact archives. Windows regression jobs 154937314615 and 154937734103 passed, the latter including the sixth archive."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+      "reference": "All 24 contrasts recalculated from raw rows. git diff --check, check-adoption and check-gate-integrity against 50248c1 passed. Zero open PRs and fetched tree matched."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+      "reference": "Keeper.diff applies with git apply --unidiff-zero to frozen law. Separate source validation passed, 224 tests run with one skip. Unknown Git publication fields could imply unchecked claims. Reject extra fields and preserve the valid fixture."
+    },
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+      "reference": "Director requested proceeding with DEVELOPMENT.md and standing Git publication."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/5b5da0ddb69b07cc9c940428917554404b50bdad"
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "source"
+    ]
+  },
+  "self_audit": [
+    "Checked registered budgets and journal completeness.",
+    "Reconstructed all contrasts and preserved failures.",
+    "Separated sampling effects from architectural evidence."
+  ],
+  "remaining": [
+    "Keep N2 open. Prior audit findings and real-client mirror checks remain separate.",
+    "Queue the proposed amendment for reconciliation and Director review."
+  ],
+  "publication": {
+    "initial_sha": "50248c1d9cb71f908530f3fd90351707c4e16d9a",
+    "remote_sha": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+    "commit_sha": "5b5da0ddb69b07cc9c940428917554404b50bdad",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/5b5da0ddb69b07cc9c940428917554404b50bdad",
+    "changed_files": [
+      ".gitattributes",
+      "README.md",
+      "docs/BOUNDARY-RESULTS.json",
+      "docs/BOUNDARY-TRIAL.md",
+      "experiments/boundary.json",
+      "experiments/boundary.py",
+      "experiments/diversity_trial.py",
+      "experiments/regression.py",
+      "experiments/test_boundary.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

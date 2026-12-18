@@ -1,0 +1,78 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..9d31d05 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-18
++
++Reject unknown fields in a Git workflow handoff.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..eb52e7a 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -2,0 +3,4 @@
++## 2026-12-18 — Bound the Git handoff schema
++
++Reviewing OPB trial publication exposed a gap. Extra Git handoff assertions such as checks_passed could accompany a valid record without validation. Require precisely the seven documented fields. The positive publication fixture must pass, reject it with the extra claim, and pass again after removal. Independent remote checks remain required. Proposed against 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6. Reconcile queued changes before adoption.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/tests/test_workflow.py b/tests/test_workflow.py
+index 733064f..5affa89 100644
+--- a/tests/test_workflow.py
++++ b/tests/test_workflow.py
+@@ -91,0 +92,6 @@ class WorkflowRecordTests(unittest.TestCase):
++        # An extra assertion must not look like verified publication evidence.
++        record["publication"]["checks_passed"] = True
++        self.assertTrue(CHECKER.check(record, True))
++        del record["publication"]["checks_passed"]
++        self.assertEqual(CHECKER.check(record, True), [])
++
+diff --git a/tools/check-workflow-record.py b/tools/check-workflow-record.py
+index 5f08d60..2f2e9fd 100644
+--- a/tools/check-workflow-record.py
++++ b/tools/check-workflow-record.py
+@@ -144,0 +145,2 @@ def check(record: object, require_complete: bool = False) -> list[str]:
++                fields(handoff, "initial_sha remote_sha commit_sha branch commit_url changed_files open_pull_requests",
++                       "publication")
