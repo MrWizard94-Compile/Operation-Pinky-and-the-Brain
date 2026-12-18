@@ -23,7 +23,7 @@ Observed main revisions, in OPB, SEF, CMSP, Aether and Constitution order:
 - Aether 1f22bd7104e1c91f28333ebee6c2011d975db3a5
 - Constitution 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6
 
-These identify the review. Existing experiments retain their original pins. Recheck the relevant branch, package, grant and exact artifact before changing a consumer. **Aether development remains paused.** Existing pinned tools may run in OPB tests. Queue any required compiler changes with a reproducer and continue independent Python work.
+These identify the review. Existing experiments retain their original pins. Recheck the relevant branch, package, grant and exact artifact before changing a consumer. **Aether, SEF and CMSP development resumed by Director instruction on 18 December 2026.** The [selective memory trial](docs/SELECTIVE-TRIAL.md) exercises all three in a local observer path. Earlier consumer pins remain in place.
 
 ## First demonstration
 

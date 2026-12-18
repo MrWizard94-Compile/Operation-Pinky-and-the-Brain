@@ -1,0 +1,1 @@
+{"decisions": 128, "neural_correct": 128, "observer": {"refused": 32, "updates": 1024}, "pinned_reads": 32, "pins": ["cbd6c113b795923fbb7844b42f8fb09f975fb1ad", "700543140e5d29f14359d5460875b5f1432b8454", "b173f6a0d73f11f21ee19363e332564832b56f7d"], "program": "6ed10c208c43e87375a0d90e40c2fd1bcbb8134df6739526d9d8dece596d2756", "refused_pins": 32}

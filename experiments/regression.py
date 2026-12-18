@@ -15,6 +15,7 @@ REPLAYS = {
     "revision": "REVISION-RESULTS",
     "retention": "RETENTION-RESULTS",
     "mixed": "MIXED-RESULTS",
+    "selective": "SELECTIVE-RESULTS",
 }
 
 
