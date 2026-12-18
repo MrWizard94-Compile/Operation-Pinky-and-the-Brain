@@ -1,0 +1,394 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-temporal-20261218",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Implement and evaluate OPB delayed instruction and revised goal pilots with controls and regression.",
+  "candidate": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+  "claim": "complete",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director requested proceeding with the next phase",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified main cdc82a5 and 26 frozen law blobs",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed matched history and cue leakage risks",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Registered at 00e83f7 and 30f03f2 before respective trials",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Ran 80 model fits and captured all trials",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Linux and Windows regressions passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Recomputed both gates from archived rows",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Packaged results, limits and reproduction",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Fetched the remote tree and checked inventory",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "done",
+      "reason": "Retain single-cue tie and limit revised-goal claim to pilot",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "Temporal",
+      "criterion": "Run both instruction experiments with controls, gradient and restore tests, and retain negative results",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Linux",
+      "criterion": "Pass Linux regression with exact replay",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Windows",
+      "criterion": "Pass Windows CPU regression including both temporal archives",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Two pilots with registered comparisons delivered",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Verified NumPy and frozen law",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Linux and Windows warnings-as-errors suites passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Oracle, derivatives, restart, intervention and transfer checks passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Reviewed generator, counts, gate definitions and limits",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Only local synthetic events and authorized repository publication",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Each primary trial below 1.5 s and 27000 KiB peak RSS",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Python 3.12 Linux and pinned Windows 3.13 runner",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Fetched pilot tree matched",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "One local worker, no paid services",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Eight exact replays on both hosts",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original software with existing dependencies",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "No sibling edits or competing work overwritten",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Reports provide reproduction, risks, limitations and next controls",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Three review findings recorded",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+      "reference": "Linux experiments.regression passed 125 tests and eight exact replays. Windows job 154940968431 passed. Both journals matched the two archived trials in docs."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+      "reference": "Recalculated all 12 cell decisions. git diff --check, check-adoption and check-gate-integrity against cdc82a5 passed. Fetched tree matched."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+      "reference": "Keeper.diff requires staged amendment evidence beyond authorization alone. Source validated and isolated test suite passed with one skip."
+    },
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+      "reference": "Director requested proceeding with temporal work and standing Git publication."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/82c7f2a26690b7047cbc4dba7c26427969c45341"
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "source"
+    ]
+  },
+  "self_audit": [
+    "Verified identical visible suffixes and independent decision rules.",
+    "Recomputed the 12 pilot decisions and kept the original tie.",
+    "Separated position transfer from evidence for learned exchange."
+  ],
+  "remaining": [
+    "Test position-balanced training and shared-time controls on fresh draws.",
+    "Keep scaling blocked and prior governance findings open.",
+    "Review staged proposal separately."
+  ],
+  "publication": {
+    "initial_sha": "cdc82a5aa705479003c2ed4100d6905ff3191185",
+    "remote_sha": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+    "commit_sha": "82c7f2a26690b7047cbc4dba7c26427969c45341",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/82c7f2a26690b7047cbc4dba7c26427969c45341",
+    "changed_files": [
+      ".gitattributes",
+      "README.md",
+      "docs/REVISION-RESULTS.json",
+      "docs/REVISION-TRIAL.md",
+      "docs/TEMPORAL-RESULTS.json",
+      "docs/TEMPORAL-TRIAL.md",
+      "experiments/regression.py",
+      "experiments/revision.py",
+      "experiments/temporal.json",
+      "experiments/temporal.py",
+      "experiments/test_revision.py",
+      "experiments/test_temporal.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

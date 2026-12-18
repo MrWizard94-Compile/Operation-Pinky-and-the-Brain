@@ -1,0 +1,85 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..e0d0455 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-18
++
++Require evidence of a staged amendment beyond authorization alone.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..5e8a514 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -2,0 +3,4 @@
++## 2026-12-18 — Evidence for staged proposals
++
++OPB pilot handoff review exposed that a scope exception alone could satisfy the staged evolution field. Require source, review or package evidence. The review fixture must reject authorization alone and allow a tested patch or its review. Inspect the actual diff independently. Proposed against 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 pending reconciliation with other queued changes.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/tests/test_workflow.py b/tests/test_workflow.py
+index 733064f..72aa779 100644
+--- a/tests/test_workflow.py
++++ b/tests/test_workflow.py
+@@ -53,0 +54,10 @@ class WorkflowRecordTests(unittest.TestCase):
++    def test_staged_patch_needs_artifact_evidence(self):
++        record = reviewed_proposal()
++        record["evolution"]["evidence"] = ["exception"]
++        self.assertIn("evolution: staged changes require source, review or package evidence",
++                      CHECKER.check(record, True))
++        for key in ("tests", "review"):
++            record["evolution"]["evidence"] = [key]
++            self.assertEqual(CHECKER.check(record, True), [])
++
++
+diff --git a/tools/check-workflow-record.py b/tools/check-workflow-record.py
+index 5f08d60..2a338d1 100644
+--- a/tools/check-workflow-record.py
++++ b/tools/check-workflow-record.py
+@@ -224 +224,4 @@ def check(record: object, require_complete: bool = False) -> list[str]:
+-        references(evolution["evidence"], "evolution", evolution["status"] != "unstarted")
++        refs = references(evolution["evidence"], "evolution", evolution["status"] != "unstarted")
++        if evolution["status"] == "staged" and not any(
++                r["kind"] in ("source", "review", "package") for r in refs):
++            errors.append("evolution: staged changes require source, review or package evidence")
