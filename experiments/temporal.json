@@ -1,0 +1,12 @@
+{
+  "version": 1, "family": "single-cue fork", "generator": "corridor-zigzag-1",
+  "seeds": [9101,9102,9103,9104,9105,9106,9107,9108,9109,9110],
+  "train": "64 cycles of corridor delays 2,4,8 with 16 opposite-cue pairs per update",
+  "test": "64 pairs for each layout and delay 12,16 per seed. Zigzag held out",
+  "models": "12 tanh units in two groups of six, isolated/fixed/exchange. Shallow 4 tanh units on 18 left-aligned events",
+  "optimizer": "Adam 0.01, 192 cross-entropy updates, no biases, matched batches",
+  "controls": ["current","register","shuffled","cleared","carried","reset_links"],
+  "scores": ["correct of 128","both correct of 64","Brier loss to six decimals"],
+  "gate": "Every cell pooled across seeds requires exchange >=90%, >=10 points above shallow and >=10 points above cleared",
+  "limits": "one Linux worker, 120 seconds, 256 MiB address space, journal partial rows and stop on failure, no tuning or promotion"
+}
