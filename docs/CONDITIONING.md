@@ -1,5 +1,7 @@
 # OPB N0 and N1 · 97-neuron development trials
 
+**Correction.** The historical index wrap misclassified 12 edges. The original reset mixed local and remote weights. See the [corrected channel trial](CHANNEL-TRIAL.md) for the ownership audit and separate controls.
+
 The [roadmap](OPB-CAPABILITY-ROADMAP.md) begins with two archived score checks and two offline training trials. The combined change to hidden bias initialization and step size lowered mean squared error on all five development draws. The median paired reduction was **5.63%**. Resetting the trained cross weights to their initial values raised error by a median of only **0.0117%**. Fixed cross links remain available during that reset. The result leaves the usefulness of learning those links open.
 
 ## Reproduction
