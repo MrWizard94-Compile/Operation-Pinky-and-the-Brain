@@ -50,3 +50,11 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(paired([-1]*10), [-10]*3)
         with self.assertRaises(ValueError):
             paired([1]*9)
+
+    def test_all_revision_positions(self):
+        x, y = balanced(self.rng, np.arange(1, 49), "corridor", delay=48)
+        self.assertEqual(x.shape, (50, 192, 3))
+        np.testing.assert_array_equal(np.argmax(abs(x[1:, :, 0]), axis=0)+1, np.repeat(np.arange(1, 49), 4))
+        self.assertEqual([latest_register(seq) for seq in x.transpose(1, 0, 2)], y.tolist())
+        with self.assertRaises(ValueError):
+            balanced(self.rng, [49], "zigzag", delay=48)

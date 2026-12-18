@@ -13,6 +13,7 @@ REPLAYS = {
     "boundary": "BOUNDARY-RESULTS",
     "temporal": "TEMPORAL-RESULTS",
     "revision": "REVISION-RESULTS",
+    "retention": "RETENTION-RESULTS",
 }
 
 

@@ -11,8 +11,10 @@ SEEDS = tuple(range(9301, 9311))
 MODELS = ("shallow", "exchange", "isolated", "pool", "write")
 
 
-def balanced(rng, positions, layout):
-    x, _ = episodes(rng, 16, len(positions), layout)
+def balanced(rng, positions, layout, delay=16):
+    if not all(1 <= p <= delay for p in positions):
+        raise ValueError("revision position")
+    x, _ = episodes(rng, delay, len(positions), layout)
     x = x.repeat(2, axis=1)
     labels = np.tile([0., 1., 0., 1.], len(positions))
     x[np.repeat(positions, 4), np.arange(len(labels))] = np.column_stack(
