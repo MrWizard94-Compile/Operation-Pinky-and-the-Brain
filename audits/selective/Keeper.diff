@@ -1,0 +1,86 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..ccbc3cc 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-18
++
++Group adoption findings by diagnostic code alongside the full list.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..5b477f0 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -2,0 +3,4 @@
++## 2026-12-18 — Adoption diagnosis across repositories
++
++Aether's 60 adoption diagnostics required manual grouping to check for different finding types. Print deterministic per-code counts alongside every original location and the unchanged failure. An embedded mixed fixture requires both categories, all locations, the original total and exit code 1. No historical waiver. Proposed against 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 for reconciliation with queued work.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/tests/test_adoption.py b/tests/test_adoption.py
+index bb624a3..2da7d13 100644
+--- a/tests/test_adoption.py
++++ b/tests/test_adoption.py
+@@ -21,0 +22,12 @@ class AdoptionCheckTests(unittest.TestCase):
++    def test_summary_preserves_failure_and_individual_findings(self):
++        findings = [("LEGACY_REFERENCE", "a.md", 1), ("ACTIVE_LEGACY_PROMPT", "b.js", 3),
++                    ("LEGACY_REFERENCE", "a.md", 7)]
++        with patch.object(ADOPTION, "inspect", return_value=findings), \
++                patch.object(sys, "argv", ["check-adoption.py", "."]), patch("builtins.print") as output:
++            self.assertEqual(ADOPTION.main(), 1)
++        lines = [c.args[0] for c in output.call_args_list]
++        self.assertEqual(lines[:3], [f"{kind}: {path}:{line}" for kind, path, line in findings])
++        self.assertEqual(lines[3:5], ["SUMMARY: ACTIVE_LEGACY_PROMPT 1", "SUMMARY: LEGACY_REFERENCE 2"])
++        self.assertIn("FAIL: 3", lines[5])
++
++
+diff --git a/tools/check-adoption.py b/tools/check-adoption.py
+index f083855..ddcf9ff 100644
+--- a/tools/check-adoption.py
++++ b/tools/check-adoption.py
+@@ -20,0 +21 @@ import argparse
++from collections import Counter
+@@ -277,0 +279,2 @@ def main() -> int:
++        for code, count in sorted(Counter(code for code, _, _ in findings).items()):
++            print(f"SUMMARY: {code} {count}")

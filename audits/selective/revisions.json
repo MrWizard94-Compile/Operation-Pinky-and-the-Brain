@@ -1,0 +1,63 @@
+{
+  "opb": {
+    "initial_sha": "56af91cd0e3440bbc44dfc3944ba29bfb0dc031f",
+    "remote_sha": "aff4c1b69f903cd936f290eb62d38e79bf3c60f1",
+    "commit_sha": "aff4c1b69f903cd936f290eb62d38e79bf3c60f1",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/aff4c1b69f903cd936f290eb62d38e79bf3c60f1",
+    "changed_files": [
+      ".gitattributes",
+      "DEVELOPMENT.md",
+      "README.md",
+      "docs/SELECTIVE-RESULTS.json",
+      "docs/SELECTIVE-TRIAL.md",
+      "experiments/SELECTIVE-PROTOCOL.md",
+      "experiments/regression.py",
+      "experiments/selective.py",
+      "experiments/test_selective.py",
+      "integrations/selective/check.py",
+      "integrations/selective/observe.mjs",
+      "integrations/selective/result.json"
+    ],
+    "open_pull_requests": 0
+  },
+  "ae": {
+    "initial_sha": "1f22bd7104e1c91f28333ebee6c2011d975db3a5",
+    "remote_sha": "cbd6c113b795923fbb7844b42f8fb09f975fb1ad",
+    "commit_sha": "cbd6c113b795923fbb7844b42f8fb09f975fb1ad",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Aether/commit/cbd6c113b795923fbb7844b42f8fb09f975fb1ad",
+    "changed_files": [
+      "event-projection.project.json",
+      "stdlib/event_projection.ae",
+      "tools/stage0/test_c99_vm.py"
+    ],
+    "open_pull_requests": 0
+  },
+  "sef": {
+    "initial_sha": "be573934826141b13ff1a85c4712f062f04e4425",
+    "remote_sha": "700543140e5d29f14359d5460875b5f1432b8454",
+    "commit_sha": "700543140e5d29f14359d5460875b5f1432b8454",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/WPAI-Shared-Execution-Framework/commit/700543140e5d29f14359d5460875b5f1432b8454",
+    "changed_files": [
+      "work/wpai-exec-durable/result_snapshot.py",
+      "work/wpai-exec-durable/test_result_snapshot.py"
+    ],
+    "open_pull_requests": 0
+  },
+  "cmsp": {
+    "initial_sha": "5edbda411d13ec5489ce1b9e31c8210ab36b5813",
+    "remote_sha": "b173f6a0d73f11f21ee19363e332564832b56f7d",
+    "commit_sha": "b173f6a0d73f11f21ee19363e332564832b56f7d",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Composable-Modularized-Software-Platform/commit/b173f6a0d73f11f21ee19363e332564832b56f7d",
+    "changed_files": [
+      "package.json",
+      "src/foundations/event-replay.test.ts",
+      "src/foundations/event-replay.ts",
+      "src/foundations/index.ts"
+    ],
+    "open_pull_requests": 0
+  }
+}
