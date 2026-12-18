@@ -91,7 +91,7 @@ def compute(x, y, params):
     return float(np.mean((err/Q)**2)), [divide(g.sum(0), len(x)) for g in (de, dm, do)]
 
 
-def trial(seed, carry, resume=False):
+def trial(seed, carry, resume=False, *, centered=False, divisor=128):
     rng = np.random.default_rng(seed)
     a, b = rng.integers(Q//5, Q+1, (2, 44))
     if len(set(zip(a, b))) != 44:
@@ -102,16 +102,19 @@ def trial(seed, carry, resume=False):
     y = divide(5*u*v, 8*Q)
     params = [rng.integers(-Q, Q, (48, 2)), rng.integers(-Q//2, Q//2, (48, 5)),
               np.zeros(49, dtype=np.int64)]
+    if centered:
+        params[0][:, 1] = 0
+        params[1][:, 4] = 0
     initial = params[1][:, 2:4].copy()
     residual = [np.zeros_like(w) for w in params]
     for step in range(48):
         _, grads = compute(x[:48], y[:48], params)
         for w, r, g in zip(params, residual, grads, strict=True):
             numerator = g + r
-            delta = divide(numerator, 128)
+            delta = divide(numerator, divisor)
             w -= delta
             if carry:
-                r[:] = numerator - delta*128
+                r[:] = numerator - delta*divisor
         if resume and step == 23:
             with tempfile.TemporaryFile() as f:
                 np.savez(f, *params, *residual)
@@ -129,6 +132,26 @@ def trial(seed, carry, resume=False):
                 changed_cross=changed, digest=digest)
 
 
+def factorial():
+    """Second development registration. Same rows, carry enabled throughout.
+    Cross zero vs random hidden biases with 1/128 vs 1/16 steps.
+    Primary comparison zero biases + 1/16 vs original carry, all five wins
+    and >=5% median. Single-factor arms diagnose interaction. No selection.
+    """
+    rows = []
+    for seed in range(3101, 3106):
+        row = dict(seed=seed)
+        for name, centered, divisor in (("base", False, 128), ("zero", True, 128),
+                                         ("faster", False, 16), ("both", True, 16)):
+            args = dict(centered=centered, divisor=divisor)
+            row[name] = trial(seed, True, **args)
+            if row[name] != trial(seed, True, True, **args):
+                raise ValueError("factorial state mismatch")
+        rows.append(row)
+    return dict(rows=rows, decision=decision([1-r["both"]["mse"]/r["base"]["mse"]
+                                             for r in rows]))
+
+
 def main():
     rows = []
     for seed in range(3101, 3106):
@@ -139,7 +162,8 @@ def main():
                 raise ValueError("midpoint state mismatch")
         rows.append(row)
     gains = [1-r["carry"]["mse"]/r["truncate"]["mse"] for r in rows]
-    print(json.dumps(dict(archive=audit(), trials=rows, probe=decision(gains)),
+    print(json.dumps(dict(archive=audit(), trials=rows, probe=decision(gains),
+                          factorial=factorial()),
                      sort_keys=True, allow_nan=False, indent=2))
 
 
