@@ -18,6 +18,7 @@ REPLAYS = {
     "selective": "SELECTIVE-RESULTS",
     "absence": "ABSENCE-RESULTS",
     "delivery": "DELIVERY-RESULTS",
+    "routed": "ROUTED-RESULTS",
 }
 
 
