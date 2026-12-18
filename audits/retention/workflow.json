@@ -1,0 +1,393 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-retention-20261218",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Test temporal retention against stronger controls and a learned write gate with independent mixed-delay follow-up.",
+  "candidate": "a4daeb273dba744fad145166bae0413157b660dd",
+  "claim": "complete",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director requested continuation",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Verified main f18e91c and frozen law (26 blobs)",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed positional confound and shared feature controls",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Registered protocols 77abdce and 0cca838 before respective trials",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Ran 160 trained models across two studies",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "done",
+      "reason": "Linux and Windows regression passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Recalculated bootstrap intervals and outcomes",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Reports include reproduction and limits",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Verified published candidate tree and paths",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "done",
+      "reason": "Retain all failures, no scaling or promotion",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "Retention",
+      "criterion": "Compare matched training controls, retain numerical outcomes and failures, and test long-delay transfer",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Linux",
+      "criterion": "Pass Linux regression with exact replay",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Windows",
+      "criterion": "Pass Windows regression including retention and mixed archive replay",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Two trials delivered with controls",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Verified pinned NumPy and frozen law",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "pass",
+      "reason": "Linux and Windows regression passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Gradient, delay, streaming and matched pair tests passed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Checked reports against raw counts",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Only synthetic inputs, public source and authorized publication",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Primary studies under 5 seconds each and below 44000 KiB RSS",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Linux Python 3.12 and pinned Windows runner",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Fetched tree matched",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Local CPU, no purchases",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Ten exact archive replays",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original software with existing dependencies",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "No sibling changes",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Reports provide reproduction and limitations",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Distinct self-audit observations recorded",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "a4daeb273dba744fad145166bae0413157b660dd",
+      "reference": "Linux experiments.regression passed 130 tests and ten exact replays. Windows jobs 154951570276, 154952107539 and 154952429475 passed, the last including both archives. Both journals matched."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "a4daeb273dba744fad145166bae0413157b660dd",
+      "reference": "Recalculated six decisions, all paired intervals and raw totals. git diff --check, check-adoption and check-gate-integrity against f18e91c passed. Fetched tree matched."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "a4daeb273dba744fad145166bae0413157b660dd",
+      "reference": "Keeper.diff checks distinct audit observations. Source validated, 225 tests with one skip in an isolated copy."
+    },
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "a4daeb273dba744fad145166bae0413157b660dd",
+      "reference": "Director requested proceeding with memory research and standing Git publication."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "a4daeb273dba744fad145166bae0413157b660dd",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/a4daeb273dba744fad145166bae0413157b660dd"
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "source"
+    ]
+  },
+  "self_audit": [
+    "Matched both journals to raw results.",
+    "Verified paired uncertainty and retained the late tie.",
+    "Separated cold inference restoration from training recovery."
+  ],
+  "remaining": [
+    "Test competing goals and selective recall with independent controls.",
+    "Keep scaling and unrelated historical governance findings open.",
+    "Reconcile queued amendment separately."
+  ],
+  "publication": {
+    "initial_sha": "f18e91c0cd7e5499f95a70b0445b604d9aa6fb98",
+    "remote_sha": "a4daeb273dba744fad145166bae0413157b660dd",
+    "commit_sha": "a4daeb273dba744fad145166bae0413157b660dd",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/a4daeb273dba744fad145166bae0413157b660dd",
+    "changed_files": [
+      ".gitattributes",
+      "README.md",
+      "docs/MIXED-RESULTS.json",
+      "docs/MIXED-TRIAL.md",
+      "docs/RETENTION-RESULTS.json",
+      "docs/RETENTION-TRIAL.md",
+      "experiments/RETENTION-PROTOCOL.md",
+      "experiments/mixed.py",
+      "experiments/regression.py",
+      "experiments/retention.py",
+      "experiments/test_retention.py"
+    ],
+    "open_pull_requests": 0
+  }
+}
