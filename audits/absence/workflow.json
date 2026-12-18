@@ -1,0 +1,404 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-absence-20261218",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Resume OPB, Aether, SEF and CMSP development with deletion and abstention and a pinned offline platform replay.",
+  "candidate": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director resumed all four components",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Frozen law v7.18.0 and four existing main revisions",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Reviewed event semantics, execution authority and observer separation",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Precommitted absence protocol at 0b85f0d",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Trained two write models per seed, built three sibling components and linked pinned source blobs",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "open",
+      "reason": "Historical Aether adoption diagnostics remain unresolved",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Compared hybrid and neural results across 1280 histories",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Reports and raw results published with reproduction",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "done",
+      "reason": "Fetched and matched all four trees listed in revisions.json",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Prior governance findings remain open",
+      "evidence": [
+        "runtime",
+        "review",
+        "source",
+        "authorization",
+        "publication"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "Absence",
+      "criterion": "Run absence and reinstatement tests, forced-sign and shared-state controls and the exact sibling replay with refusals",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Linux",
+      "criterion": "Pass Linux regression with exact replay",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Windows",
+      "criterion": "Pass Windows CPU regression including absence archive",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "id": "Adoption",
+      "criterion": "Clear cross-project adoption scan",
+      "status": "fail",
+      "required_evidence": [
+        "review"
+      ],
+      "evidence": [
+        "review"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "pass",
+      "reason": "Delivered four local components and cross-repository diagnostic",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "pass",
+      "reason": "Verified frozen source and toolchain for local check",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "fail",
+      "reason": "Aether adoption scan fails with 60 historical references on both revisions",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "Negative controls, interference and bounded framing",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Checked protocol, evidence and current pins",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Synthetic inputs and scoped host-only execution",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Primary trial 3.73 seconds and 40976 KiB RSS",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Python NumPy Node and pinned Aether seed",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Source blobs pinned and fetched",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "Local CPU and existing GitHub runners only",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Twelve precise replays and paired diagnostic",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "Original code and existing dependencies",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Distinct repository concerns preserved",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Reports provide instructions and limitations",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Three observations recorded",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+      "reference": "Linux 135 tests and 12 archive replays, 16 C99 VM tests, SEF 47 durable tests (one skip), three CMSP playback tests. See README.md for CI and limitations. Windows CPU run 50316072115 passed. Combined Linux diagnostic replayed byte for byte."
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+      "reference": "Compared published trees and checked zero open PRs in all repositories. Compared Aether adoption output with unchanged baseline and preserved 60 findings. See revisions.json."
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+      "reference": "Keeper.diff rejects contradictory Git inventories. Source validated, 224 tests with one skip on isolated checkout."
+    },
+    {
+      "id": "authorization",
+      "kind": "authorization",
+      "subject": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+      "reference": "Director explicitly resumed all four repositories and authorized standing Git publication."
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "subject": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+      "reference": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6"
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "source"
+    ]
+  },
+  "self_audit": [
+    "Verified failed neural pilot and isolated exploratory membership benefit.",
+    "Separated verified storage from managed execution and authentication.",
+    "Compared historical adoption findings against Aether parent and retained the failure."
+  ],
+  "remaining": [
+    "Resolve Aether historical adoption findings without rewriting historical evidence.",
+    "Qualify live managed routing and Windows integration separately.",
+    "Review staged amendment and prior governance findings."
+  ],
+  "publication": {
+    "initial_sha": "c5f513a13a7d6789dc553fab00b3ae8f6425ddaa",
+    "remote_sha": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+    "commit_sha": "6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+    "branch": "main",
+    "commit_url": "https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/commit/6666b1e66bdbefd42bb7e6dce20b52a8d15cc8b6",
+    "changed_files": [
+      ".gitattributes",
+      "README.md",
+      "docs/ABSENCE-RESULTS.json",
+      "docs/ABSENCE-TRIAL.md",
+      "experiments/ABSENCE-PROTOCOL.md",
+      "experiments/absence.py",
+      "experiments/regression.py",
+      "experiments/test_absence.py",
+      "integrations/selective/live.json",
+      "integrations/selective/live.mjs",
+      "integrations/selective/live.py"
+    ],
+    "open_pull_requests": 0
+  }
+}

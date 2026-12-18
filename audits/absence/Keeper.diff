@@ -1,0 +1,74 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 628135e..76dbb11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 96a7e26..495a83e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,0 +3,4 @@
++## 7.18.1 — 2026-12-18
++
++Refuse impossible nonempty file changes between identical Git revisions during structural review.
++
+diff --git a/SKILL.md b/SKILL.md
+index cf5744c..f393107 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -10 +10 @@ metadata:
+-  skill-version: "7.18.0"
++  skill-version: "7.18.1"
+diff --git a/SOP.md b/SOP.md
+index fbe2779..a246bff 100644
+--- a/SOP.md
++++ b/SOP.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/SOURCE.json b/SOURCE.json
+index e8c6184..a208cf3 100644
+--- a/SOURCE.json
++++ b/SOURCE.json
+@@ -4 +4 @@
+-  "skill_version": "7.18.0",
++  "skill_version": "7.18.1",
+diff --git a/VERSION b/VERSION
+index 1b2d969..c28b90a 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-7.18.0
++7.18.1
+diff --git a/evolution/LEDGER.md b/evolution/LEDGER.md
+index c92dec3..5a8b4da 100644
+--- a/evolution/LEDGER.md
++++ b/evolution/LEDGER.md
+@@ -2,0 +3,4 @@
++## 2026-12-18 — Git baseline consistency
++
++Review of four handoffs showed that the structural checker accepted a nonempty delta with identical base and observed commit. Reject it even before network verification. The authorized Git fixture must still pass and fail if only its initial SHA becomes the final SHA. Remote checks remain mandatory. Proposed against 0b9c52ee9026bee33aa4a01c5e61c6c2723455d6 for reconciliation with existing proposals.
++
+diff --git a/governance/EVOLUTION.md b/governance/EVOLUTION.md
+index e0db37e..b4966ba 100644
+--- a/governance/EVOLUTION.md
++++ b/governance/EVOLUTION.md
+@@ -3 +3 @@
+-**Version:** 7.18.0
++**Version:** 7.18.1
+diff --git a/tests/test_workflow.py b/tests/test_workflow.py
+index 733064f..aa2b88d 100644
+--- a/tests/test_workflow.py
++++ b/tests/test_workflow.py
+@@ -92 +92 @@ class WorkflowRecordTests(unittest.TestCase):
+-        for field, bad in (("remote_sha", "c" * 40), ("branch", "other"),
++        for field, bad in (("initial_sha", sha), ("remote_sha", "c" * 40), ("branch", "other"),
+diff --git a/tools/check-workflow-record.py b/tools/check-workflow-record.py
+index 5f08d60..1fa9559 100644
+--- a/tools/check-workflow-record.py
++++ b/tools/check-workflow-record.py
+@@ -150,0 +151,2 @@ def check(record: object, require_complete: bool = False) -> list[str]:
++                if base == final:
++                    errors.append("stage 9: changed files require distinct initial and remote commits")
