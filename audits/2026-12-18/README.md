@@ -1,0 +1,39 @@
+# OPB regression and Constitution verification · December 18, 2026
+
+**Technical regression passed. Governance remains partial.** This audit started at b1efa668e3a3d9b4916520228e29f01d5b8fec57. Commit 7244180fce82f4be471e0bb5c3991a6c7ef3b9af added the CPU replay runner and regression documentation. A concurrent Windows update advanced main to baeac62a55f03f575db88d5562b64aaf79f90031. The audit reran the Linux CPU command there and checked Windows job 154928780856. No edits to sibling repositories or historical records were required.
+
+## Runtime evidence
+
+From a clean checkout with NumPy 2.3.5 run `python -B -W error -m experiments.regression`. Linux Python 3.12.16 and Windows Python 3.13.12 each passed 98 reference tests and 16 experiment tests. Both reproduced the conditioning, channel, optimizer, diversity and diversity audit JSON archives byte for byte. Local quick replay returned 9,216 correct joined routing queries. The earlier local reference studies for memory, reasoning, composition, mutation and embodiment also passed with exact M7 output. Native scaling CI exercises up to 10,000 neurons. This audit did not retrain the million-neuron model.
+
+All listed main runs succeeded. The first revision ran all 13 then-existing workflows. The Windows change triggered 11 of 14 on main. The three earlier results cover unchanged workflow and relevant input files for the inspector, platform candidates and measurements viewer. Their paths and inputs were compared with Git. A dash indicates no new run on that revision.
+
+| Workflow | 7244180 | baeac62 |
+| --- | --- | --- |
+| O1 family search and module replay | [50205443974](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443974) | [50233473796](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473796) |
+| M8 lost acknowledgement | [50205443969](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443969) | [50233473717](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473717) |
+| Neural measurements viewer | [50205444000](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205444000) |
+| M8 native SHA-256 comparison | [50205443931](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443931) | [50233473790](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473790) |
+| M8 bounded executive | [50205443928](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443928) | [50233473837](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473837) |
+| M8 matched receipts | [50205444119](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205444119) | [50233473780](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473780) |
+| G1 read-only inspector | [50205443977](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443977) |
+| M8 supervisor and graphs | [50205443955](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443955) | [50233473857](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473857) |
+| Coupled Aether graph parity | [50205443981](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443981) | [50233473902](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473902) |
+| M8 file-backed recovery | [50205443939](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205443939) | [50233473831](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473831) |
+| Independent Aether block training | [50205444011](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205444011) | [50233473806](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473806) |
+| Reference and Aether capability probes | [50205444050](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205444050) | [50233473739](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473739) |
+| Platform candidate checks | [50205444012](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50205444012) |
+| OPB Windows CPU regression | — | [50233473812](https://github.com/MrWizard94-Compile/Operation-Pinky-and-the-Brain/actions/runs/50233473812) |
+
+## Constitution
+
+Frozen law [v7.18.0](https://github.com/MrWizard94-Compile/Agents-Constitution/tree/0b9c52ee9026bee33aa4a01c5e61c6c2723455d6). In a clean checkout, tools/check-frozen-load.py with the full SHA and SKILL.md matched all 26 binding files and the loader. tools/validate-source.py passed. The warnings-as-errors suite ran 224 tests locally, with 223 passes and one Windows-only alias skip. [Canonical CI](https://github.com/MrWizard94-Compile/Agents-Constitution/actions/runs/48551610740) passed both Python versions on Ubuntu and Windows.
+
+- **Mirrors.** The three default client targets were absent in this executor. Default verification failed. An isolated mirror built from the frozen Git blobs passed distribution/sync.py --verify-only against the canonical commit. Actual workstation client installations remain unverified.
+- **Branch controls.** The first OPB inventory had no rulesets. On recheck, GitHub returned active creation restriction 29877708, excluding exactly main and staging, with no bypass actors and automatic branch deletion enabled. Both repositories had main only and zero open PRs. The canonical branch-name and branch-budget functions returned no errors. Constitution rulesets 25058442 and 27934004 passed both canonical audit functions including effective rules on main, staging and both disallowed probes. Used authenticated GitHub connector data and effective-rule API responses because local gh lacked authentication.
+- **Project.** From the actual OPB root the adoption scan passed. The initial parent-relative and symlink paths were refused by the checker. Gate integrity from 51d80167532a872ef3aad1e23b97a0a836a84b08 passed with no detected weakening. The Windows SQLite test edits close connections while retaining assertions.
+- **Records.** Of 19 tracked workflow JSON records under docs, 18 passed structural validation as partial. All 19 failed --require-complete. [M5](../../docs/M5-WORKFLOW-RECORD.json) lacks evolution, remaining, section0 and self_audit, and carries an unexpected limitations field. Preserve the original evidence and reconcile only against contemporaneous records. [This audit record](workflow.json) is separately partial and predates publication.
+- **Proposal register.** All 51 entries passed integrity checks. The strict --require-resolved check failed for queued-2026-10-02, cross-OS determinism pinning, pending original source.
+- **Keeper handoff.** [Keeper.diff](Keeper.diff) proposes clearer missing-field diagnostics while retaining strict rejection and withholding untrusted key names. Apply only to a disposable frozen law checkout with git apply --unidiff-zero. The candidate passed apply check, validation, evolution guard, gate integrity and 224 of 225 local tests with the same Windows-only skip. It still rejected M5. Version 7.18.1 is provisional. Canonical law and installed clients were left unchanged.
+
+Next owners can verify the real installed mirrors on their hosts, recover missing historical record evidence, and obtain the original determinism proposal for Keeper review. The technical results make no claim of full governance adoption.

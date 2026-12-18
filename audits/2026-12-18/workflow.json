@@ -1,0 +1,308 @@
+{
+  "schema": 2,
+  "publication_mode": "git",
+  "invocation": "opb-regression-20261218",
+  "law_sha": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+  "scope": "Audit OPB regression, repository controls and Constitution evidence, preserving historical findings.",
+  "candidate": "baeac62a55f03f575db88d5562b64aaf79f90031",
+  "claim": "partial",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "done",
+      "reason": "Director requested regression and constitutional verification",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 2,
+      "status": "done",
+      "reason": "Observed updated main after prior regression",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 3,
+      "status": "done",
+      "reason": "Compared workflow inputs before carrying results forward",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 4,
+      "status": "done",
+      "reason": "Replay Linux, check Windows, verify source and governance separately",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 5,
+      "status": "done",
+      "reason": "Prepared report and isolated diagnostic patch",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 6,
+      "status": "open",
+      "reason": "Missing installed mirrors, M5 invalid and proposal queue unresolved",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 7,
+      "status": "done",
+      "reason": "Reviewed runtime and policy evidence separately",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 8,
+      "status": "done",
+      "reason": "Recorded open gates for review",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 9,
+      "status": "open",
+      "reason": "Publication verification belongs to the subsequent remote observation",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    },
+    {
+      "stage": 10,
+      "status": "open",
+      "reason": "Keeper proposal staged for review only",
+      "evidence": [
+        "runtime",
+        "review",
+        "source"
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "CPU",
+      "criterion": "Run 114 CPU tests and five exact archives on both hosts",
+      "status": "pass",
+      "required_evidence": [
+        "runtime"
+      ],
+      "evidence": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "GOV",
+      "criterion": "Verify complete historical records and default mirrors",
+      "status": "open",
+      "required_evidence": [
+        "review"
+      ],
+      "evidence": [
+        "review"
+      ]
+    }
+  ],
+  "section0": [
+    {
+      "item": 1,
+      "status": "open",
+      "reason": "Governance incomplete",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 2,
+      "status": "open",
+      "reason": "Three default mirrors absent",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 3,
+      "status": "open",
+      "reason": "Historical M5 schema and strict register fail",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 4,
+      "status": "pass",
+      "reason": "CPU regression and replay passed",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 5,
+      "status": "pass",
+      "reason": "Report maps results to their tested revisions",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 6,
+      "status": "pass",
+      "reason": "Public code and sanitized evidence only",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 7,
+      "status": "pass",
+      "reason": "Bounded subprocesses completed",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "pass",
+      "reason": "Pinned law and CPU study dependencies",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 9,
+      "status": "pass",
+      "reason": "Report and patch included",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 10,
+      "status": "pass",
+      "reason": "No purchases or model services",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 11,
+      "status": "pass",
+      "reason": "Five exact replays on two OS families",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 12,
+      "status": "pass",
+      "reason": "No licensing or asset changes",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 13,
+      "status": "pass",
+      "reason": "Intervening Windows work preserved",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 14,
+      "status": "pass",
+      "reason": "Manifest and reproduction commands in report",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    },
+    {
+      "item": 15,
+      "status": "pass",
+      "reason": "Self audit recorded",
+      "evidence": [
+        "review",
+        "runtime"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "runtime",
+      "kind": "runtime",
+      "subject": "baeac62a55f03f575db88d5562b64aaf79f90031",
+      "reference": "README.md, Linux CPU replay and Windows job 154928780856"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "subject": "baeac62a55f03f575db88d5562b64aaf79f90031",
+      "reference": "README.md, policy checks and 19 historical record audits"
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "subject": "baeac62a55f03f575db88d5562b64aaf79f90031",
+      "reference": "Keeper.diff applied and tested separately against 0b9c52e"
+    }
+  ],
+  "evolution": {
+    "status": "staged",
+    "evidence": [
+      "source"
+    ]
+  },
+  "self_audit": [
+    "Compared Linux and Windows outputs.",
+    "Separated source, repository settings and installed state.",
+    "Retained the M5 schema failure and strict proposal failure."
+  ],
+  "remaining": [
+    "Verify installed client mirrors on their hosts.",
+    "Resolve missing proposal source through Keeper.",
+    "Reconcile incomplete historical records from original evidence."
+  ]
+}
