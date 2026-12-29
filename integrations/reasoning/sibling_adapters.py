@@ -27,27 +27,36 @@ sys.path.insert(0,str(REF))
 from symbolic_reasoning import Horn,HornResult,replay
 
 
+def read_pinned(root,name,want):
+    """Return the bytes of one pinned file, or raise if it is missing, redirected or changed."""
+    path=root/name
+    if not path.is_file() or path.resolve().parent!=path.parent.resolve():
+        raise ValueError(f"missing or redirected pinned file: {name}")
+    with path.open("rb") as f:
+        raw=f.read(100001)
+    if len(raw)>100000 or hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=want:
+        raise ValueError(f"pinned source integrity mismatch: {name}")
+    return raw
+
+
 def verify_files(root,files):
     root=Path(root).resolve(strict=True)
     for name,want in files.items():
-        path=root/name
-        if not path.is_file() or path.resolve().parent!=path.parent.resolve():
-            raise ValueError(f"missing or redirected pinned file: {name}")
-        with path.open("rb") as f:
-            raw=f.read(100001)
-        if len(raw)>100000 or hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=want:
-            raise ValueError(f"pinned source integrity mismatch: {name}")
+        read_pinned(root,name,want)
     return root
 
 
 def load_epgrm(root):
-    root=verify_files(root,EPGRM_FILES)
-    path=root/next(iter(EPGRM_FILES))
+    root=Path(root).resolve(strict=True)
+    (name,want),=EPGRM_FILES.items()
+    path=root/name
+    # Execute the same bytes that passed the integrity check; a second read could differ.
+    raw=read_pinned(root,name,want)
     module=types.ModuleType("pinky_verified_epgrm_tier2")
     # Avoid ambient import paths and stale bytecode. Execute only this pinned source,
     # never an input program supplied to a constraint.
     with redirect_stdout(io.StringIO()) as output:
-        exec(compile(path.read_bytes(),str(path),"exec"),module.__dict__)
+        exec(compile(raw,str(path),"exec"),module.__dict__)
     if output.getvalue().strip()!="Tier 2 skeleton expanded with simulator. Ready for validation runs.":
         raise ValueError("unexpected pinned EP-GRM initialization")
     return module

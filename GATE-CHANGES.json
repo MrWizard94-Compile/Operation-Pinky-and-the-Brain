@@ -35,6 +35,15 @@
       "reason": "Expand push filters to both paths. The same Chromium and desktop checks execute through the CMSP entry point.",
       "evidence": "OPB 2f1bd03. Runs 50087051143, 50087051247 and 50087051290 passed. Original aliases reproduce the same archived bytes.",
       "approved_by": "Human Director authorized the full CMSP rename. No gate relaxation authorized or applied."
+    },
+    {
+      "path": ".github/workflows/trace.yml",
+      "kinds": [
+        "gate-line-removed"
+      ],
+      "reason": "External review 2026-12-28 finding O5: replace the one mutable action tag (actions/upload-artifact@v6) with the commit it resolved to on 2026-12-29. The step, its condition and its paths are unchanged.",
+      "evidence": "git ls-remote on actions/upload-artifact resolved refs/tags/v6 to b7c566a772e6b6bfb58ed0dc250532a479d7789f. CI result is checked after push.",
+      "approved_by": "Rob (Human Director), 2026-12-29 chat: 'Fantastic, apply fixes to your findings.' That approval did not name this gate file specifically; reviewer should confirm."
     }
   ]
 }

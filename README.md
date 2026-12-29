@@ -170,6 +170,21 @@ Build an executable, observable and composable laboratory for investigating comp
 - [M7 native memory and neural sensing](docs/M7-NATIVE-SENSING.md)
 - Existing [Grok MCP tool definitions](mcps/grok_com_github/tools/) are retained, not connected or executed by the reference graph.
 
+## Sibling versions in use
+
+CI workflows check out sibling repositories at fixed commits, so results stay
+reproducible. These are the pins in `.github/workflows/` as of 2026-12-29:
+
+| Sibling | Pinned commits |
+|---|---|
+| Aether | `a8d9ec54` (also required by `orchestration/runtime.py`), `a8ce09e4` |
+| Shared Execution Framework | `024745cd`, `586f3e06` |
+| CMSP | `91a4c261` |
+
+These are not the current `main` heads, and no run has tested the three at
+their current heads together. A passing run here says nothing about newer
+sibling versions until a pin is moved and the checks are run again.
+
 ## Run the first executable reference
 
 Python 3.10+ language target; tested locally with Python 3.13.5. Standard library only.
